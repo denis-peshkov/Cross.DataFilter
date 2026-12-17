@@ -1,4 +1,7 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿using Cross.DataFilter.Pagination.Dtos;
+using Cross.DataFilter.Pagination.Extensions;
+
+namespace Cross.DataFilter.Tests;
 
 public class TestEntityPaginationQueryHandler : QueryHandler<TestEntityPaginationQuery, PaginatedResult<TestEntity>>
 {

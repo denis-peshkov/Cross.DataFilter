@@ -2,7 +2,7 @@
 
 Нерешённые пункты вне дельты version plan + кросс-версионные принятые trade-off’ы.
 
-**Id high-water (не переиспользовать ≤):** `C0` `H0` `M0` `L0`
+**Id high-water (не переиспользовать ≤):** `C0` `H0` `M2` `L2`
 
 ---
 
@@ -16,9 +16,15 @@
 
 ## Средний (противоречия / баги контрактов)
 
+- `M1` — `IDataFilterService` → filter-only: убрать `GetFiltered(… page …)`, `GetFilteredPaginated`, `GetPaginated`; page/sort в handler через общий `PaginateAsync` / `ApplyOrdering`+`ApplyPaging`.
+- `M2` — После `M1`: подчистить README / docs под Rule = только rule-filter + общий Pagination.
+
 ---
 
 ## Низкий (техдолг / несогласованности)
+
+- `L1` — Удалить неиспользуемые `AutoCompleteItemDto` + `AutoCompleteGroupedResult` (нет handler/pipeline), если grouped autocomplete не планируется.
+- `L2` — Убрать магический `Id` Asc fallback в `ApplyOrdering` при пустом sorting; дефолт только через `[Sort]` / явный sorting клиента.
 
 ---
 
@@ -32,4 +38,4 @@
 - TFM библиотеки: `net8.0` до отдельного product decision о multi-targeting.
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI в этом репозитории сейчас — только `.github/workflows/dotnet.yml` (branch-policy / back-merge workflows пока нет).
-- Лицензия исходников — MIT в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`MIT`).
+- Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).

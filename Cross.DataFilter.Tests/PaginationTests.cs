@@ -1,4 +1,8 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿using Cross.DataFilter.Pagination.Dtos;
+using Cross.DataFilter.Sorting.Dtos;
+using Cross.DataFilter.Sorting.Enums;
+
+namespace Cross.DataFilter.Tests;
 
 [TestFixture]
 public class PaginationTests

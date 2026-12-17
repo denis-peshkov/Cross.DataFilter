@@ -1,8 +1,6 @@
 ﻿# Changelog — Cross.DataFilter
 
-Newest releases first. Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.DataFilter/releases).
-
-Breaking upgrade notes for NuGet consumers: [`BREAKING.md`](BREAKING.md).
+Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.DataFilter/releases).
 
 ---
 

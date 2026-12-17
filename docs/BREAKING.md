@@ -9,8 +9,6 @@ Sections are **newest first** (top) → **oldest last** (bottom). When skipping 
 
 Breaking-change details live **only** in this file. [`Cross.DataFilter/config.nuspec`](../Cross.DataFilter/config.nuspec) `releaseNotes` should link here and must not duplicate the versioned sections.
 
-When shipping a new breaking change: insert a **From X.Y.Z to A.B.C** section **at the top** of the versioned sections (and a matching TOC row), and prefix the **PR title** with `BREAKING:`.
-
 ---
 
 ## From 1.0.1 to 2.0.0
@@ -48,6 +46,6 @@ Release: [v2.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 | Area | Was (1.0.x) | Now (2.0.0) |
 |---|---|---|
-| License file | `LICENSE` | `LICENSE.md` (MIT) |
+| License file | `LICENSE` | `LICENSE.md` (Apache-2.0) |
 
-**Action:** update links that pointed at `LICENSE`. Package `license` metadata in `config.nuspec` must match `LICENSE.md` (`MIT`).
+**Action:** update links that pointed at `LICENSE`. Package `license` metadata in `config.nuspec` must match `LICENSE.md` (`Apache-2.0`).

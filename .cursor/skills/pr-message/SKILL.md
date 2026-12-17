@@ -93,7 +93,7 @@ dotnet test <TestProject>/<TestProject>.csproj
 
 | Box | Auto `[x]` when |
 |---|---|
-| Read CONTRIBUTING | Always leave `[ ]` (human attestation) unless user says they read it **or** authored `CONTRIBUTING.md` |
+| Read CONTRIBUTING | Always leave `[ ]` (human attestation) unless user says they read it **or** authored `docs/CONTRIBUTING.md` |
 | No other open PR for same fix/feature | `gh pr list --state open` shows no overlapping head/title/topic; if `gh` unavailable → `[ ]` |
 | One PR = one feature/fix | Leave `[ ]` unless delta is clearly single-purpose (then `[x]`) |
 | `.editorconfig` / no secrets | Spot-check diff: no live JWT/`eyJ…` license blobs, passwords, API keys; BOM/editorconfig not violated in touched files → `[x]`; on suspicion → `[ ]` + Risks note |

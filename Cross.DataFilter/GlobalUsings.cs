@@ -1,6 +1,7 @@
 ﻿// Global using directives
 
 global using System;
+global using System.Collections;
 global using System.Collections.Generic;
 global using System.ComponentModel;
 global using System.Linq;
@@ -12,10 +13,21 @@ global using System.Threading;
 global using System.Threading.Tasks;
 global using Cross.CQRS;
 global using Cross.CQRS.Queries;
-global using Cross.DataFilter.Attributes;
-global using Cross.DataFilter.Dtos;
-global using Cross.DataFilter.Enums;
 global using Cross.DataFilter.Extensions;
+global using Cross.DataFilter.Filters.Rule.Attributes;
+global using Cross.DataFilter.Filters.Rule.Constants;
+global using Cross.DataFilter.Filters.Rule.Dtos;
+global using Cross.DataFilter.Filters.Rule.Enums;
+global using Cross.DataFilter.Filters.Rule.Extensions;
+global using Cross.DataFilter.Filters.Rule.Helpers;
+global using Cross.DataFilter.Filters.Rule.Services;
+global using Cross.DataFilter.Pagination.Dtos;
+global using Cross.DataFilter.Pagination.Extensions;
+global using Cross.DataFilter.Sorting;
+global using Cross.DataFilter.Sorting.Attributes;
+global using Cross.DataFilter.Sorting.Dtos;
+global using Cross.DataFilter.Sorting.Enums;
+global using Cross.DataFilter.Sorting.Extensions;
 global using FluentValidation;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.EntityFrameworkCore;

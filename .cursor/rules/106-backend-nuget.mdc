@@ -26,6 +26,14 @@ alwaysApply: false
 
 ## Consumer docs
 
-- Breaking для NuGet consumers → `docs/BREAKING.md`; PR title с префиксом `BREAKING:` при необходимости.
-- Обновлять `docs/CHANGELOG.md`; `config.nuspec` `releaseNotes` — краткое summary + ссылки, не полный дубликат CHANGELOG.
+- Breaking для consumers → только `docs/BREAKING.md` (не дублировать в CHANGELOG intro).
+- При новом consumer-breaking: вставить **`## From X.Y.Z to A.B.C`** **в начало** versioned-блоков в `docs/BREAKING.md` (и строку в TOC); PR title с префиксом `BREAKING:`. Эту инструкцию **не** писать в сам `docs/BREAKING.md` — только в Cursor rules.
+- `docs/CHANGELOG.md` формат:
+  - `# Changelog — {RepoName}`
+  - `Published versions: [GitHub Releases](https://github.com/denis-peshkov/{RepoName}/releases).`
+  - затем `---` и секции `## vX.Y.Z — date` с `###` категориями
+  - **не** писать в файле «Newest releases first» / ссылку на `BREAKING.md` в шапке
+  - порядок секций: **newest first** (агент/мейнтейнер обязан соблюдать; в самом markdown это не дублировать текстом)
+- `config.nuspec` `releaseNotes` — краткое summary + ссылки на `docs/CHANGELOG.md` / `docs/BREAKING.md`, не полный дубликат.
+- `docs/BREAKING.md`: в TOC только реальные breaking-пути (`From X → Y`); **не** добавлять строки вида «no breaking API / flow-contract changes».
 - XML docs / remarks на public host-facing API должны соответствовать фактическому поведению (без stale ссылок на removed APIs / wrong orders).

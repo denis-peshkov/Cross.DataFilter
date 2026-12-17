@@ -1,0 +1,287 @@
+﻿namespace Cross.DataFilter.Filters.Rule.Helpers;
+
+public static class FilterRuleHelper
+{
+    public static IQueryable<TEntity> RuleProcessing<TEntity>(IQueryable<TEntity> query, string propertyName, string propertyValue, string condition)
+    {
+        var queryResult = query;
+        var propertyInfo = typeof(TEntity).GetProperty(propertyName);
+        if (propertyInfo is not null)
+        {
+            var parameterExpression = Expression.Parameter(typeof(TEntity), "parameterExpression");
+
+            var left = Expression.MakeMemberAccess(parameterExpression, propertyInfo);
+            var right = Expression.Constant(propertyValue, propertyValue.GetType());
+
+            var expression = BuildExpression(condition, propertyValue, left, right);
+            var lambda = Expression.Lambda<Func<TEntity, bool>>(expression, parameterExpression);
+
+            queryResult = query.Where(lambda);
+        }
+
+        // Возвращаем запрос.
+        return queryResult;
+    }
+
+    public static IQueryable<TEntity> RuleIncludeProcessing<TEntity>(IQueryable<TEntity> query, string[] propertyNames,  string propertyValue, string condition)
+    {
+        var parameterExpression = Expression.Parameter(typeof(TEntity), "parameterExpression");
+        var expression = GetNavigationPropertyExpression(parameterExpression, propertyValue, condition, propertyNames);
+
+        parameterExpression = Expression.Parameter(typeof(TEntity), "parameterExpression");
+        var lambda = Expression.Lambda<Func<TEntity, bool>>(Expression.Invoke(expression, parameterExpression), parameterExpression);
+
+        var queryResult = query.Where(lambda);
+
+        // Возвращаем запрос.
+        return queryResult;
+    }
+
+    public static IQueryable<TEntity> RuleRemapProcessing<TEntity>(IQueryable<TEntity> query,  IEnumerable<RemapFieldDto> collectionRemap, string propertyName, string propertyValue, string condition)
+    {
+        var queryResult = query;
+        var propertyInfo = typeof(TEntity).GetProperty(propertyName);
+        if (propertyInfo is not null)
+        {
+            var parameterExpression = Expression.Parameter(typeof(TEntity), "parameterExpression");
+
+            var left = Expression.MakeMemberAccess(parameterExpression, propertyInfo);
+
+            var propertiesValues = BuildRemapExpression(collectionRemap, condition, propertyValue).Select(x => x.DestinationFieldValue.ToString()).ToArray();
+
+            Expression expression = null;
+            foreach (var propertyValueItem in propertiesValues)
+            {
+                var right = Expression.Constant(propertyValueItem, propertyValueItem.GetType());
+                expression = BuildExpression(WellKnownRules.EQUALS, propertyValueItem, left, right, expression);
+            }
+
+            if (expression != null)
+            {
+                var lambda = Expression.Lambda<Func<TEntity, bool>>(expression, parameterExpression);
+                queryResult = query.Where(lambda);
+            }
+        }
+
+        // Возвращаем запрос.
+        return queryResult;
+    }
+
+    #region Private Methods
+
+    private static Expression BuildExpression<TValue>(string methodName, TValue value, MemberExpression left, ConstantExpression right, Expression expression = null)
+    {
+        if (methodName.Contains(WellKnownRules.CONTAINS))
+        {
+            expression = ConvertToPropertyValueType(right, left, left.Type, "Contains");
+        }
+        else if (methodName.Contains(WellKnownRules.NOT_CONTAINS))
+        {
+            expression = Expression.Not(ConvertToPropertyValueType(right, left, left.Type, "Contains"));
+        }
+        else if (methodName.Contains(WellKnownRules.EQUALS))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.Equal(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.NOT_EQUAL))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.NotEqual(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.STARTS_WITH))
+        {
+            expression = ConvertToPropertyValueType(right, left, left.Type, "StartsWith");
+        }
+        else if (methodName.Contains(WellKnownRules.ENDS_WITH))
+        {
+            expression = ConvertToPropertyValueType(right, left, left.Type, "EndsWith");
+        }
+        else if (methodName.Contains(WellKnownRules.GREATER_THAN))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.GreaterThan(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.GREATER_THEN_OR_EQUAL))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.GreaterThanOrEqual(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.LESS_THAN))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.LessThan(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.LESS_THEN_OR_EQUAL))
+        {
+            var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
+            expression = Expression.LessThanOrEqual(left, rightValue);
+        }
+        else if (methodName.Contains(WellKnownRules.IN_RANGE))
+        {
+            var valueProcessing = value as string;
+            if (!string.IsNullOrEmpty(valueProcessing))
+            {
+                var greaterThanOrEqualAndLessThanOrEqual =  valueProcessing.Split("_");
+                var greaterThanOrEqual = greaterThanOrEqualAndLessThanOrEqual[0];
+                var lessThanOrEqual = greaterThanOrEqualAndLessThanOrEqual[1];
+
+                var greaterThanOrEqualValueExpression = ConvertToPropertyInfoType(left.Type, greaterThanOrEqual);
+                var lessThanOrEqualValueExpression = ConvertToPropertyInfoType(left.Type, lessThanOrEqual);
+
+                var greaterThanOrEqualExpression = Expression.GreaterThanOrEqual(left, greaterThanOrEqualValueExpression);
+                var lessThanOrEqualExpression = Expression.LessThanOrEqual(left, lessThanOrEqualValueExpression);
+
+                expression = Expression.AndAlso(greaterThanOrEqualExpression, lessThanOrEqualExpression);
+            }
+        }
+
+        return expression;
+    }
+
+    private static IEnumerable<RemapFieldDto> BuildRemapExpression(IEnumerable<RemapFieldDto> collectionRemap, string methodName, string value)
+    {
+        if (methodName.Contains(WellKnownRules.CONTAINS))
+        {
+            collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Contains(value));
+        }
+        else if (methodName.Contains(WellKnownRules.NOT_CONTAINS))
+        {
+            collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Contains(value));
+        }
+        else if (methodName.Contains(WellKnownRules.EQUALS))
+        {
+            collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Equals(value));
+        }
+        else if (methodName.Contains(WellKnownRules.NOT_EQUAL))
+        {
+            collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Equals(value));
+        }
+        else if (methodName.Contains(WellKnownRules.STARTS_WITH))
+        {
+            collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.StartsWith(value));
+        }
+        else if (methodName.Contains(WellKnownRules.ENDS_WITH))
+        {
+            collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.EndsWith(value));
+        }
+
+        return collectionRemap;
+    }
+
+    private static MethodCallExpression ConvertToPropertyValueType(Expression constantExpression, Expression memberExpression, Type propertyType, string methodName)
+    {
+        // Если тип свойства не string, то преобразовываем его в string и затем вызываем метод, в противном случае просто вызываем метод.
+        MethodCallExpression containsMethodExp;
+        if (propertyType != typeof(string))
+        {
+            var convertedExpression = Expression.Call(memberExpression, typeof(object).GetMethod("ToString") ?? throw new InvalidOperationException());
+            containsMethodExp = Expression.Call(convertedExpression, methodName, null, constantExpression);
+        }
+        else
+        {
+            containsMethodExp = Expression.Call(memberExpression, methodName, null, constantExpression);
+        }
+
+        // Возвращаем выражение.
+        return containsMethodExp;
+    }
+
+    private static UnaryExpression ConvertToPropertyInfoType(Type propertyType, string propertyValue)
+    {
+        // Получаем преобразователь типа для типа свойства.
+        var converter = TypeDescriptor.GetConverter(propertyType);
+
+        // Проверяем, может ли он преобразовать строку в тип свойства.
+        if (!converter.CanConvertFrom(typeof(string)))
+        {
+            throw new NotSupportedException();
+        }
+
+        // Выполняем преобразование (которое вернет значение свойства как object.
+        var propertyValueReal = converter.ConvertFromInvariantString(propertyValue);
+        var c = Expression.Constant(propertyValueReal);
+
+        // Создаем выражение приведения для преобразования значения свойства из object в тип свойства.
+        var valueExpression = Expression.Convert(c, propertyType);
+
+        // Возвращаем выражение.
+        return valueExpression;
+    }
+
+    private static Expression GetNavigationPropertyExpression<TValue>(Expression parameter, TValue value, string methodName, params string[] properties)
+    {
+        Expression resultExpression;
+        Expression navigationPropertyPredicate;
+        Type childType = null;
+
+        if (properties.Length > 1)
+        {
+            // Построение пути.
+            parameter = Expression.Property(parameter, properties[0]);
+            var isCollection = typeof(IEnumerable).IsAssignableFrom(parameter.Type);
+
+            // Если это коллекция, нам позже нужно будет использовать предикат в вызове выражения метода (MethodExpressionCall).
+            Expression childParameter;
+            if (isCollection)
+            {
+                childType = parameter.Type.GetGenericArguments()[0];
+                childParameter = Expression.Parameter(childType, childType.Name);
+            }
+            else
+            {
+                childParameter = parameter;
+            }
+
+            // Пропустить текущее свойство и рекурсивно получить выражение свойства навигации.
+            var innerProperties = properties.Skip(1).ToArray();
+            navigationPropertyPredicate = GetNavigationPropertyExpression(childParameter, value, methodName, innerProperties);
+            if (isCollection)
+            {
+                // Создание вызова MethodExpressionCall.
+                var anyMethod = typeof(Enumerable).GetMethods().Single(m => m.Name == "Any" && m.GetParameters().Length == 2);
+                anyMethod = anyMethod.MakeGenericMethod(childType);
+                navigationPropertyPredicate = Expression.Call(anyMethod, parameter, navigationPropertyPredicate);
+                resultExpression = MakeLambda(parameter, navigationPropertyPredicate);
+            }
+            else
+            {
+                resultExpression = navigationPropertyPredicate;
+            }
+        }
+        else
+        {
+            // Прежде из ACLAttribute.
+            var childProperty = parameter.Type.GetProperty(properties[0]);
+            var left = Expression.Property(parameter, childProperty ?? throw new InvalidOperationException());
+            var right = Expression.Constant(value, typeof(TValue));
+
+            navigationPropertyPredicate = BuildExpression(methodName, value, left, right);
+
+            resultExpression = MakeLambda(parameter, navigationPropertyPredicate);
+        }
+
+        return resultExpression;
+    }
+
+    private static Expression MakeLambda(Expression parameter, Expression predicate)
+    {
+        var resultParameterVisitor = new ParameterVisitor();
+        resultParameterVisitor.Visit(parameter);
+        var resultParameter = resultParameterVisitor.Parameter;
+        return Expression.Lambda(predicate, (ParameterExpression)resultParameter);
+    }
+
+    private class ParameterVisitor : ExpressionVisitor
+    {
+        public Expression Parameter { get; private set; }
+
+        protected override Expression VisitParameter(ParameterExpression node)
+        {
+            Parameter = node;
+            return node;
+        }
+    }
+
+    #endregion Private Methods
+}

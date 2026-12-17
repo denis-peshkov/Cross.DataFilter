@@ -204,6 +204,7 @@ export function categorizePath(path) {
   if (isTestPath(path)) return 'Tests';
   if (isLibraryPath(path)) return 'Library';
   if (
+    path === 'docs/CONTRIBUTING.md' ||
     path === 'CONTRIBUTING.md' ||
     path === 'README.md' ||
     path.startsWith('docs/')

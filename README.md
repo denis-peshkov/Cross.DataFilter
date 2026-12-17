@@ -55,9 +55,18 @@ Clone repository or Install Nuget Package
 Install-Package Cross.DataFilter
 ```
 
+## Filtering models
+
+Shared **sorting** (`SortingDto`, `ApplyOrdering`) and **pagination** (`PaginateAsync`, `PaginatedItemsQuery`) live outside the filter engines.
+
+| Model | Location | Who applies filter |
+|---|---|---|
+| **Explicit** | [`Filters/Explicit`](Cross.DataFilter/Filters/Explicit/README.md) | Host handler (`Where` on `query.Filter`) |
+| **Rule** | `Filters/Rule` (`IDataFilterService`) | Library (`value-|-rule` string protocol) |
+
 ## Quick Start
 
-### Basic Pagination Query
+### Explicit filter + pagination query
 
 ```csharp
 public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
@@ -66,6 +75,8 @@ public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
         : base(page, pageSize, sorting, filter) { }
 }
 ```
+
+In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filters/Explicit/README.md`](Cross.DataFilter/Filters/Explicit/README.md)).
 
 ### AutoComplete Implementation
 
@@ -76,6 +87,21 @@ public sealed record MyAutoCompleteQuery : AutoCompleteQuery<MyFilter>
         : base(page, pageSize, filter) { }
 }
 ```
+
+### Rule filter (optional)
+
+```csharp
+IReadOnlyCollection<SortingDto>? sorting =
+[
+    new() { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc },
+    new() { SortColumnName = "Id", SortDirection = SortDirectionEnum.Asc },
+];
+var filtered = dataFilter.GetFiltered(db.Entities, filter, sorting);
+// paging: page starts at 1; null page/pageSize = no paging (same as PaginateAsync)
+var (data, count) = dataFilter.GetFilteredPaginated(db.Entities, filter, sorting, page: 1, pageSize: 20);
+```
+
+Register via `AddCrossDataFilter()` (registers `IDataFilterService`).
 
 ## Configuration
 

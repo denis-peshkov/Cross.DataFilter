@@ -11,15 +11,46 @@
     <NoWarn>1701;1702;1591;CS8618;NU1701;</NoWarn>
   </PropertyGroup>
 
-  <Target Name="DeleteBinObjFolders" BeforeTargets="Clean">
-    <RemoveDir Directories=".\bin" />
-    <Delete Files=".\obj\**\*.cs" />
-  </Target>
-
   <ItemGroup>
     <PackageReference Include="Cross.CQRS" Version="12.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.31" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Dtos\AutoCompleteResult.cs" />
+    <Compile Remove="Dtos\AutoCompleteGroupedResult.cs" />
+    <Compile Remove="Dtos\IHasPaging.cs" />
+    <Compile Remove="Dtos\SortedResult.cs" />
+    <Compile Remove="Dtos\NamedDto.cs" />
+    <Compile Remove="Dtos\PaginatedResult.cs" />
+    <Compile Remove="Attributes\NoSortAttribute.cs" />
+    <Compile Remove="Dtos\AutoCompleteItemDto.cs" />
+    <Compile Remove="Handlers\AutoCompleteQuery.cs" />
+    <Compile Remove="Handlers\AutoCompleteQueryValidator.cs" />
+    <Compile Remove="Handlers\AutoCompleteQueryHandler.cs" />
+    <Compile Remove="Handlers\PaginatedItemsQuery.cs" />
+    <Compile Remove="Extensions\PaginatedExtensions.cs" />
+    <Compile Remove="_REMOVE_Pagination\QueryableExtensions.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Attributes\" />
+    <Folder Include="Dtos\" />
+    <Folder Include="Handlers\" />
+    <Folder Include="_REMOVE_Pagination\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Enums\" />
+    <Folder Include="_REMOVE_Pagination\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="_REMOVE_Pagination\ServiceCollectionExtensions.cs" />
+    <Compile Remove="Attributes\SortByAttribute.cs" />
+    <Compile Remove="Attributes\RequiredSortAttribute.cs" />
+    <Compile Remove="Handlers\PaginatedItemsQueryValidator.cs" />
   </ItemGroup>
 
 </Project>
