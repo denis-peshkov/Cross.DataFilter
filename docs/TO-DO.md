@@ -23,9 +23,6 @@
 
 ## Низкий (техдолг / несогласованности)
 
-- `L1` — Удалить неиспользуемые `GroupedItemDto` + `GroupedAutoCompleteResult` (нет handler/pipeline), если grouped autocomplete не планируется.
-- `L2` — Убрать магический `Id` Asc fallback в `ApplyOrdering` при пустом sorting; дефолт только через `[Sort]` / явный sorting клиента.
-
 ---
 
 ## Принято (осознанный trade-off)

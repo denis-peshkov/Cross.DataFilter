@@ -107,7 +107,7 @@ Rule filtering is optional. If the same grid DTO is reused, run the rule engine 
 
 ### Grouped autocomplete DTOs
 
-The default handler returns `NamedDto`. Grouped rows use a separate public shape; the library does not ship a grouped handler.
+The default handler returns `NamedDto`. Hosts that return grouped autocomplete rows use `GroupedItemDto<TKey, TValue>` and `GroupedAutoCompleteResult<TKey, TValue>`.
 
 `GroupedItemDto<TKey, TValue>`:
 

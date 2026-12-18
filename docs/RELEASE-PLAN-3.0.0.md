@@ -93,6 +93,8 @@
 - TFM библиотеки: `net8.0`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
 - Remap `CollectionName` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `DataFilterService`).
+- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
+- Пустой client sorting: сначала `[Sort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 
 ---
 
@@ -108,6 +110,8 @@
 | ✅ CHANGELOG 3.0.0 | Секция `## v3.0.0` через `update-changelog.mjs` |
 | ✅ BREAKING 2.0.4→3.0.0 | TOC + секция namespace / rule filter |
 | ✅ #H1 nuspec EF Core | `config.nuspec` `Microsoft.EntityFrameworkCore` **8.0.8** → **8.0.31**, как в csproj |
+| ✅ #L1 grouped DTOs | dismissed: `GroupedAutoCompleteResult` нужен как публичный контракт; `GroupedItemDto` остаётся строкой этого результата |
+| ✅ #L2 Id Asc fallback | dismissed: пустой sorting → `[Sort]`, иначе `Id` Asc; так и должно быть для стабильной пагинации |
 
 ---
 
