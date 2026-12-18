@@ -18,35 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Dtos\AutoCompleteResult.cs" />
-    <Compile Remove="Dtos\AutoCompleteGroupedResult.cs" />
-    <Compile Remove="Dtos\IHasPaging.cs" />
-    <Compile Remove="Dtos\SortedResult.cs" />
-    <Compile Remove="Dtos\NamedDto.cs" />
-    <Compile Remove="Dtos\PaginatedResult.cs" />
-    <Compile Remove="Attributes\NoSortAttribute.cs" />
-    <Compile Remove="Dtos\AutoCompleteItemDto.cs" />
-    <Compile Remove="Handlers\AutoCompleteQuery.cs" />
-    <Compile Remove="Handlers\AutoCompleteQueryValidator.cs" />
-    <Compile Remove="Handlers\AutoCompleteQueryHandler.cs" />
-    <Compile Remove="Handlers\PaginatedItemsQuery.cs" />
-    <Compile Remove="Extensions\PaginatedExtensions.cs" />
-    <Compile Remove="_REMOVE_Pagination\QueryableExtensions.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Attributes\" />
-    <Folder Include="Dtos\" />
-    <Folder Include="Handlers\" />
-    <Folder Include="_REMOVE_Pagination\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Enums\" />
-    <Folder Include="_REMOVE_Pagination\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Compile Remove="_REMOVE_Pagination\ServiceCollectionExtensions.cs" />
     <Compile Remove="Attributes\SortByAttribute.cs" />
     <Compile Remove="Attributes\RequiredSortAttribute.cs" />
