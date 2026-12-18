@@ -116,7 +116,7 @@ Filter **property** names are **case-sensitive** (`Type.GetProperty`). JSON came
 
 ```csharp
 var fields = new List<FilterFieldDto>();
-OperandFilterExtensions.AddFilterField(
+FilterFieldExtensions.AddFilterField(
     fields,
     propertyInfos: typeof(Product).GetProperties(),
     entityName: "",
@@ -391,7 +391,7 @@ q = FilterRuleHelper.RuleIncludeProcessing(
 Int membership (`IN (...)`). Empty / null list = no extra filter:
 
 ```csharp
-var inList = OperandFilterExtensions.IntContains<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
+var inList = CollectionFilterExtensions.IntContains<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
 var q = db.Products.Where(inList);
 ```
 
@@ -403,4 +403,4 @@ var q = db.Products.Where(inList);
 
 ## See also
 
-- Implementation: `Extensions/FilterExtensions.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/OperandFilterExtensions.cs`
+- Implementation: `Extensions/FilterExtensions.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/OperandFilterExtensions.cs`, `Extensions/FilterFieldExtensions.cs`, `Extensions/CollectionFilterExtensions.cs`

@@ -18,7 +18,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ### Library
 
-- Added Rule `FilterExtensions` / helpers and `OperandFilterExtensions`.
+- Added Rule `FilterExtensions` / helpers, `OperandFilterExtensions`, `FilterFieldExtensions`, and `CollectionFilterExtensions`.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - Refined `ApplyOrdering` / pagination helpers after the folder split.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.
