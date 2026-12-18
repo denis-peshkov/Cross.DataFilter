@@ -9,6 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
+- Renamed `OrderingExtension` to `OrderingExtensions`, matching `PaginatedExtensions`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps).
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.

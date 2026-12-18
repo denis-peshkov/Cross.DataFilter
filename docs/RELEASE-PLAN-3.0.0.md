@@ -45,7 +45,7 @@
 
 ### H8. Sort по string вызывает `ToLower()` без null-guard
 
-⬜ `OrderingExtension.SortBy` для `string` строит `Expression.Call(exp, ToLower)`. Для nullable string ключа runtime/EF падает на `null`.
+⬜ `OrderingExtensions.SortBy` для `string` строит `Expression.Call(exp, ToLower)`. Для nullable string ключа runtime/EF падает на `null`.
 
 ### H9. Nested sort name не резолвится по сегментам
 

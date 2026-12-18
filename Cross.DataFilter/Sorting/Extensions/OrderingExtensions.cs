@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Sorting.Extensions;
 
-public static class OrderingExtension
+public static class OrderingExtensions
 {
     public static IOrderedQueryable<TEntity> ApplyOrdering<TEntity>(this IEnumerable<TEntity> source)
         => source.ApplyOrdering(Array.Empty<SortingDto>());
