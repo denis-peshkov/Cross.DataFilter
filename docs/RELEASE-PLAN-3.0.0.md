@@ -92,7 +92,7 @@
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
 - TFM библиотеки: `net8.0`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
-- Remap `CollectionName` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
+- Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
 - Пустой client sorting: сначала `[Sort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 

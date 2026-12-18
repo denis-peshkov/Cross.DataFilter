@@ -4,7 +4,7 @@ public static class CollectionFilterExtensions
 {
     private const string PROPERTY_TYPE_NAME = "Nullable`1";
 
-    public static Expression<Func<TEntity, bool>> IntContains<TEntity>(object fieldValue, string parameterName, string propertyName)
+    public static Expression<Func<TEntity, bool>> In<TEntity>(object fieldValue, string parameterName, string propertyName)
     {
         var propertyInfo = typeof(TEntity).GetProperty(propertyName);
         if (propertyInfo is null)

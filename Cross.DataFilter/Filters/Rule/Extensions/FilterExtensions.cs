@@ -60,7 +60,7 @@ public static class FilterExtensions
                     var filterPropertyInfoNameSplitted = filterPropertyInfoName.Split(FilterProtocol.REMAP_FIELD_SEPARATOR);
                     if (filterPropertyInfoNameSplitted.Length > 1 && remapFields != null)
                     {
-                        var collectionRemap = remapFields.Where(x => x.CollectionName == filterPropertyInfoName);
+                        var collectionRemap = remapFields.Where(x => x.MappedPath == filterPropertyInfoName);
                         var filterDestinationPropertyInfoName = filterPropertyInfoNameSplitted[1];
 
                         entities = FilterRuleHelper.RuleRemapProcessing(entities, collectionRemap, filterDestinationPropertyInfoName, filterPropertyInfoTargetValue, filterPropertyInfoValue);

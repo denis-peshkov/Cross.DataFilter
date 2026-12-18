@@ -6,5 +6,5 @@ public class RemapFieldDto
 
     public int DestinationFieldValue { get; set; }
 
-    public string CollectionName { get; set; }
+    public string MappedPath { get; set; }
 }

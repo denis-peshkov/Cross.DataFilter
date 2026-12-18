@@ -156,7 +156,7 @@ Lookup table when the UI filters a **label** and the entity stores an **int id**
 
 | Field | Meaning |
 |---|---|
-| `collectionName` | Must equal the **full** mapped path, including `_To_` |
+| `mappedPath` | Must equal the **full** mapped path, including `_To_` |
 | `sourceFieldValue` | Label shown in the UI (`Paid`) |
 | `destinationFieldValue` | Stored int on the entity (`1`) |
 
@@ -272,7 +272,7 @@ This matches orders that have a line with `SKU-1` **and** a (possibly different)
 
 ## Remap (label → id)
 
-Path must contain `_To_`. `RemapFieldDto.CollectionName` equals that full path.
+Path must contain `_To_`. `RemapFieldDto.MappedPath` equals that full path.
 
 ```csharp
 [IncludedMapping("Statuses_Name_To_StatusId")]
@@ -286,9 +286,9 @@ public string? StatusName { get; set; }
 ```csharp
 IReadOnlyCollection<RemapFieldDto> remapFields =
 [
-    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Paid", DestinationFieldValue = 1 },
-    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Open", DestinationFieldValue = 2 },
-    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Void", DestinationFieldValue = 3 },
+    new() { MappedPath = "Statuses_Name_To_StatusId", SourceFieldValue = "Paid", DestinationFieldValue = 1 },
+    new() { MappedPath = "Statuses_Name_To_StatusId", SourceFieldValue = "Open", DestinationFieldValue = 2 },
+    new() { MappedPath = "Statuses_Name_To_StatusId", SourceFieldValue = "Void", DestinationFieldValue = 3 },
 ];
 
 var filtered = source.ApplyFilter(filter, includeFilter: true, remapFields);
@@ -349,7 +349,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Two rules on one collection | Two `Any` — **not** the same child. |
 | Null navigation (in-memory) | May throw; EF usually translates to SQL NULL checks. |
 | Remap, no label matches | Id list empty → **no `Where` added** → all rows pass. Treat as “no match” on the host if the UI expects zero rows. |
-| Remap `CollectionName` typo | Empty lookup → same as no match → filter silently dropped. |
+| Remap `MappedPath` typo | Empty lookup → same as no match → filter silently dropped. |
 | Remap + `greaterThan` | Lookup matching only implements string rules (`contains`…`endsWith`). Numeric tokens do not filter the lookup list as numbers. |
 | Remap `notContains` | Same prefix bug as flat rules (`contains` wins). |
 
@@ -405,7 +405,7 @@ q = FilterRuleHelper.RuleIncludeProcessing(
 Int membership (`IN (...)`). Empty / null list = no extra filter:
 
 ```csharp
-var inList = CollectionFilterExtensions.IntContains<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
+var inList = CollectionFilterExtensions.In<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
 var q = db.Products.Where(inList);
 ```
 
