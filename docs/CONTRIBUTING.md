@@ -15,6 +15,7 @@ Thank you for your interest in the project.
 - Open backlog: [`docs/TO-DO.md`](TO-DO.md)
 - Sibling core library: [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS)
 - Filter guides: [`Filters/Explicit`](../Cross.DataFilter/Filters/Explicit/README.md), [`Filters/Rule`](../Cross.DataFilter/Filters/Rule/README.md)
+- Pagination / autocomplete: [`Pagination`](../Cross.DataFilter/Pagination/README.md)
 
 ---
 

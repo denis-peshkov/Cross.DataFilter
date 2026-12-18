@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Pagination.Handlers;
 
-public abstract record AutoCompleteQuery : Query<AutoCompleteResult>
+public abstract record AutoCompleteQuery : Query<AutoCompleteResult>, IHasPaging
 {
     public int? Page { get; }
 

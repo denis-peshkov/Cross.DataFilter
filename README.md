@@ -88,6 +88,8 @@ public sealed record MyAutoCompleteQuery : AutoCompleteQuery<MyFilter>
 }
 ```
 
+Paging, `IHasPaging`, and the autocomplete handler: [`Pagination/README.md`](Cross.DataFilter/Pagination/README.md).
+
 ### Rule filter (optional)
 
 ```csharp

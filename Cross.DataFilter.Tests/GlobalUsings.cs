@@ -5,6 +5,8 @@ global using System.Threading;
 global using System.Threading.Tasks;
 global using Cross.CQRS.Queries;
 global using Cross.DataFilter.Extensions;
+global using Cross.DataFilter.Pagination.Dtos;
+global using Cross.DataFilter.Pagination.Handlers;
 global using Cross.DataFilter.Tests.Common;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.Logging;

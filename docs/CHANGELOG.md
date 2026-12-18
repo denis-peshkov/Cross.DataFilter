@@ -18,17 +18,20 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Added `IDataFilterService` / rule helpers, advanced filter expressions, and DI registration.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - Refined `ApplyOrdering` / pagination helpers after the folder split.
+- `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.
 - Aligned pack `config.nuspec` `Microsoft.EntityFrameworkCore` dependency with the csproj (**8.0.31**).
 
 ### Tests
 
 - Updated pagination tests for the new handler namespaces.
 - Added coverage that sorting still accepts `[JsonPropertyName]` aliases after `[BindProperty]` matching was removed.
+- Added coverage that `AutoCompleteQuery` exposes paging through `IHasPaging`.
 
 ### Documentation
 
 - README and consumer docs: Apache-2.0 license, CONTRIBUTING moved to `docs/`.
 - Added Rule filter guide and `docs/BREAKING.md` section for the namespace split.
+- Added `Cross.DataFilter/Pagination/README.md` for paging, `IHasPaging`, and autocomplete.
 
 ### Repository tooling
 

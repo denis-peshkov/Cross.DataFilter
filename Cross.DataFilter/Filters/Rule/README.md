@@ -4,8 +4,6 @@
 
 The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and paging (`page` from 1) still apply after the filter.
 
-For host-owned typed LINQ, see [`Filters/Explicit`](../Explicit/README.md).
-
 ## When to use
 
 | Prefer Rule | Prefer Explicit |
@@ -381,10 +379,6 @@ Options:
 `OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `WellKnownRules` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
-
-### Autocomplete
-
-`AutoCompleteQuery<TFilter>` carries `filter` + optional paging (`pageSize` max 500 when set). Rule filtering is optional: the autocomplete handler’s `GetQuery(filter)` is host-defined. If the same grid DTO is reused, run `IDataFilterService` inside `GetQuery`.
 
 ## Direct helpers
 

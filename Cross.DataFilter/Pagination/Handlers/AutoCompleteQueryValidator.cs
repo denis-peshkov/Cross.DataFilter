@@ -1,7 +1,6 @@
 ﻿namespace Cross.DataFilter.Pagination.Handlers;
 
-public class AutoCompleteQueryValidator<T> : AbstractValidator<T>
-    where T : AutoCompleteQuery
+public class AutoCompleteQueryValidator : AbstractValidator<IHasPaging>
 {
     public AutoCompleteQueryValidator()
     {
