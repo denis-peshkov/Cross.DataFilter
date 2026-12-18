@@ -7,6 +7,8 @@ public static class FilterExtensions
 {
     /// <summary>
     /// Applies <c>value-|-rule</c> filters from <paramref name="filter"/> and returns the filtered query.
+    /// Default mode matches filter property names to root entity properties.
+    /// When <paramref name="includeFilter"/> is true, walks nested <c>_</c> paths and optional <c>_To_</c> remap.
     /// </summary>
     /// <typeparam name="TEntity">Entity type.</typeparam>
     /// <typeparam name="TFilter">Host filter DTO. Participating properties must stringify to the protocol.</typeparam>
@@ -24,7 +26,7 @@ public static class FilterExtensions
     {
         return includeFilter
             ? entities.ApplyIncludeFilter(filter, remapFields)
-            : ApplyFilter(entities, filter);
+            : entities.ApplyFlatFilter(filter);
     }
 
     /// <summary>
@@ -36,7 +38,7 @@ public static class FilterExtensions
     /// <param name="filter">Filter DTO. Must not be null.</param>
     /// <param name="remapFields">Label-to-id rows for remap paths.</param>
     /// <returns>Filtered query without sorting or paging.</returns>
-    public static IQueryable<TEntity> ApplyIncludeFilter<TEntity, TFilter>(
+    private static IQueryable<TEntity> ApplyIncludeFilter<TEntity, TFilter>(
         this IQueryable<TEntity> entities,
         TFilter filter,
         IReadOnlyCollection<RemapFieldDto>? remapFields = null)
@@ -77,7 +79,15 @@ public static class FilterExtensions
         return entities;
     }
 
-    private static IQueryable<TEntity> ApplyFilter<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter)
+    /// <summary>
+    /// Applies flat rules. Filter property names must match root entity properties.
+    /// </summary>
+    /// <typeparam name="TEntity">Entity type.</typeparam>
+    /// <typeparam name="TFilter">Host filter DTO.</typeparam>
+    /// <param name="entities">Source query.</param>
+    /// <param name="filter">Filter DTO. Must not be null.</param>
+    /// <returns>Filtered query without sorting or paging.</returns>
+    private static IQueryable<TEntity> ApplyFlatFilter<TEntity, TFilter>(this IQueryable<TEntity> entities, TFilter filter)
     {
         var filterPropertiesInfos = filter.GetType().GetProperties();
         foreach (var filterPropertyInfo in filterPropertiesInfos)

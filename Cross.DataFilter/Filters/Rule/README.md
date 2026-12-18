@@ -82,7 +82,7 @@ public sealed class ProductFilter
 }
 ```
 
-`filter: null` is not guarded: `ApplyFilter` / `ApplyIncludeFilter` call `filter.GetType()` and throw. Send `{}` or an empty DTO instance.
+`filter: null` is not guarded: `ApplyFilter` calls `filter.GetType()` and throws. Send `{}` or an empty DTO instance.
 
 ### Sorting — `SortingDto`
 
@@ -133,7 +133,7 @@ foreach (var field in fields)
 
 ### Structured operand — `FilterOperandDto`
 
-Frontend-friendly object form of one cell. **`ApplyFilter` / `ApplyIncludeFilter` do not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
+Frontend-friendly object form of one cell. **`ApplyFilter` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
 
 | Field | Meaning | Example |
 |---|---|---|
@@ -226,10 +226,11 @@ public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, Cance
 }
 ```
 
-| Method | Returns | Use |
+| Call | Returns | Use |
 |---|---|---|
-| `ApplyFilter(...)` | `IQueryable<T>` | Rule filter only |
-| `ApplyIncludeFilter(...)` | `IQueryable<T>` | Nested / remap rules only |
+| `ApplyFilter(filter)` | `IQueryable<T>` | Flat Rule filter on root entity properties |
+| `ApplyFilter(filter, includeFilter: true)` | `IQueryable<T>` | Nested `_` paths |
+| `ApplyFilter(filter, includeFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
 
 Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `includeFilter` and `remapFields` are off by default. Nested UI columns require `includeFilter: true`.
 
@@ -246,6 +247,8 @@ public sealed class OrderFilter
     [IncludedMapping("Lines_Sku")]
     public string? LineSku { get; set; }
 }
+
+var filtered = source.ApplyFilter(query.Filter ?? new OrderFilter(), includeFilter: true);
 ```
 
 | Path | Expression |
@@ -280,7 +283,18 @@ public string? StatusName { get; set; }
 // SQL-equivalent: StatusId == 1
 ```
 
-Several matching labels become **OR** of `equals` on the id property. Remap runs only inside `ApplyIncludeFilter` (`includeFilter: true`).
+```csharp
+IReadOnlyCollection<RemapFieldDto> remapFields =
+[
+    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Paid", DestinationFieldValue = 1 },
+    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Open", DestinationFieldValue = 2 },
+    new() { CollectionName = "Statuses_Name_To_StatusId", SourceFieldValue = "Void", DestinationFieldValue = 3 },
+];
+
+var filtered = source.ApplyFilter(filter, includeFilter: true, remapFields);
+```
+
+Several matching labels become **OR** of `equals` on the id property. Remap runs only when `includeFilter: true`.
 
 ## Corner cases and tricky queries
 
@@ -288,7 +302,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 
 | Frontend / DTO input | Engine behavior |
 |---|---|
-| `filter` omitted / `null` | `NullReferenceException` in `ApplyFilter` / `ApplyIncludeFilter`. Coalesce to `new TFilter()`. |
+| `filter` omitted / `null` | `NullReferenceException` in `ApplyFilter`. Coalesce to `new TFilter()`. |
 | `filter: {}` | No rules; sort + page only. |
 | Property `null` or `""` | Skipped. |
 | `"Widget"` (no `-|-`) | Skipped — **not** equals. |
@@ -399,7 +413,7 @@ var q = db.Products.Where(inList);
 
 - Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equals` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
 - Unknown flat property: skip. Unknown include leaf: `InvalidOperationException`.
-- `ApplyFilter` / `ApplyIncludeFilter` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
+- `ApplyFilter` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 
 ## See also
 

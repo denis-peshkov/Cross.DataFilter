@@ -26,7 +26,7 @@ Thank you for your interest in the project.
 - paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[Sort]` / `[RequiredSort]` / `[NoSort]`, `ApplyOrdering`);
-- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFilter` / `ApplyIncludeFilter`, `value-|-rule` protocol, optional remap / include paths).
+- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFilter`, `value-|-rule` protocol, optional remap / include paths).
 
 Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.
 
@@ -52,7 +52,7 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 
 ### Public surface is a contract
 
-`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `ApplyFilter` / `ApplyIncludeFilter` extensions, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
+`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `ApplyFilter` extension, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
 
 ### Minimal diff
 

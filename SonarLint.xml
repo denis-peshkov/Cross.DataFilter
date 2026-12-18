@@ -15,6 +15,15 @@
         </Parameter>
       </Parameters>
     </Rule>
+    <Rule>
+      <Key>S3776</Key>
+      <Parameters>
+        <Parameter>
+          <Key>threshold</Key>
+          <Value>20</Value>
+        </Parameter>
+      </Parameters>
+    </Rule>
   </Rules>
 </AnalysisInput>
-
+

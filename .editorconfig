@@ -24,6 +24,8 @@ dotnet_diagnostic.CA2007.severity = error
 # Sonar S107: too many method/ctor parameters (default 7)
 dotnet_code_quality.S107.max = 20
 dotnet_code_quality.S107.constructorMax = 20
+# Sonar S3776: Cognitive Complexity (default 15)
+dotnet_code_quality.S3776.threshold = 20
 
 # Test projects: CA2007 off (root-level and nested *.cs under *Tests*)
 [*.Tests/*.cs]
