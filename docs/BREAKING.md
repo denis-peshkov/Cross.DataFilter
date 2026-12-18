@@ -24,7 +24,7 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Query handlers | `Cross.DataFilter.Handlers` | `Cross.DataFilter.Pagination.Handlers` |
 | Pagination extensions | `Cross.DataFilter.Extensions` (`PaginatedExtensions`) | `Cross.DataFilter.Pagination.Extensions` |
 | Sort attributes / enums / ordering | `Cross.DataFilter.Attributes` / `.Enums` / `.Extensions` (`OrderingExtension`) | `Cross.DataFilter.Sorting.Attributes` / `.Enums` / `.Extensions` |
-| Host setup | README `services.AddCrossDataFilter()` | query extensions (`GetFiltered`, `PaginateAsync`, `ApplyOrdering`) |
+| Host setup | README `services.AddCrossDataFilter()` | query extensions (`ApplyFilter`, `PaginateAsync`, `ApplyOrdering`) |
 
 **Action:** update `using` directives (or fully-qualified names) for pagination, sorting, and DTO types. Drop `AddCrossDataFilter()` from host startup if it was copied from the README.
 
@@ -41,10 +41,10 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
-| Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`GetFiltered` / `GetIncludeFilter` on `IQueryable`, operators, remaps) |
-| Rule filter call | n/a (new) | `query.GetFiltered(filter)` then shared `PaginateAsync`. |
+| Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` / `ApplyIncludeFilter` on `IQueryable`, operators, remaps) |
+| Rule filter call | n/a (new) | `query.ApplyFilter(filter)` then shared `PaginateAsync`. |
 
-**Action:** optional new surface. Apply `GetFiltered` on the query, then sort and page with `PaginateAsync` or `ApplyOrdering` + `ApplyPaging`. Existing pagination/sort hosts keep working after the namespace updates above.
+**Action:** optional new surface. Call `ApplyFilter` on the query, then sort and page with `PaginateAsync` or `ApplyOrdering` + `ApplyPaging`. Existing pagination/sort hosts keep working after the namespace updates above.
 
 ### EF Core package
 

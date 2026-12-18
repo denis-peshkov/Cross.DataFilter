@@ -10,7 +10,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
-- Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`GetFiltered` / `GetIncludeFilter` extensions, operators, remaps).
+- Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` / `ApplyIncludeFilter` extensions, operators, remaps).
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.
 - Removed README `AddCrossDataFilter()` setup. Hosts call query extensions directly.
 - Dropped `[BindProperty]` sort aliases and the ASP.NET Core dependency (`Microsoft.AspNetCore.Mvc.Core` **2.3.0**). Sort columns still match the CLR property name and `[JsonPropertyName]`. The published nuspec no longer lists `Microsoft.AspNetCore.Mvc.Core`.
@@ -29,14 +29,14 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Updated pagination tests for the new handler namespaces.
 - Added coverage that sorting still accepts `[JsonPropertyName]` aliases after `[BindProperty]` matching was removed.
 - Added coverage that `AutoCompleteQuery` exposes paging through `IHasPaging`.
-- Added coverage that `GetFiltered` applies Rule filters on the query and leaves sorting/paging to `PaginateAsync`.
+- Added coverage that `ApplyFilter` applies Rule filters on the query and leaves sorting/paging to `PaginateAsync`.
 
 ### Documentation
 
 - README and consumer docs: Apache-2.0 license, CONTRIBUTING moved to `docs/`.
 - Added Rule filter guide and `docs/BREAKING.md` section for the namespace split.
 - Added `Cross.DataFilter/Pagination/README.md` for paging, `IHasPaging`, and autocomplete.
-- Rule docs: handlers call `GetFiltered` then sort and page with shared `PaginateAsync`.
+- Rule docs: handlers call `ApplyFilter` then sort and page with shared `PaginateAsync`.
 
 ### Repository tooling
 

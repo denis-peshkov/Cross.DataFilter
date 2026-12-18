@@ -15,7 +15,7 @@ public static class FilterExtensions
     /// <param name="includeFilter">When true, walk nested <c>_</c> paths and optional remap.</param>
     /// <param name="remapFields">Label-to-id rows used when <paramref name="includeFilter"/> is true.</param>
     /// <returns>Filtered query without sorting or paging.</returns>
-    public static IQueryable<TEntity> GetFiltered<TEntity, TFilter>(
+    public static IQueryable<TEntity> ApplyFilter<TEntity, TFilter>(
         this IQueryable<TEntity> entities,
         TFilter filter,
         bool includeFilter = false,
@@ -23,8 +23,8 @@ public static class FilterExtensions
         where TEntity : class
     {
         return includeFilter
-            ? entities.GetIncludeFilter(filter, remapFields)
-            : GetFilter(entities, filter);
+            ? entities.ApplyIncludeFilter(filter, remapFields)
+            : ApplyFilter(entities, filter);
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public static class FilterExtensions
     /// <param name="filter">Filter DTO. Must not be null.</param>
     /// <param name="remapFields">Label-to-id rows for remap paths.</param>
     /// <returns>Filtered query without sorting or paging.</returns>
-    public static IQueryable<TEntity> GetIncludeFilter<TEntity, TFilter>(
+    public static IQueryable<TEntity> ApplyIncludeFilter<TEntity, TFilter>(
         this IQueryable<TEntity> entities,
         TFilter filter,
         IReadOnlyCollection<RemapFieldDto>? remapFields = null)
@@ -77,7 +77,7 @@ public static class FilterExtensions
         return entities;
     }
 
-    private static IQueryable<TEntity> GetFilter<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter)
+    private static IQueryable<TEntity> ApplyFilter<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter)
     {
         var filterPropertiesInfos = filter.GetType().GetProperties();
         foreach (var filterPropertyInfo in filterPropertiesInfos)

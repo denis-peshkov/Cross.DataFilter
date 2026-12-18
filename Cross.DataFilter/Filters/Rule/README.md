@@ -1,6 +1,6 @@
 ﻿# Rule filter
 
-`Filters/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `GetFiltered` reflects over the DTO and builds LINQ `Where`.
+`Filters/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `ApplyFilter` reflects over the DTO and builds LINQ `Where`.
 
 The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and paging (`page` from 1) still apply after the filter.
 
@@ -18,7 +18,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 Grid filter panel
   → JSON body / query string
   → PaginatedItemsQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
-  → handler: source.GetFiltered(...) then PaginateAsync(...)
+  → handler: source.ApplyFilter(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
 ```
 
@@ -82,7 +82,7 @@ public sealed class ProductFilter
 }
 ```
 
-`filter: null` is not guarded: `GetFiltered*` calls `filter.GetType()` and throws. Send `{}` or an empty DTO instance.
+`filter: null` is not guarded: `ApplyFilter` / `ApplyIncludeFilter` call `filter.GetType()` and throw. Send `{}` or an empty DTO instance.
 
 ### Sorting — `SortingDto`
 
@@ -133,7 +133,7 @@ foreach (var field in fields)
 
 ### Structured operand — `FilterOperandDto`
 
-Frontend-friendly object form of one cell. **`GetFiltered*` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
+Frontend-friendly object form of one cell. **`ApplyFilter` / `ApplyIncludeFilter` do not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
 
 | Field | Meaning | Example |
 |---|---|---|
@@ -142,7 +142,7 @@ Frontend-friendly object form of one cell. **`GetFiltered*` does not read this t
 | `value` | Raw value, **without** `-|-` | `Widget` |
 | `logicalOperator` | `And` / `Or` (only `GetLambdaExpression`) | `And` |
 
-Map to the string protocol used by `GetFiltered`:
+Map to the string protocol used by `ApplyFilter`:
 
 ```csharp
 static string ToRuleCell(FilterOperandDto operand)
@@ -193,7 +193,7 @@ A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is 
 
 `inRange` value is `from_to` (underscore). Both ends are inclusive (`>=` and `<=`).
 
-Several filled filter properties combine with **AND**. `GetFiltered` has **no OR** between columns. OR / mixed logic needs `OperandFilterExtensions.GetLambdaExpression` or host `Where`.
+Several filled filter properties combine with **AND**. `ApplyFilter` has **no OR** between columns. OR / mixed logic needs `OperandFilterExtensions.GetLambdaExpression` or host `Where`.
 
 ### Value encoding by CLR type
 
@@ -216,7 +216,7 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
 {
     var source = _db.Products.AsNoTracking();
-    var filtered = source.GetFiltered(query.Filter ?? new ProductFilter());
+    var filtered = source.ApplyFilter(query.Filter ?? new ProductFilter());
 
     return await filtered.PaginateAsync(
         query.Page,
@@ -228,8 +228,8 @@ public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, Cance
 
 | Method | Returns | Use |
 |---|---|---|
-| `GetFiltered(...)` | `IQueryable<T>` | Rule filter only |
-| `GetIncludeFilter(...)` | `IQueryable<T>` | Nested / remap rules only |
+| `ApplyFilter(...)` | `IQueryable<T>` | Rule filter only |
+| `ApplyIncludeFilter(...)` | `IQueryable<T>` | Nested / remap rules only |
 
 Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `includeFilter` and `remapFields` are off by default. Nested UI columns require `includeFilter: true`.
 
@@ -280,7 +280,7 @@ public string? StatusName { get; set; }
 // SQL-equivalent: StatusId == 1
 ```
 
-Several matching labels become **OR** of `equals` on the id property. Remap runs only inside `GetIncludeFilter` (`includeFilter: true`).
+Several matching labels become **OR** of `equals` on the id property. Remap runs only inside `ApplyIncludeFilter` (`includeFilter: true`).
 
 ## Corner cases and tricky queries
 
@@ -288,7 +288,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 
 | Frontend / DTO input | Engine behavior |
 |---|---|
-| `filter` omitted / `null` | `NullReferenceException` in `GetFiltered*`. Coalesce to `new TFilter()`. |
+| `filter` omitted / `null` | `NullReferenceException` in `ApplyFilter` / `ApplyIncludeFilter`. Coalesce to `new TFilter()`. |
 | `filter: {}` | No rules; sort + page only. |
 | Property `null` or `""` | Skipped. |
 | `"Widget"` (no `-|-`) | Skipped — **not** equals. |
@@ -399,7 +399,7 @@ var q = db.Products.Where(inList);
 
 - Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equals` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
 - Unknown flat property: skip. Unknown include leaf: `InvalidOperationException`.
-- `GetFiltered*` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
+- `ApplyFilter` / `ApplyIncludeFilter` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 
 ## See also
 
