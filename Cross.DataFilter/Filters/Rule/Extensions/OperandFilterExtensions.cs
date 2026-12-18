@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Extensions;
 
-public static class AdvancedFilterExtensions
+public static class OperandFilterExtensions
 {
     private const string PROPERTY_TYPE_NAME = "Nullable`1";
 

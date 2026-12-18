@@ -16,9 +16,6 @@
 
 ## Средний (противоречия / баги контрактов)
 
-- `M1` — `IDataFilterService` → filter-only: убрать `GetFiltered(… page …)`, `GetFilteredPaginated`, `GetPaginated`; page/sort в handler через общий `PaginateAsync` / `ApplyOrdering`+`ApplyPaging`.
-- `M2` — После `M1`: подчистить README / docs под Rule = только rule-filter + общий Pagination.
-
 ---
 
 ## Низкий (техдолг / несогласованности)

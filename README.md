@@ -98,20 +98,12 @@ IReadOnlyCollection<SortingDto>? sorting =
     new() { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc },
     new() { SortColumnName = "Id", SortDirection = SortDirectionEnum.Asc },
 ];
-var filtered = dataFilter.GetFiltered(db.Entities, filter, sorting);
-// paging: page starts at 1; null page/pageSize = no paging (same as PaginateAsync)
-var (data, count) = dataFilter.GetFilteredPaginated(db.Entities, filter, sorting, page: 1, pageSize: 20);
+var filtered = db.Entities.GetFiltered(filter);
+// paging: page starts at 1; null page/pageSize = no paging
+var page = await filtered.PaginateAsync(page: 1, pageSize: 20, sorting, cancellationToken);
 ```
 
-Register via `AddCrossDataFilter()` (registers `IDataFilterService`). Details and examples: [`Filters/Rule/README.md`](Cross.DataFilter/Filters/Rule/README.md).
-
-## Configuration
-
-### Basic Setup
-
-```csharp
-services.AddCrossDataFilter();
-```
+Call `GetFiltered` on the query. Details and examples: [`Filters/Rule/README.md`](Cross.DataFilter/Filters/Rule/README.md).
 
 ## Issues and Pull Request
 

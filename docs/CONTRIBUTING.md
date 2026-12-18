@@ -26,8 +26,7 @@ Thank you for your interest in the project.
 - paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[Sort]` / `[RequiredSort]` / `[NoSort]`, `ApplyOrdering`);
-- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`IDataFilterService`, `value-|-rule` protocol, optional remap / include paths);
-- DI: `AddCrossDataFilter()` in `Cross.DataFilter.Extensions`.
+- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`GetFiltered` / `GetIncludeFilter`, `value-|-rule` protocol, optional remap / include paths).
 
 Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.
 
@@ -53,7 +52,7 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 
 ### Public surface is a contract
 
-`PaginatedItemsQuery*`, `AutoCompleteQuery*`, `IDataFilterService`, public DTOs / attributes / extensions, `AddCrossDataFilter()`, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
+`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `GetFiltered` / `GetIncludeFilter` extensions, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
 
 ### Minimal diff
 
@@ -73,7 +72,7 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 
 ### In scope
 
-- `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filters/Explicit`, `Filters/Rule`, `Extensions/` for DI);
+- `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filters/Explicit`, `Filters/Rule`);
 - `Cross.DataFilter.Tests/` — unit / integration tests;
 - `README.md`, filter READMEs, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`;
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.

@@ -33,7 +33,7 @@
 
 ### H4. Advanced filter не ходит по dotted field
 
-⬜ `AdvancedFilterExtensions.BuildExpression` берёт `typeof(TEntity).GetProperty(propertyName)`. Имя вида `Address.City` даёт `null`, выражение `null`. `AddAdvancedFilterField` при непустом `entityName` как раз отдаёт `Entity.Property`. `DataFilterService` dotted path отдельно ведёт в `RuleIncludeProcessing` (`_`).
+⬜ `OperandFilterExtensions.BuildExpression` берёт `typeof(TEntity).GetProperty(propertyName)`. Имя вида `Address.City` даёт `null`, выражение `null`. `AddAdvancedFilterField` при непустом `entityName` как раз отдаёт `Entity.Property`. `FilterExtensions` dotted path отдельно ведёт в `RuleIncludeProcessing` (`_`).
 
 ### H5. Remap без совпадений не фильтрует
 
@@ -92,7 +92,7 @@
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
 - TFM библиотеки: `net8.0`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
-- Remap `CollectionName` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `DataFilterService`).
+- Remap `CollectionName` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
 - Пустой client sorting: сначала `[Sort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 
@@ -103,7 +103,7 @@
 | # | Суть |
 |---|---|
 | ✅ Namespace split | `Dtos`/`Handlers` → `Pagination.*`, sort types → `Sorting.*` |
-| ✅ Rule filter API | Добавлены `Filters.Rule` + `IDataFilterService` + Rule README |
+| ✅ Rule filter API | Добавлены `Filters.Rule` + `GetFiltered` / `GetIncludeFilter` + Rule README |
 | ✅ #M1 `_REMOVE_Pagination` | Каталог удалён из product tree (leftover 2.0.0) |
 | ✅ #L1 LICENSE badge | README badge ведёт на `LICENSE.md` (leftover 2.0.0) |
 | ✅ #H7 CollectionName full path | dismissed: контракт — полный path `_To_`, код и Rule README совпадают |
@@ -112,6 +112,11 @@
 | ✅ #H1 nuspec EF Core | `config.nuspec` `Microsoft.EntityFrameworkCore` **8.0.8** → **8.0.31**, как в csproj |
 | ✅ #L1 grouped DTOs | dismissed: `GroupedAutoCompleteResult` нужен как публичный контракт; `GroupedItemDto` остаётся строкой этого результата |
 | ✅ #L2 Id Asc fallback | dismissed: пустой sorting → `[Sort]`, иначе `Id` Asc; так и должно быть для стабильной пагинации |
+| ✅ #M1 IDataFilterService filter-only | Убраны paging/sort overloads; host после `GetFiltered` зовёт `PaginateAsync` |
+| ✅ #M2 Rule docs | README / Rule README / Pagination README описывают filter-only сервис + общий Pagination |
+| ✅ Rule filter extensions | `IDataFilterService` / `DataFilterService` сняты; `GetFiltered` / `GetIncludeFilter` — расширения `IQueryable` |
+| ✅ Remove empty AddCrossDataFilter | Пустой DI-метод и упоминания в README / CONTRIBUTING сняты |
+| ✅ Rename Rule filter types | `FilterExtensions`, `OperandFilterExtensions`, `FilterOperandDto` |
 
 ---
 

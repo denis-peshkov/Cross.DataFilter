@@ -1,40 +1,45 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Services;
+﻿namespace Cross.DataFilter.Filters.Rule.Extensions;
 
-public class DataFilterService : IDataFilterService
+/// <summary>
+/// Rule-filter engine. Sorting and paging stay on shared Pagination / Sorting helpers.
+/// </summary>
+public static class FilterExtensions
 {
-    /// <inheritdoc />
-    public (int Count, IQueryable<TEntity> Data) GetFiltered<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter, IReadOnlyCollection<SortingDto>? sorting, int? page, int? pageSize, bool includeFilter = false)
+    /// <summary>
+    /// Applies <c>value-|-rule</c> filters from <paramref name="filter"/> and returns the filtered query.
+    /// </summary>
+    /// <typeparam name="TEntity">Entity type.</typeparam>
+    /// <typeparam name="TFilter">Host filter DTO. Participating properties must stringify to the protocol.</typeparam>
+    /// <param name="entities">Source query.</param>
+    /// <param name="filter">Filter DTO. Must not be null.</param>
+    /// <param name="includeFilter">When true, walk nested <c>_</c> paths and optional remap.</param>
+    /// <param name="remapFields">Label-to-id rows used when <paramref name="includeFilter"/> is true.</param>
+    /// <returns>Filtered query without sorting or paging.</returns>
+    public static IQueryable<TEntity> GetFiltered<TEntity, TFilter>(
+        this IQueryable<TEntity> entities,
+        TFilter filter,
+        bool includeFilter = false,
+        IReadOnlyCollection<RemapFieldDto>? remapFields = null)
         where TEntity : class
     {
-        var (entitiesQueryable, count) = GetFilteredPaginated(entities, filter, sorting, page, pageSize, includeFilter);
-
-        return (Count: count, Data: entitiesQueryable);
+        return includeFilter
+            ? entities.GetIncludeFilter(filter, remapFields)
+            : GetFilter(entities, filter);
     }
 
-    /// <inheritdoc />
-    public IQueryable<TEntity> GetFiltered<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter, IReadOnlyCollection<SortingDto>? sorting, bool includeFilter = false, IReadOnlyCollection<RemapFieldDto>? remapFields = null)
-        where TEntity : class
-    {
-        entities = includeFilter ? GetIncludeFilter(entities, filter, remapFields) : GetFilter(entities, filter);
-
-        return entities.ApplyOrdering(sorting);
-    }
-
-    /// <inheritdoc />
-    public (IQueryable<TEntity> Data, int Count) GetFilteredPaginated<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter, IReadOnlyCollection<SortingDto>? sorting, int? page, int? pageSize, bool includeFilter = false, IReadOnlyCollection<RemapFieldDto>? remapFields = null)
-        where TEntity : class
-    {
-        entities = includeFilter ? GetIncludeFilter(entities, filter, remapFields) : GetFilter(entities, filter);
-
-        var ordered = entities.ApplyOrdering(sorting);
-        var count = ordered.Count();
-        var paged = ordered.ApplyPaging(page, pageSize);
-
-        return (paged, count);
-    }
-
-    /// <inheritdoc />
-    public IQueryable<TEntity> GetIncludeFilter<TEntity, TFilter>(IQueryable<TEntity> entities, TFilter filter, IReadOnlyCollection<RemapFieldDto>? remapFields = null)
+    /// <summary>
+    /// Applies nested and remap rules. Paths use <c>_</c>; remap paths contain <c>_To_</c>.
+    /// </summary>
+    /// <typeparam name="TEntity">Entity type.</typeparam>
+    /// <typeparam name="TFilter">Host filter DTO.</typeparam>
+    /// <param name="entities">Source query.</param>
+    /// <param name="filter">Filter DTO. Must not be null.</param>
+    /// <param name="remapFields">Label-to-id rows for remap paths.</param>
+    /// <returns>Filtered query without sorting or paging.</returns>
+    public static IQueryable<TEntity> GetIncludeFilter<TEntity, TFilter>(
+        this IQueryable<TEntity> entities,
+        TFilter filter,
+        IReadOnlyCollection<RemapFieldDto>? remapFields = null)
     {
         var filterPropertiesInfos = filter.GetType().GetProperties();
         foreach (var filterPropertyInfo in filterPropertiesInfos)
@@ -91,14 +96,5 @@ public class DataFilterService : IDataFilterService
         }
 
         return entities;
-    }
-
-    /// <inheritdoc />
-    public (IQueryable<TEntity> Data, int Count) GetPaginated<TEntity>(IQueryable<TEntity> entities, int? page, int? pageSize)
-        where TEntity : class
-    {
-        var ordered = entities.ApplyOrdering(sorting: null);
-        var count = ordered.Count();
-        return (ordered.ApplyPaging(page, pageSize), count);
     }
 }

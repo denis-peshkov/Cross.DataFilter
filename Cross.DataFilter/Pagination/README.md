@@ -21,7 +21,7 @@ var page = source
     .ApplyPaging(page: 2, pageSize: 20);
 ```
 
-`PaginateAsync` orders, pages, materializes the page, and counts the filtered source:
+`PaginateAsync` orders, pages, materializes the page, and counts the source. Apply a Rule or Explicit filter first, then paginate:
 
 ```csharp
 return await source.PaginateAsync(

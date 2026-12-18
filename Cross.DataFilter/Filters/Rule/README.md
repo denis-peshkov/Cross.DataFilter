@@ -1,6 +1,6 @@
 ﻿# Rule filter
 
-`Filters/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `IDataFilterService` reflects over the DTO and builds LINQ `Where`.
+`Filters/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `GetFiltered` reflects over the DTO and builds LINQ `Where`.
 
 The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and paging (`page` from 1) still apply after the filter.
 
@@ -18,14 +18,8 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 Grid filter panel
   → JSON body / query string
   → PaginatedItemsQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
-  → handler: IDataFilterService.GetFilteredPaginated(...)
+  → handler: source.GetFiltered(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
-```
-
-Register once:
-
-```csharp
-services.AddCrossDataFilter(); // IDataFilterService → DataFilterService
 ```
 
 Typical POST body the frontend sends (camelCase JSON):
@@ -122,7 +116,7 @@ Filter **property** names are **case-sensitive** (`Type.GetProperty`). JSON came
 
 ```csharp
 var fields = new List<FieldDto>();
-AdvancedFilterExtensions.AddAdvancedFilterField(
+OperandFilterExtensions.AddAdvancedFilterField(
     fields,
     propertyInfos: typeof(Product).GetProperties(),
     entityName: "",
@@ -137,7 +131,7 @@ foreach (var field in fields)
 }
 ```
 
-### Structured operand — `AdvancedFilterOperandDto`
+### Structured operand — `FilterOperandDto`
 
 Frontend-friendly object form of one cell. **`GetFiltered*` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
 
@@ -148,10 +142,10 @@ Frontend-friendly object form of one cell. **`GetFiltered*` does not read this t
 | `value` | Raw value, **without** `-|-` | `Widget` |
 | `logicalOperator` | `And` / `Or` (only `GetLambdaExpression`) | `And` |
 
-Map to the string protocol used by `IDataFilterService`:
+Map to the string protocol used by `GetFiltered`:
 
 ```csharp
-static string ToRuleCell(AdvancedFilterOperandDto operand)
+static string ToRuleCell(FilterOperandDto operand)
     => $"{operand.Value}{WellKnownFilterSettings.FILTER_SEPARATOR}{operand.Operator}";
 // "Widget-|-contains"
 ```
@@ -199,7 +193,7 @@ A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is 
 
 `inRange` value is `from_to` (underscore). Both ends are inclusive (`>=` and `<=`).
 
-Several filled filter properties combine with **AND**. `IDataFilterService` has **no OR** between columns. OR / mixed logic needs `AdvancedFilterExtensions.GetLambdaExpression` or host `Where`.
+Several filled filter properties combine with **AND**. `GetFiltered` has **no OR** between columns. OR / mixed logic needs `OperandFilterExtensions.GetLambdaExpression` or host `Where`.
 
 ### Value encoding by CLR type
 
@@ -219,32 +213,25 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 ## Handler
 
 ```csharp
-public PaginatedResult<Product> Handle(GetProductsQuery query)
+public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
 {
     var source = _db.Products.AsNoTracking();
+    var filtered = source.GetFiltered(query.Filter ?? new ProductFilter());
 
-    var (data, count) = _dataFilter.GetFilteredPaginated(
-        source,
-        query.Filter ?? new ProductFilter(),
+    return await filtered.PaginateAsync(
+        query.Page,
+        query.PageSize,
         query.Sorting,
-        page: query.Page,
-        pageSize: query.PageSize);
-
-    return new PaginatedResult<Product>(query.Page, query.PageSize, count, data.ToList());
+        cancellationToken);
 }
 ```
 
-Overloads:
-
 | Method | Returns | Use |
 |---|---|---|
-| `GetFiltered(..., sorting)` | `IQueryable<T>` | Filter + sort, no paging |
-| `GetFilteredPaginated(...)` | `(Data, Count)` | Preferred for grids |
-| `GetFiltered(..., page, pageSize)` | `(Count, Data)` | Same work, **tuple order reversed** |
-| `GetPaginated(...)` | `(Data, Count)` | Paging only, no filter |
-| `GetIncludeFilter(...)` | `IQueryable<T>` | Nested / remap rules only, no sort |
+| `GetFiltered(...)` | `IQueryable<T>` | Rule filter only |
+| `GetIncludeFilter(...)` | `IQueryable<T>` | Nested / remap rules only |
 
-`includeFilter` and `remapFields` are off by default. Nested UI columns require `includeFilter: true`.
+Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `includeFilter` and `remapFields` are off by default. Nested UI columns require `includeFilter: true`.
 
 ## Nested / include filter
 
@@ -369,7 +356,7 @@ The string protocol allows **one** cell per DTO property. “Name contains A **o
 Options:
 
 1. Add two DTO fields mapped to the same entity property (include + `[IncludedMapping("Name")]` twice) — still AND between properties.
-2. Map `AdvancedFilterOperandDto[]` to `GetLambdaExpression`. Remember: all `And` clauses are folded, all `Or` clauses are folded, then the two groups combine with **OR** — not left-to-right precedence.
+2. Map `FilterOperandDto[]` to `GetLambdaExpression`. Remember: all `And` clauses are folded, all `Or` clauses are folded, then the two groups combine with **OR** — not left-to-right precedence.
 
 ```csharp
 // (Name contains Widget AND Price >= 10) OR (Sku starts with OLD)
@@ -404,7 +391,7 @@ q = FilterRuleHelper.RuleIncludeProcessing(
 Int membership (`IN (...)`). Empty / null list = no extra filter:
 
 ```csharp
-var inList = AdvancedFilterExtensions.IntContains<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
+var inList = OperandFilterExtensions.IntContains<Product>(new List<int> { 1, 2, 5 }, "p", "Id");
 var q = db.Products.Where(inList);
 ```
 
@@ -416,4 +403,4 @@ var q = db.Products.Where(inList);
 
 ## See also
 
-- Implementation: `Services/DataFilterService.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/AdvancedFilterExtensions.cs`
+- Implementation: `Extensions/FilterExtensions.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/OperandFilterExtensions.cs`
