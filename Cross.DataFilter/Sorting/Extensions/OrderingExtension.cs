@@ -90,8 +90,7 @@ public static class OrderingExtension
         {
             currentProp = currentProps
                     .Where(x => string.Equals(x.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(x.GetCustomAttribute<JsonPropertyNameAttribute>()?.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase) // used for body
-                        || string.Equals(x.GetCustomAttribute<BindPropertyAttribute>()?.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase)) // used for query params
+                        || string.Equals(x.GetCustomAttribute<JsonPropertyNameAttribute>()?.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase))
                     .FirstOrDefault()
                 ?? throw new NotSupportedException();
 

@@ -51,7 +51,7 @@ reviews:
         Prefer findings on TargetFramework (this library is net8.0):
         TargetFramework / lib groups / dependency groups must stay aligned
         between Cross.DataFilter.csproj and config.nuspec (Cross.CQRS,
-        Entity Framework Core, AspNetCore.Mvc.Core). Flag missing LICENSE.md
+        Entity Framework Core). Flag missing LICENSE.md
         or stale releaseNotes links to CHANGELOG / BREAKING.
     - path: "**/*Tests*/**"
       instructions: |

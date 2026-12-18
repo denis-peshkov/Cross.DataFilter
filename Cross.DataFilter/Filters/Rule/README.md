@@ -96,7 +96,7 @@ public sealed class ProductFilter
 
 | Field | Type | Role |
 |---|---|---|
-| `sortColumnName` | `string` | Entity property. Matched **case-insensitively**. Also accepts `[JsonPropertyName]` / `[BindProperty]` names. Nested path uses `.` (`customer.name`). |
+| `sortColumnName` | `string` | Entity property. Matched **case-insensitively**. Also accepts `[JsonPropertyName]` names. Nested path uses `.` (`customer.name`). |
 | `sortDirection` | `Asc` \| `Desc` \| omitted | Omitted → `Asc`. Enum numeric values: `Asc = 1`, `Desc = 2`. |
 
 Unknown sort column → `ArgumentException`. `[NoSort]` on the property → `ArgumentException`. If the client sends no sorting, the engine uses `[Sort]` attributes, otherwise `Id` ascending when `Id` exists.

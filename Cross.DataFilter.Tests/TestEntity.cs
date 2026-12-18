@@ -3,6 +3,8 @@
 public class TestEntity
 {
     public int Id { get; set; }
+
+    [JsonPropertyName("entityName")]
     public string Name { get; set; }
 }
 

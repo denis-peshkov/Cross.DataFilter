@@ -29,7 +29,6 @@ global using Cross.DataFilter.Sorting.Dtos;
 global using Cross.DataFilter.Sorting.Enums;
 global using Cross.DataFilter.Sorting.Extensions;
 global using FluentValidation;
-global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Logging;

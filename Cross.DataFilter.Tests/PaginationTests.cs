@@ -154,4 +154,29 @@ public class PaginationTests
         Assert.That(result.Data.First().Name, Is.EqualTo("Test 5"));
         Assert.That(result.Data.Last().Name, Is.EqualTo("Test 4"));
     }
+
+    [Test]
+    [Category(TestCategory.INTEGRATION)]
+    public async Task GivenJsonPropertyNameSort_WhenHandle_ThenReturnsSortedPage()
+    {
+        // Arrange
+        var query = new TestEntityPaginationQuery(
+            1,
+            2,
+            new[]
+            {
+                new SortingDto { SortColumnName = "entityName", SortDirection = SortDirectionEnum.Desc }
+            },
+            null);
+
+        var handler = new TestEntityPaginationQueryHandler(logger, _dbContext);
+
+        // Act
+        var result = await handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.Data.First().Name, Is.EqualTo("Test 5"));
+        Assert.That(result.Data.Last().Name, Is.EqualTo("Test 4"));
+    }
 }

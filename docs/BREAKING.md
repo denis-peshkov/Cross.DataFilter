@@ -44,6 +44,15 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 **Action:** restore EF Core **8.0.31** or a compatible later **8.0.x** patch. The published nuspec lower bound now matches the library `PackageReference`.
 
+### Sort aliases and ASP.NET Core
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| Sort column alias | CLR name, `[JsonPropertyName]`, or `[BindProperty]` | CLR name or `[JsonPropertyName]` |
+| ASP.NET Core dependency | NuGet `Microsoft.AspNetCore.Mvc.Core` **2.3.0** | none |
+
+**Action:** send `sortColumnName` as the entity property name or its `[JsonPropertyName]`. If a host sorted by a `[BindProperty(Name = "...")]` alias, switch that alias to `[JsonPropertyName]` or the property name. The package no longer pulls ASP.NET Core.
+
 ---
 
 ## From 1.0.1 to 2.0.0
