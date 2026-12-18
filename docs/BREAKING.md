@@ -28,6 +28,15 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 **Action:** update `using` directives (or fully-qualified names) for pagination, sorting, and DTO types.
 
+### Grouped autocomplete DTOs
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| Grouped row | `Cross.DataFilter.Dtos.AutoCompleteItemDto<TKey, TValue>` | `Cross.DataFilter.Pagination.Dtos.GroupedItemDto<TKey, TValue>` |
+| Grouped result | `Cross.DataFilter.Dtos.AutoCompleteGroupedResult<TKey, TValue>` | `Cross.DataFilter.Pagination.Dtos.GroupedAutoCompleteResult<TKey, TValue>` |
+
+**Action:** rename host references to `GroupedItemDto<TKey, TValue>` and `GroupedAutoCompleteResult<TKey, TValue>`.
+
 ### Rule filter API
 
 | Area | Was (2.0.4) | Now (3.0.0) |

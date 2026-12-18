@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Pagination.Dtos;
 
-public class AutoCompleteItemDto<TKey, TValue>
+public class GroupedItemDto<TKey, TValue>
 {
     public string GroupName { get; set; }
 

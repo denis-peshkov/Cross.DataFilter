@@ -9,6 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
+- Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`IDataFilterService`, operators, remaps).
 - Dropped `[BindProperty]` sort aliases and the ASP.NET Core dependency (`Microsoft.AspNetCore.Mvc.Core` **2.3.0**). Sort columns still match the CLR property name and `[JsonPropertyName]`. The published nuspec no longer lists `Microsoft.AspNetCore.Mvc.Core`.
 - Consumer notes: `docs/BREAKING.md` **From 2.0.4 to 3.0.0**.

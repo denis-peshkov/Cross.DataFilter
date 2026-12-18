@@ -104,3 +104,18 @@ public sealed class GetProductsAutoCompleteQueryHandler
 Result — `AutoCompleteResult`: `data` (`NamedDto`: `id`, `name`) and `hasMore`.
 
 Rule filtering is optional. If the same grid DTO is reused, run the rule engine inside `GetQuery`.
+
+### Grouped autocomplete DTOs
+
+The default handler returns `NamedDto`. Grouped rows use a separate public shape; the library does not ship a grouped handler.
+
+`GroupedItemDto<TKey, TValue>`:
+
+| Field | Meaning |
+|---|---|
+| `groupName` | Group label |
+| `status` | Row flag for the UI |
+| `key` | Stored key (`TKey`) |
+| `value` | Display value (`TValue`) |
+
+`GroupedAutoCompleteResult<TKey, TValue>` is `AutoCompleteResult<GroupedItemDto<TKey, TValue>>` (`data` + `hasMore`).
