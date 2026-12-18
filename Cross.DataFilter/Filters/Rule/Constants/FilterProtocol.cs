@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Constants;
 
-public static class WellKnownFilterSettings
+public static class FilterProtocol
 {
     public static string FILTER_SEPARATOR => "-|-";
 

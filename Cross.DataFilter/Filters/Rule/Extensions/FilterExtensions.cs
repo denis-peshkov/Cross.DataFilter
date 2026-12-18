@@ -47,7 +47,7 @@ public static class FilterExtensions
             var filterPropertyInfoValue = filterPropertyInfo.GetValue(filter, null)?.ToString();
             if (filterPropertyInfoValue != null)
             {
-                var filterPropertyInfoValueSeparator = filterPropertyInfoValue.IndexOf(WellKnownFilterSettings.FILTER_SEPARATOR, StringComparison.OrdinalIgnoreCase);
+                var filterPropertyInfoValueSeparator = filterPropertyInfoValue.IndexOf(FilterProtocol.FILTER_SEPARATOR, StringComparison.OrdinalIgnoreCase);
                 if (filterPropertyInfoValueSeparator != -1)
                 {
                     var filterPropertyInfoName = filterPropertyInfo.GetCustomAttributes(false).OfType<IncludedMappingAttribute>().SingleOrDefault()?.IncludedEntityProperty
@@ -55,7 +55,7 @@ public static class FilterExtensions
 
                     var filterPropertyInfoTargetValue = filterPropertyInfoValue.Substring(0, filterPropertyInfoValueSeparator);
 
-                    var filterPropertyInfoNameSplitted = filterPropertyInfoName.Split(WellKnownFilterSettings.REMAP_FIELD_SEPARATOR);
+                    var filterPropertyInfoNameSplitted = filterPropertyInfoName.Split(FilterProtocol.REMAP_FIELD_SEPARATOR);
                     if (filterPropertyInfoNameSplitted.Length > 1 && remapFields != null)
                     {
                         var collectionRemap = remapFields.Where(x => x.CollectionName == filterPropertyInfoName);
@@ -65,7 +65,7 @@ public static class FilterExtensions
                     }
                     else
                     {
-                        filterPropertyInfoNameSplitted = filterPropertyInfoName.Split(WellKnownFilterSettings.INCLUDED_ENTITY_SEPARATOR);
+                        filterPropertyInfoNameSplitted = filterPropertyInfoName.Split(FilterProtocol.INCLUDED_ENTITY_SEPARATOR);
                         entities = filterPropertyInfoNameSplitted.Length > 1
                             ? FilterRuleHelper.RuleIncludeProcessing(entities, filterPropertyInfoNameSplitted, filterPropertyInfoTargetValue, filterPropertyInfoValue)
                             : FilterRuleHelper.RuleProcessing(entities, filterPropertyInfoName, filterPropertyInfoTargetValue, filterPropertyInfoValue);
@@ -85,7 +85,7 @@ public static class FilterExtensions
             var filterPropertyInfoValue = filterPropertyInfo.GetValue(filter, null)?.ToString();
             if (filterPropertyInfoValue != null)
             {
-                var filterPropertyInfoValueSeparator = filterPropertyInfoValue.IndexOf(WellKnownFilterSettings.FILTER_SEPARATOR, StringComparison.Ordinal);
+                var filterPropertyInfoValueSeparator = filterPropertyInfoValue.IndexOf(FilterProtocol.FILTER_SEPARATOR, StringComparison.Ordinal);
                 if (filterPropertyInfoValueSeparator != -1)
                 {
                     var filterPropertyInfoTargetValue = filterPropertyInfoValue.Substring(0, filterPropertyInfoValueSeparator);

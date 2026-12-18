@@ -146,7 +146,7 @@ Map to the string protocol used by `GetFiltered`:
 
 ```csharp
 static string ToRuleCell(FilterOperandDto operand)
-    => $"{operand.Value}{WellKnownFilterSettings.FILTER_SEPARATOR}{operand.Operator}";
+    => $"{operand.Value}{FilterProtocol.FILTER_SEPARATOR}{operand.Operator}";
 // "Widget-|-contains"
 ```
 
@@ -162,7 +162,7 @@ Lookup table when the UI filters a **label** and the entity stores an **int id**
 
 ## Wire format
 
-Separator: `WellKnownFilterSettings.FILTER_SEPARATOR` = `-|-`.
+Separator: `FilterProtocol.FILTER_SEPARATOR` = `-|-`.
 
 ```text
 {value}-|-{rule}
@@ -175,7 +175,7 @@ Separator: `WellKnownFilterSettings.FILTER_SEPARATOR` = `-|-`.
 
 A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is ignored (not treated as equals).
 
-### UI operator → `WellKnownRules`
+### UI operator → `FilterOperators`
 
 | Typical UI (`type`) | Token to put after `-|-` | Example cell |
 |---|---|---|
@@ -301,7 +301,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Cell | Behavior |
 |---|---|
 | `Acme-|-contains` | `Name.Contains("Acme")` |
-| `Acme-|-Contains` | Token match is substring `Contains` on the **whole** cell; `WellKnownRules` tokens are lowercase. `Contains` does **not** match `contains` → expression stays null → `Where` throws. Always send lowercase tokens. |
+| `Acme-|-Contains` | Token match is substring `Contains` on the **whole** cell; `FilterOperators` tokens are lowercase. `Contains` does **not** match `contains` → expression stays null → `Where` throws. Always send lowercase tokens. |
 | `foo-|-` | Separator found, rule empty → null expression → throw. |
 | `foo-|-unknown` | Unknown rule → throw. |
 | `-|-contains` | Empty value; `string.Contains("")` is true for every non-null string. |
@@ -363,7 +363,7 @@ Options:
 // GetLambdaExpression groups: AND-set OR OR-set
 ```
 
-`OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `WellKnownRules` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
+`OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `FilterOperators` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 

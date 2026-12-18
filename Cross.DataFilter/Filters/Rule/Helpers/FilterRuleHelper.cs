@@ -53,7 +53,7 @@ public static class FilterRuleHelper
             foreach (var propertyValueItem in propertiesValues)
             {
                 var right = Expression.Constant(propertyValueItem, propertyValueItem.GetType());
-                expression = BuildExpression(WellKnownRules.EQUALS, propertyValueItem, left, right, expression);
+                expression = BuildExpression(FilterOperators.EQUALS, propertyValueItem, left, right, expression);
             }
 
             if (expression != null)
@@ -71,53 +71,53 @@ public static class FilterRuleHelper
 
     private static Expression BuildExpression<TValue>(string methodName, TValue value, MemberExpression left, ConstantExpression right, Expression expression = null)
     {
-        if (methodName.Contains(WellKnownRules.CONTAINS))
+        if (methodName.Contains(FilterOperators.CONTAINS))
         {
             expression = ConvertToPropertyValueType(right, left, left.Type, "Contains");
         }
-        else if (methodName.Contains(WellKnownRules.NOT_CONTAINS))
+        else if (methodName.Contains(FilterOperators.NOT_CONTAINS))
         {
             expression = Expression.Not(ConvertToPropertyValueType(right, left, left.Type, "Contains"));
         }
-        else if (methodName.Contains(WellKnownRules.EQUALS))
+        else if (methodName.Contains(FilterOperators.EQUALS))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.Equal(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.NOT_EQUAL))
+        else if (methodName.Contains(FilterOperators.NOT_EQUAL))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.NotEqual(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.STARTS_WITH))
+        else if (methodName.Contains(FilterOperators.STARTS_WITH))
         {
             expression = ConvertToPropertyValueType(right, left, left.Type, "StartsWith");
         }
-        else if (methodName.Contains(WellKnownRules.ENDS_WITH))
+        else if (methodName.Contains(FilterOperators.ENDS_WITH))
         {
             expression = ConvertToPropertyValueType(right, left, left.Type, "EndsWith");
         }
-        else if (methodName.Contains(WellKnownRules.GREATER_THAN))
+        else if (methodName.Contains(FilterOperators.GREATER_THAN))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.GreaterThan(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.GREATER_THEN_OR_EQUAL))
+        else if (methodName.Contains(FilterOperators.GREATER_THAN_OR_EQUAL))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.GreaterThanOrEqual(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.LESS_THAN))
+        else if (methodName.Contains(FilterOperators.LESS_THAN))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.LessThan(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.LESS_THEN_OR_EQUAL))
+        else if (methodName.Contains(FilterOperators.LESS_THAN_OR_EQUAL))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             expression = Expression.LessThanOrEqual(left, rightValue);
         }
-        else if (methodName.Contains(WellKnownRules.IN_RANGE))
+        else if (methodName.Contains(FilterOperators.IN_RANGE))
         {
             var valueProcessing = value as string;
             if (!string.IsNullOrEmpty(valueProcessing))
@@ -141,27 +141,27 @@ public static class FilterRuleHelper
 
     private static IEnumerable<RemapFieldDto> BuildRemapExpression(IEnumerable<RemapFieldDto> collectionRemap, string methodName, string value)
     {
-        if (methodName.Contains(WellKnownRules.CONTAINS))
+        if (methodName.Contains(FilterOperators.CONTAINS))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Contains(value));
         }
-        else if (methodName.Contains(WellKnownRules.NOT_CONTAINS))
+        else if (methodName.Contains(FilterOperators.NOT_CONTAINS))
         {
             collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Contains(value));
         }
-        else if (methodName.Contains(WellKnownRules.EQUALS))
+        else if (methodName.Contains(FilterOperators.EQUALS))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Equals(value));
         }
-        else if (methodName.Contains(WellKnownRules.NOT_EQUAL))
+        else if (methodName.Contains(FilterOperators.NOT_EQUAL))
         {
             collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Equals(value));
         }
-        else if (methodName.Contains(WellKnownRules.STARTS_WITH))
+        else if (methodName.Contains(FilterOperators.STARTS_WITH))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.StartsWith(value));
         }
-        else if (methodName.Contains(WellKnownRules.ENDS_WITH))
+        else if (methodName.Contains(FilterOperators.ENDS_WITH))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.EndsWith(value));
         }

@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Constants;
 
-public static class WellKnownRules
+public static class FilterOperators
 {
     public static string CONTAINS => "contains";
 
@@ -16,11 +16,11 @@ public static class WellKnownRules
 
     public static string GREATER_THAN => "greaterThan";
 
-    public static string GREATER_THEN_OR_EQUAL => "greaterThanOrEqual";
+    public static string GREATER_THAN_OR_EQUAL => "greaterThanOrEqual";
 
     public static string LESS_THAN => "lessThan";
 
-    public static string LESS_THEN_OR_EQUAL => "lessThanOrEqual";
+    public static string LESS_THAN_OR_EQUAL => "lessThanOrEqual";
 
     public static string IN_RANGE => "inRange";
 }
