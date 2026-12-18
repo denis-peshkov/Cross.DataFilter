@@ -13,6 +13,12 @@ alwaysApply: false
 
 # NuGet packaging и multi-targeting
 
+## Sibling packages in this repo (обязательно)
+
+- Между sibling-пакетами **одной solution** — **только** `ProjectReference` (не NuGet PackageReference на соседний пакет из той же solution).
+- Коридор min/max sibling-зависимостей в **nupkg** выставляет CI при pack: script inject sibling deps → `config.nuspec` (после обновления внешних PackageReference).
+- Транзитивные `Microsoft.Extensions.*` (и аналоги) у sibling-потребителей по TFM **выравнивать** с core-пакетом, иначе возможен CS1705 при сборке против local nupkg.
+
 ## Target frameworks
 
 - `TargetFrameworks` библиотеки совпадают с группами `lib\` и `<dependencies>` в `config.nuspec`.
