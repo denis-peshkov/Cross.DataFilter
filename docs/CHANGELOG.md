@@ -4,13 +4,13 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ---
 
-## v2.0.5 — 18 Dec 2026
+## v3.0.0 — 18 Dec 2026
 
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`IDataFilterService`, operators, remaps).
-- Consumer notes: `docs/BREAKING.md` **From 2.0.4 to 2.0.5**.
+- Consumer notes: `docs/BREAKING.md` **From 2.0.4 to 3.0.0**.
 
 ### Library
 
@@ -25,7 +25,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Documentation
 
 - README and consumer docs: Apache-2.0 license, CONTRIBUTING moved to `docs/`.
-- Added `docs/BREAKING.md` section for the namespace split and rule-filter API.
+- Added Rule filter guide and `docs/BREAKING.md` section for the namespace split.
 
 ### Repository tooling
 
@@ -34,7 +34,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ### Versioning
 
-- `GitVersion.yml` updates for the 6.x config.
+- `GitVersion.yml` `next-version: 3.0.0`.
 
 ---
 

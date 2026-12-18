@@ -14,6 +14,7 @@ Thank you for your interest in the project.
 - Breaking changes: [`docs/BREAKING.md`](BREAKING.md)
 - Open backlog: [`docs/TO-DO.md`](TO-DO.md)
 - Sibling core library: [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS)
+- Filter guides: [`Filters/Explicit`](../Cross.DataFilter/Filters/Explicit/README.md), [`Filters/Rule`](../Cross.DataFilter/Filters/Rule/README.md)
 
 ---
 
@@ -21,12 +22,15 @@ Thank you for your interest in the project.
 
 **Cross.DataFilter** is a NuGet library for [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS) + EF Core hosts:
 
-- paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`, sorting DTOs);
+- paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
-- attribute-driven sorting helpers and `IQueryable` extensions;
-- CQRS-friendly handlers / validators for the above.
+- attribute-driven sorting (`SortingDto`, `[Sort]` / `[RequiredSort]` / `[NoSort]`, `ApplyOrdering`);
+- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`IDataFilterService`, `value-|-rule` protocol, optional remap / include paths);
+- DI: `AddCrossDataFilter()` in `Cross.DataFilter.Extensions`.
 
-Supported TFM: **net8.0**.
+Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.
+
+Supported TFM: **net8.0**. Package dependencies include Cross.CQRS **12.0.0** and EF Core **8.0.x**.
 
 Consumers send queries through MediatR (`IMediator` / `ISender`) after registering Cross.CQRS in the host.
 
@@ -37,10 +41,10 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 | Type | Examples |
 |---|---|
 | **Report** | Bug with repro steps, expected/actual behavior, package version |
-| **Fix** | Pagination/sort/autocomplete regression, validator bug, packing mismatch |
+| **Fix** | Pagination / sort / autocomplete / rule-filter regression, validator bug, packing mismatch |
 | **Build** | New filter/sort helper, tests, docs |
-| **Review** | PR review, especially public query base types and packaging |
-| **Document** | README, `docs/CHANGELOG.md`, `docs/BREAKING.md`, release plans |
+| **Review** | PR review, especially public query base types, filter contracts, and packaging |
+| **Document** | README, filter READMEs, `docs/CHANGELOG.md`, `docs/BREAKING.md`, release plans |
 
 ---
 
@@ -48,7 +52,7 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 
 ### Public surface is a contract
 
-`PaginatedItemsQuery*`, `AutoCompleteQuery*`, public DTOs/attributes/extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
+`PaginatedItemsQuery*`, `AutoCompleteQuery*`, `IDataFilterService`, public DTOs / attributes / extensions, `AddCrossDataFilter()`, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
 
 ### Minimal diff
 
@@ -56,10 +60,10 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 
 ### Repository conventions
 
-- `.editorconfig` — style source (**UTF-8 BOM**, **LF**, 4 spaces for `.cs`).
+- `.editorconfig` — style source (**LF**; **UTF-8 BOM** and 4 spaces for `.cs` / `.csproj` / `.slnx`).
 - Prefer `GlobalUsings.cs` with `global using` directives (no local `using` in type files). Library and test projects use `ImplicitUsings` = `disable`.
 - New `.cs` / `.csproj` / `.sln` / `.slnx` files — **UTF-8 with BOM**.
-- Tests — **NUnit** + FluentAssertions (+ Moq/Bogus as needed); prefer method names `Given[X]_When[Y]_Then[Z]` (async → `…Async`); add/update tests with behavior changes.
+- Tests — **NUnit** + FluentAssertions (+ Moq/Bogus as needed); method names `Given[X]_When[Y]_Then[Z]` (no `Async` suffix on the test name); `[TestCategory]` `Unit` / `Integration` as in existing tests; add/update tests with behavior changes.
 - Library awaits: `ConfigureAwait(false)` where CA2007 applies; tests may differ (see `.editorconfig`).
 
 ---
@@ -68,10 +72,10 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 
 ### In scope
 
-- `Cross.DataFilter/` — library (`Sorting/`, `Pagination/`, `Filters/Explicit`, `Filters/Rule`, shared `Dtos/`/`Enums/` for `SortingDto`);
+- `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filters/Explicit`, `Filters/Rule`, `Extensions/` for DI);
 - `Cross.DataFilter.Tests/` — unit / integration tests;
-- `README.md`, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`;
-- CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/triage.yml`.
+- `README.md`, filter READMEs, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`;
+- CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
 
 ### Out of scope (without maintainer discussion)
 
@@ -96,14 +100,14 @@ chore/*   ──┘                              ▲
 | Branch | Purpose | Who |
 |---|---|---|
 | `master` | Stable release; GitVersion, **stable** git tag (`vX.Y.Z`), NuGet push | **Owner only** — direct push and PRs |
-| `release/*` | Release preparation; NuGet (may be `-preview.*`); **no** git tag for pre-releases | **Owner only** — branch creation and push |
-| `hotfix/*` | Urgent production patches; same tag/NuGet rules as `release/*` | **Owner only** — branch creation and push |
+| `release/*` | Release preparation; NuGet (may be `-preview.*`); **no** automatic `v*` git tag | **Owner only** — branch creation and push |
+| `hotfix/*` | Urgent production patches; NuGet; **no** automatic `v*` git tag | **Owner only** — branch creation and push |
 | `dev` | Feature integration; NuGet pre-release (`-dev.*`); **never** creates git tags | **Default PR target** for all contributors |
 | `feature/*` | New functionality (build/test only — no tag/NuGet) | Contributors |
 | `fix/*` | Bug fixes (build/test only — no tag/NuGet) | Contributors |
 | `chore/*` | CI, deps, docs-only, maintenance (no tag/NuGet) | Contributors |
 
-Git tags are created only for **stable** `X.Y.Z` (no `-` in `semVer`) on `master` / `release/*` / `hotfix/*`. **`dev` never creates git tags**; it may still push NuGet pre-release packages.
+CI creates git tags only for **stable** `X.Y.Z` (no `-` in `semVer`) on **`master`**. **`dev` never creates git tags**; it may still push NuGet pre-release packages. `release/*` and `hotfix/*` may push NuGet packages; they do not auto-create `v*` tags.
 
 **Access rules (project policy):**
 
@@ -111,7 +115,7 @@ Git tags are created only for **stable** `X.Y.Z` (no `-` in `semVer`) on `master
 - PRs targeting **`master`** — repository owner only (`denis-peshkov`).
 - Pushing to **`master`**, **`release/*`**, or **`hotfix/*`** — owner only.
 - Release merge `dev` → `master`, tags, and NuGet publish — maintainer step after the release checklist.
-- CI today: `.github/workflows/dotnet.yml` (build, test, SonarCloud, pack, tag on `master`/`release/*`/`hotfix/*`, NuGet push), `.github/workflows/branch-policy.yml` (owner-only PRs/pushes to `master`/`release/*`/`hotfix/*`), `.github/workflows/breaking-gate.yml` (consumer-breaking PRs: CI adds `breaking-changes`, blocks until owner adds `breaking-approved`), `.github/workflows/backmerge-master-to-dev.yml` (owner `TAGTOKEN` back-merge; bootstraps `dev` if missing), and `.github/workflows/triage.yml` (optional Cursor triage; needs `CURSOR_API_KEY`).
+- CI today: `.github/workflows/dotnet.yml` (build, test, SonarCloud, pack, tag on `master`, NuGet push on `master` / `release/*` / `hotfix/*` / `dev`), `.github/workflows/branch-policy.yml` (owner-only PRs/pushes to `master`/`release/*`/`hotfix/*`), `.github/workflows/breaking-gate.yml` (consumer-breaking PRs: CI adds `breaking-changes`, blocks until owner adds `breaking-approved`), `.github/workflows/backmerge-master-to-dev.yml` (owner `TAGTOKEN` back-merge; bootstraps `dev` if missing), and `.github/workflows/triage.yml` (optional Cursor triage; needs `CURSOR_API_KEY`).
 
 Versioning: **GitVersion** (`GitVersion.yml`). `dev` is pre-release (`-dev.N`), not a release branch.
 
@@ -132,7 +136,7 @@ Prefix + kebab-case description:
 Examples:
 
 ```
-release/2.0.0-cross-cqrs-12
+release/3.0.0-rule-filter
 hotfix/nuget-pack-path
 feature/nested-property-sorting
 fix/pagination-total-count
@@ -169,7 +173,7 @@ git checkout -b feature/short-description
 
 ### 2. Changes
 
-- Follow existing folder layout (`Sorting/`, `Pagination/`, `Filters/Explicit|Rule`, shared `Dtos/`/`Enums/`, …).
+- Follow existing folder layout (`Pagination/`, `Sorting/`, `Filters/Explicit|Rule`, `Extensions/`, …).
 - Do not touch unrelated files.
 - Breaking change → `docs/BREAKING.md` only (nuspec keeps a link, not a duplicate list).
 
@@ -223,10 +227,10 @@ dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
 
 ### Pre-PR checklist
 
-- [ ] Tests added/updated for changed behavior (`Given[X]_When[Y]_Then[Z]`; async → `Async`)
+- [ ] Tests added/updated for changed behavior (`Given[X]_When[Y]_Then[Z]`; no `Async` suffix on the test name)
 - [ ] `dotnet build` / `dotnet test` — green locally
 - [ ] No secrets in code or test data
-- [ ] README / `docs/BREAKING.md` / `Cross.DataFilter/config.nuspec` updated when the public surface or packaging changes
+- [ ] README / filter READMEs / `docs/BREAKING.md` / `Cross.DataFilter/config.nuspec` updated when the public surface or packaging changes
 
 ---
 
@@ -234,7 +238,7 @@ dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
 
 | What changed | Update |
 |---|---|
-| Public API / host usage | `README.md` |
+| Public API / host usage | `README.md`; Explicit / Rule guides under `Cross.DataFilter/Filters/` |
 | Breaking change for consumers | `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` = link, no duplicate list) |
 | Released behavior | **`docs/CHANGELOG.md` (maintainers, on release work)** and short `config.nuspec` `releaseNotes` (+ link to BREAKING) |
 | Packaging / dependencies | `Cross.DataFilter/config.nuspec` |

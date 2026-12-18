@@ -2,7 +2,7 @@
 
 Нерешённые пункты вне дельты version plan + кросс-версионные принятые trade-off’ы.
 
-**Id high-water (не переиспользовать ≤):** `C0` `H0` `M2` `L2`
+**Id high-water (не переиспользовать ≤):** `C0` `H1` `M2` `L2`
 
 ---
 
@@ -43,3 +43,4 @@
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI в этом репозитории сейчас — только `.github/workflows/dotnet.yml` (branch-policy / back-merge workflows пока нет).
 - Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).
+- Query base types — `abstract record` (`PaginatedItemsQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records.

@@ -5,20 +5,20 @@ Sections are **newest first** (top) → **oldest last** (bottom). When skipping 
 
 | Upgrade path | Section |
 |---|---|
-| `2.0.4` → `2.0.5+` | [From 2.0.4 to 2.0.5](#from-204-to-205) |
+| `2.0.4` → `3.0.0+` | [From 2.0.4 to 3.0.0](#from-204-to-300) |
 | `1.0.1` → `2.0.0+` | [From 1.0.1 to 2.0.0](#from-101-to-200) |
 
 Breaking-change details live **only** in this file. [`Cross.DataFilter/config.nuspec`](../Cross.DataFilter/config.nuspec) `releaseNotes` should link here and must not duplicate the versioned sections.
 
 ---
 
-## From 2.0.4 to 2.0.5
+## From 2.0.4 to 3.0.0
 
-Release: [v2.0.5](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v2.0.5).
+Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0).
 
 ### Public namespaces
 
-| Area | Was (2.0.4) | Now (2.0.5) |
+| Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
 | DTOs | `Cross.DataFilter.Dtos` | `Cross.DataFilter.Pagination.Dtos` (`SortingDto` → `Cross.DataFilter.Sorting.Dtos`) |
 | Query handlers | `Cross.DataFilter.Handlers` | `Cross.DataFilter.Pagination.Handlers` |
@@ -30,7 +30,7 @@ Release: [v2.0.5](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 ### Rule filter API
 
-| Area | Was (2.0.4) | Now (2.0.5) |
+| Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
 | Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`IDataFilterService`, operators, remaps) |
 

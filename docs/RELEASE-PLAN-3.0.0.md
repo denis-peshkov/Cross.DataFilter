@@ -1,17 +1,17 @@
 ﻿Ниже — **проблемы внутри библиотеки**, по уровню критичности. Аудит по дельте ветки относительно базовой ветки (обычно `master`).
 
-> **Версия:** `2.0.5` · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-18`
+> **Версия:** `3.0.0` · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-18`
 >
-> **Релиз (если есть):** https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v2.0.5
+> **Релиз (если есть):** https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0
 >
 > **Легенда:** ⬜ open · ✅ done · 🟨 partial / принято · ❌ blocker
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **10** коммитов · **91** файл · **+1778 / −733**. Open: C0 H9 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H8 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H9 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H8 M5 L0.
 
 **PR:** —
 
@@ -41,11 +41,7 @@
 
 ### H6. Remap EQUALS не склеивает несколько destination через OR
 
-⬜ В `FilterRuleHelper.BuildExpression` ветка `EQUALS` всегда делает `expression = Expression.Equal(...)` и игнорирует накопленный предикат. При нескольких remap-совпадениях остаётся последнее равенство, а не OR.
-
-### H7. Remap `CollectionName` сравнивается с полным mapped path
-
-⬜ `DataFilterService.GetIncludeFilter` выбирает `remapFields.Where(x => x.CollectionName == filterPropertyInfoName)` **до** split по `_To_`. Ключ только коллекции (например `Orders`) не совпадёт с `Orders_To_Status`.
+⬜ В `FilterRuleHelper.BuildExpression` ветка `EQUALS` всегда делает `expression = Expression.Equal(...)` и игнорирует накопленный предикат. При нескольких remap-совпадениях остаётся последнее равенство, а не OR. `Filters/Rule/README.md` обещает OR.
 
 ### H8. Sort по string вызывает `ToLower()` без null-guard
 
@@ -53,7 +49,7 @@
 
 ### H9. Nested sort name не резолвится по сегментам
 
-⬜ `GetProperty` для `Customer.Name` на каждом шаге сравнивает property с **полной** строкой `sortPropertyName`, а не с текущим сегментом. Вложенная сортировка с клиента не находится.
+⬜ `GetProperty` для `Customer.Name` на каждом шаге сравнивает property с **полной** строкой `sortPropertyName`, а не с текущим сегментом. README обещает nested path через `.` (`customer.name`).
 
 ### H10. `[RequiredSort]` применяется только если колонка уже в client sorting
 
@@ -91,11 +87,12 @@
 
 ## Принято (осознанный trade-off)
 
-- SemVer только через `GitVersion.yml`.
+- SemVer только через `GitVersion.yml` (`next-version: 3.0.0`).
 - Maintainer kit (`.cursor` rules/skills/triage, CONTRIBUTING) — часть репозитория, не NuGet.
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
 - TFM библиотеки: `net8.0`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
+- Remap `CollectionName` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `DataFilterService`).
 
 ---
 
@@ -104,25 +101,26 @@
 | # | Суть |
 |---|---|
 | ✅ Namespace split | `Dtos`/`Handlers` → `Pagination.*`, sort types → `Sorting.*` |
-| ✅ Rule filter API | Добавлены `Filters.Rule` + `IDataFilterService` |
+| ✅ Rule filter API | Добавлены `Filters.Rule` + `IDataFilterService` + Rule README |
 | ✅ #M1 `_REMOVE_Pagination` | Каталог удалён из product tree (leftover 2.0.0) |
 | ✅ #L1 LICENSE badge | README badge ведёт на `LICENSE.md` (leftover 2.0.0) |
-| ✅ CHANGELOG 2.0.5 | Секция `## v2.0.5` через `update-changelog.mjs` |
-| ✅ BREAKING 2.0.4→2.0.5 | TOC + секция namespace / rule filter |
+| ✅ #H7 CollectionName full path | dismissed: контракт — полный path `_To_`, код и Rule README совпадают |
+| ✅ CHANGELOG 3.0.0 | Секция `## v3.0.0` через `update-changelog.mjs` |
+| ✅ BREAKING 2.0.4→3.0.0 | TOC + секция namespace / rule filter |
 
 ---
 
 ## Что в библиотеке уже нормально
 
 - Pagination / autocomplete handlers остаются CQRS query entry-point’ами.
-- Явный filter path описан в `Filters/Explicit/README.md`.
+- Явный filter path описан в `Filters/Explicit/README.md`; Rule — в `Filters/Rule/README.md`.
 - Pack по-прежнему `Cross.DataFilter/config.nuspec` + CI.
 
 ---
 
 ## Приоритет фиксов
 
-1. **H5 / H6 / H7** — remap: пустой match, OR для EQUALS, ключ `CollectionName`.
+1. **H5 / H6** — remap: пустой match и OR для EQUALS.
 2. **H4 / M3** — advanced filter: dotted path и `IsEmpty`.
 3. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
 4. **M4 / M5** — include на массивах; overflow offset.
