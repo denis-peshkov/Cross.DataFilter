@@ -139,29 +139,29 @@ public static class FilterRuleHelper
         return expression;
     }
 
-    private static IEnumerable<RemapFieldDto> BuildRemapExpression(IEnumerable<RemapFieldDto> collectionRemap, string methodName, string value)
+    private static IEnumerable<RemapFieldDto> BuildRemapExpression(IEnumerable<RemapFieldDto> collectionRemap, string condition, string value)
     {
-        if (methodName.Contains(FilterOperators.CONTAINS))
+        if (condition.Contains(FilterOperators.CONTAINS))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Contains(value));
         }
-        else if (methodName.Contains(FilterOperators.NOT_CONTAINS))
+        else if (condition.Contains(FilterOperators.NOT_CONTAINS))
         {
             collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Contains(value));
         }
-        else if (methodName.Contains(FilterOperators.EQUALS))
+        else if (condition.Contains(FilterOperators.EQUALS))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Equals(value));
         }
-        else if (methodName.Contains(FilterOperators.NOT_EQUAL))
+        else if (condition.Contains(FilterOperators.NOT_EQUAL))
         {
             collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Equals(value));
         }
-        else if (methodName.Contains(FilterOperators.STARTS_WITH))
+        else if (condition.Contains(FilterOperators.STARTS_WITH))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.StartsWith(value));
         }
-        else if (methodName.Contains(FilterOperators.ENDS_WITH))
+        else if (condition.Contains(FilterOperators.ENDS_WITH))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.EndsWith(value));
         }

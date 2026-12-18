@@ -103,20 +103,20 @@ Filter **property** names are **case-sensitive** (`Type.GetProperty`). JSON came
 | `count` | Rows after filter (before Skip/Take) |
 | `page` / `pageSize` | Echo of the request |
 
-### Column metadata — `FieldDto` (response to the UI, not a row filter)
+### Column metadata — `FilterFieldDto` (response to the UI, not a row filter)
 
-`AddAdvancedFilterField` fills this list so the frontend can render operators and dropdowns. It does **not** filter rows.
+`AddFilterField` fills this list so the frontend can render operators and dropdowns. It does **not** filter rows.
 
 | Field | Meaning |
 |---|---|
 | `name` | Column key. With `entityName`, becomes `Entity.Property`. |
 | `type` | CLR type name; `Nullable<T>` unwraps to `T` (`Int32`, `String`, `DateTime`). |
 | `values` | Allowed values for enums / lookups (empty = free text). |
-| `translation` | Display label. **Not** set by `AddAdvancedFilterField` — host fills it. |
+| `translation` | Display label. **Not** set by `AddFilterField` — host fills it. |
 
 ```csharp
-var fields = new List<FieldDto>();
-OperandFilterExtensions.AddAdvancedFilterField(
+var fields = new List<FilterFieldDto>();
+OperandFilterExtensions.AddFilterField(
     fields,
     propertyInfos: typeof(Product).GetProperties(),
     entityName: "",

@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Dtos;
 
-public class FieldDto
+public class FilterFieldDto
 {
     public string Name { get; set; }
 

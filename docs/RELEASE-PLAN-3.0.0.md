@@ -33,7 +33,7 @@
 
 ### H4. Advanced filter не ходит по dotted field
 
-⬜ `OperandFilterExtensions.BuildExpression` берёт `typeof(TEntity).GetProperty(propertyName)`. Имя вида `Address.City` даёт `null`, выражение `null`. `AddAdvancedFilterField` при непустом `entityName` как раз отдаёт `Entity.Property`. `FilterExtensions` dotted path отдельно ведёт в `RuleIncludeProcessing` (`_`).
+⬜ `OperandFilterExtensions.BuildExpression` берёт `typeof(TEntity).GetProperty(propertyName)`. Имя вида `Address.City` даёт `null`, выражение `null`. `AddFilterField` при непустом `entityName` как раз отдаёт `Entity.Property`. `FilterExtensions` dotted path отдельно ведёт в `RuleIncludeProcessing` (`_`).
 
 ### H5. Remap без совпадений не фильтрует
 
