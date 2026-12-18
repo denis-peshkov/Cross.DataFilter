@@ -62,7 +62,7 @@ Shared **sorting** (`SortingDto`, `ApplyOrdering`) and **pagination** (`Paginate
 | Model | Location | Who applies filter |
 |---|---|---|
 | **Explicit** | [`Filters/Explicit`](Cross.DataFilter/Filters/Explicit/README.md) | Host handler (`Where` on `query.Filter`) |
-| **Rule** | `Filters/Rule` (`IDataFilterService`) | Library (`value-|-rule` string protocol) |
+| **Rule** | [`Filters/Rule`](Cross.DataFilter/Filters/Rule/README.md) | Library (`value-|-rule` string protocol) |
 
 ## Quick Start
 
@@ -101,7 +101,7 @@ var filtered = dataFilter.GetFiltered(db.Entities, filter, sorting);
 var (data, count) = dataFilter.GetFilteredPaginated(db.Entities, filter, sorting, page: 1, pageSize: 20);
 ```
 
-Register via `AddCrossDataFilter()` (registers `IDataFilterService`).
+Register via `AddCrossDataFilter()` (registers `IDataFilterService`). Details and examples: [`Filters/Rule/README.md`](Cross.DataFilter/Filters/Rule/README.md).
 
 ## Configuration
 

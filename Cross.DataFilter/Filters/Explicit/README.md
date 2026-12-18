@@ -13,5 +13,3 @@ if (query.Filter?.Name != null)
 
 return await q.PaginateAsync(query.Page, query.PageSize, query.Sorting, cancellationToken);
 ```
-
-For string-rule / reflection filtering, see `Filters/Rule`.

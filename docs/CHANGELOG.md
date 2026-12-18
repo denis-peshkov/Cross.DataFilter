@@ -4,6 +4,40 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ---
 
+## v2.0.5 — 18 Dec 2026
+
+### Breaking / API
+
+- Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
+- Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`IDataFilterService`, operators, remaps).
+- Consumer notes: `docs/BREAKING.md` **From 2.0.4 to 2.0.5**.
+
+### Library
+
+- Added `IDataFilterService` / rule helpers, advanced filter expressions, and DI registration.
+- Removed commented `_REMOVE_Pagination` placeholders from the library tree.
+- Refined `ApplyOrdering` / pagination helpers after the folder split.
+
+### Tests
+
+- Updated pagination tests for the new handler namespaces.
+
+### Documentation
+
+- README and consumer docs: Apache-2.0 license, CONTRIBUTING moved to `docs/`.
+- Added `docs/BREAKING.md` section for the namespace split and rule-filter API.
+
+### Repository tooling
+
+- Maintainer kit: Cursor skills/rules, CodeRabbit config, triage, GitVersion/changelog helpers.
+- CI: breaking-gate script and `.github` metadata refresh.
+
+### Versioning
+
+- `GitVersion.yml` updates for the 6.x config.
+
+---
+
 ## v2.0.0 — 19 Sep 2026
 
 ### Dependencies

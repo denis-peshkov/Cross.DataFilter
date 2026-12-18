@@ -12,6 +12,10 @@
 
 ## Высокий (логика / licensing / auth model)
 
+### H1. nuspec EF Core отстаёт от csproj
+
+`Cross.DataFilter/config.nuspec` держит `Microsoft.EntityFrameworkCore` **8.0.8**, а csproj — **8.0.31**. Несовпадение уже было на `master`; leftover предыдущего version plan.
+
 ---
 
 ## Средний (противоречия / баги контрактов)

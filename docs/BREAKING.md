@@ -5,9 +5,36 @@ Sections are **newest first** (top) → **oldest last** (bottom). When skipping 
 
 | Upgrade path | Section |
 |---|---|
+| `2.0.4` → `2.0.5+` | [From 2.0.4 to 2.0.5](#from-204-to-205) |
 | `1.0.1` → `2.0.0+` | [From 1.0.1 to 2.0.0](#from-101-to-200) |
 
 Breaking-change details live **only** in this file. [`Cross.DataFilter/config.nuspec`](../Cross.DataFilter/config.nuspec) `releaseNotes` should link here and must not duplicate the versioned sections.
+
+---
+
+## From 2.0.4 to 2.0.5
+
+Release: [v2.0.5](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v2.0.5).
+
+### Public namespaces
+
+| Area | Was (2.0.4) | Now (2.0.5) |
+|---|---|---|
+| DTOs | `Cross.DataFilter.Dtos` | `Cross.DataFilter.Pagination.Dtos` (`SortingDto` → `Cross.DataFilter.Sorting.Dtos`) |
+| Query handlers | `Cross.DataFilter.Handlers` | `Cross.DataFilter.Pagination.Handlers` |
+| Pagination extensions | `Cross.DataFilter.Extensions` (`PaginatedExtensions`) | `Cross.DataFilter.Pagination.Extensions` |
+| Sort attributes / enums / ordering | `Cross.DataFilter.Attributes` / `.Enums` / `.Extensions` (`OrderingExtension`) | `Cross.DataFilter.Sorting.Attributes` / `.Enums` / `.Extensions` |
+| DI | `Cross.DataFilter.Extensions` | unchanged (`AddCrossDataFilter`) |
+
+**Action:** update `using` directives (or fully-qualified names) for pagination, sorting, and DTO types.
+
+### Rule filter API
+
+| Area | Was (2.0.4) | Now (2.0.5) |
+|---|---|---|
+| Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`IDataFilterService`, operators, remaps) |
+
+**Action:** optional new surface. Existing pagination/sort hosts keep working after the namespace updates above.
 
 ---
 
