@@ -58,7 +58,7 @@ public static class OperandFilterExtensions
         return lambda;
     }
 
-    public static List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum operandOperator)> AddCollectionFilterFields(
+    public static List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum operandOperator)> AddFilterOperand(
         string propertyName,
         string propertyValue,
         LogicalOperatorEnum logicalOperator,

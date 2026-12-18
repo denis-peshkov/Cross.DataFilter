@@ -4,9 +4,9 @@ public static class FilterFieldExtensions
 {
     private const string PROPERTY_TYPE_NAME = "Nullable`1";
 
-    public static ICollection<FilterFieldDto> AddFilterField(List<FilterFieldDto> advancedFilterFields, IEnumerable<PropertyInfo> propertyInfos, string entityName, IReadOnlyCollection<(string FieldName, IReadOnlyCollection<string> Values)> fieldValues)
+    public static ICollection<FilterFieldDto> AddFilterField(List<FilterFieldDto> filterFields, IEnumerable<PropertyInfo> propertyInfos, string entityName, IReadOnlyCollection<(string FieldName, IReadOnlyCollection<string> Values)> fieldValues)
     {
-        advancedFilterFields ??= new List<FilterFieldDto>();
+        filterFields ??= new List<FilterFieldDto>();
 
         var fields = fieldValues.Select(x => x.FieldName).ToArray();
 
@@ -20,9 +20,9 @@ public static class FilterFieldExtensions
             })
             .ToList();
 
-        advancedFilterFields.AddRange(result);
+        filterFields.AddRange(result);
 
         // Возвращение результата.
-        return advancedFilterFields;
+        return filterFields;
     }
 }
