@@ -36,6 +36,14 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 **Action:** optional new surface. Existing pagination/sort hosts keep working after the namespace updates above.
 
+### EF Core package
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| `Microsoft.EntityFrameworkCore` (`config.nuspec` dependency) | **8.0.8** | **8.0.31** |
+
+**Action:** restore EF Core **8.0.31** or a compatible later **8.0.x** patch. The published nuspec lower bound now matches the library `PackageReference`.
+
 ---
 
 ## From 1.0.1 to 2.0.0

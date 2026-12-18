@@ -17,6 +17,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Added `IDataFilterService` / rule helpers, advanced filter expressions, and DI registration.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - Refined `ApplyOrdering` / pagination helpers after the folder split.
+- Aligned pack `config.nuspec` `Microsoft.EntityFrameworkCore` dependency with the csproj (**8.0.31**).
 
 ### Tests
 

@@ -17,11 +17,4 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.31" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Remove="_REMOVE_Pagination\ServiceCollectionExtensions.cs" />
-    <Compile Remove="Attributes\SortByAttribute.cs" />
-    <Compile Remove="Attributes\RequiredSortAttribute.cs" />
-    <Compile Remove="Handlers\PaginatedItemsQueryValidator.cs" />
-  </ItemGroup>
-
 </Project>

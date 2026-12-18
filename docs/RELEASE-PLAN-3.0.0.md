@@ -107,6 +107,7 @@
 | ✅ #H7 CollectionName full path | dismissed: контракт — полный path `_To_`, код и Rule README совпадают |
 | ✅ CHANGELOG 3.0.0 | Секция `## v3.0.0` через `update-changelog.mjs` |
 | ✅ BREAKING 2.0.4→3.0.0 | TOC + секция namespace / rule filter |
+| ✅ #H1 nuspec EF Core | `config.nuspec` `Microsoft.EntityFrameworkCore` **8.0.8** → **8.0.31**, как в csproj |
 
 ---
 

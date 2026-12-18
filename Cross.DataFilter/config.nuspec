@@ -49,7 +49,7 @@
     <dependencies>
       <dependency id="Cross.CQRS" version="12.0.0" />
       <dependency id="Microsoft.AspNetCore.Mvc.Core" version="2.3.0" />
-      <dependency id="Microsoft.EntityFrameworkCore" version="8.0.8" />
+      <dependency id="Microsoft.EntityFrameworkCore" version="8.0.31" />
     </dependencies>
   </metadata>
   <files>
