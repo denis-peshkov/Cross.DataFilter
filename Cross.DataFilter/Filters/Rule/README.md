@@ -29,7 +29,7 @@ Typical POST body the frontend sends (camelCase JSON):
   "page": 1,
   "pageSize": 20,
   "sorting": [
-    { "sortColumnName": "name", "sortDirection": "Asc" }
+    { "sortPropertyName": "name", "sortDirection": "Asc" }
   ],
   "filter": {
     "name": "Widget-|-contains",
@@ -88,10 +88,10 @@ public sealed class ProductFilter
 
 | Field | Type | Role |
 |---|---|---|
-| `sortColumnName` | `string` | Entity property. Matched **case-insensitively**. Also accepts `[JsonPropertyName]` names. Nested path uses `.` (`customer.name`). |
+| `sortPropertyName` | `string` | Entity property. Matched **case-insensitively**. Also accepts `[JsonPropertyName]` names. Nested path uses `.` (`customer.name`). |
 | `sortDirection` | `Asc` \| `Desc` \| omitted | Omitted → `Asc`. Enum numeric values: `Asc = 1`, `Desc = 2`. |
 
-Unknown sort column → `ArgumentException`. `[NoSort]` on the property → `ArgumentException`. If the client sends no sorting, the engine uses `[Sort]` attributes, otherwise `Id` ascending when `Id` exists. `[RequiredSort]` is always appended after the primary sort. `[SortBy]` sorts a column by other properties.
+Unknown sort column → `ArgumentException`. `[NoSort]` on the property → `ArgumentException`. If the client sends no sorting, the engine uses `[DefaultSort]` attributes, otherwise `Id` ascending when `Id` exists. `[RequiredSort]` is always appended after the primary sort. `[SortBy]` sorts a column by other properties.
 
 Filter **property** names are **case-sensitive** (`Type.GetProperty`). JSON camelCase (`name`) binds to `Name` on the DTO; the DTO property name must then match the **entity** property (`Name`), not the JSON key.
 

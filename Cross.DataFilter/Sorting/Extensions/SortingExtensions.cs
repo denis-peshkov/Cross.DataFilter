@@ -24,11 +24,11 @@ public static class SortingExtensions
         {
             foreach (var sort in sorting)
             {
-                var resolvedProperty = GetProperty(props, sort.SortColumnName);
+                var resolvedProperty = GetProperty(props, sort.SortPropertyName);
                 var sortProperty = resolvedProperty.Property;
                 if (sortProperty.GetCustomAttribute<NoSortAttribute>() != null)
                 {
-                    throw new ArgumentException($"Sort on property {sort.SortColumnName} not allowed in {type.Name}");
+                    throw new ArgumentException($"Sort on property {sort.SortPropertyName} not allowed in {type.Name}");
                 }
 
                 source = source.AddOrder(sortProperty, sort.SortDirection ?? SortDirectionEnum.Asc, resolvedProperty.Path);
@@ -41,7 +41,7 @@ public static class SortingExtensions
                 .Select(x => new
                 {
                     Property = x,
-                    Attr = x.GetCustomAttribute<SortAttribute>()
+                    Attr = x.GetCustomAttribute<DefaultSortAttribute>()
                 })
                 .Where(x => x.Attr != null)
                 .OrderBy(x => x.Attr!.Order)
@@ -76,7 +76,7 @@ public static class SortingExtensions
 
         if (appliedSortNames.Count == 0)
         {
-            // Stable Skip/Take: default Id Asc when no client sort, [Sort], or [RequiredSort].
+            // Stable Skip/Take: default Id Asc when no client sort, [DefaultSort], or [RequiredSort].
             var idProperty = props.FirstOrDefault(x => string.Equals(x.Name, "Id", StringComparison.OrdinalIgnoreCase));
             if (idProperty != null)
             {
@@ -117,7 +117,7 @@ public static class SortingExtensions
 
     private static IOrderedQueryable<T> AddOrder<T>(this IQueryable<T> query, PropertyInfo sortProperty, SortDirectionEnum sortDirectionEnum = SortDirectionEnum.Asc, string? sortPath = null)
     {
-        var names = sortProperty.GetCustomAttribute<SortByAttribute>()?.Names.ToList();
+        var names = sortProperty.GetCustomAttribute<SortByAttribute>()?.Paths.ToList();
         if (names != null)
         {
             foreach (var singlName in names)
@@ -135,7 +135,7 @@ public static class SortingExtensions
         {
             var props = sortProperty.PropertyType
                 .GetRuntimeProperties()
-                .Where(x => x.GetCustomAttributes<SortAttribute>().Any());
+                .Where(x => x.GetCustomAttributes<DefaultSortAttribute>().Any());
 
             names = props.Select(x => $"{name}.{x.Name}").ToList();
 

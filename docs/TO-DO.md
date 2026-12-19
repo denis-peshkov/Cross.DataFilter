@@ -37,4 +37,4 @@
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
-- Пустой client sorting: сначала `[Sort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
+- Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.

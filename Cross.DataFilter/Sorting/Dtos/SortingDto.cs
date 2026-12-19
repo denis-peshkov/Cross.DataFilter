@@ -3,12 +3,12 @@
 public class SortingDto
 {
     /// <summary>
-    /// Название поля/колонки, по которой нужно сортировать
+    /// CLR property name, <c>[JsonPropertyName]</c> alias, or nested path such as <c>Customer.Name</c>.
     /// </summary>
-    public string SortColumnName { get; init; }
+    public string SortPropertyName { get; init; }
 
     /// <summary>
-    /// Поддерживает два значения: Asc, Desc
+    /// Sort direction. Omitted values are treated as <see cref="SortDirectionEnum.Asc"/>.
     /// </summary>
     public SortDirectionEnum? SortDirection { get; init; }
 }

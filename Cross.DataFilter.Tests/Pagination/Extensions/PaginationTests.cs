@@ -52,14 +52,14 @@ public class PaginationTests
             8,
             new[]
             {
-                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
             },
             null);
 
         // Assert
         Assert.That(query.Page, Is.EqualTo(2));
         Assert.That(query.PageSize, Is.EqualTo(8));
-        Assert.That(query.Sorting.First().SortColumnName, Is.EqualTo("Name"));
+        Assert.That(query.Sorting.First().SortPropertyName, Is.EqualTo("Name"));
         Assert.That(query.Sorting.First().SortDirection, Is.EqualTo(SortDirectionEnum.Asc));
     }
 
@@ -118,7 +118,7 @@ public class PaginationTests
             2,
             new[]
             {
-                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
             },
             null);
 
@@ -143,7 +143,7 @@ public class PaginationTests
             999,
             new[]
             {
-                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
             },
             null);
 
@@ -316,7 +316,7 @@ public class PaginationTests
             65536,
             new[]
             {
-                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
             },
             null);
 
@@ -341,7 +341,7 @@ public class PaginationTests
             2,
             new[]
             {
-                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Desc }
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Desc }
             },
             null);
 
@@ -366,7 +366,7 @@ public class PaginationTests
             2,
             new[]
             {
-                new SortingDto { SortColumnName = "entityName", SortDirection = SortDirectionEnum.Desc }
+                new SortingDto { SortPropertyName = "entityName", SortDirection = SortDirectionEnum.Desc }
             },
             null);
 
@@ -388,7 +388,7 @@ public class PaginationTests
         // Arrange
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -410,7 +410,7 @@ public class PaginationTests
         // Arrange
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -437,7 +437,7 @@ public class PaginationTests
         // Arrange
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act

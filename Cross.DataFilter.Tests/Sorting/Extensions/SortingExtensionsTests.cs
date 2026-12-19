@@ -16,7 +16,7 @@ public class SortingExtensionsTests
         };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -43,7 +43,7 @@ public class SortingExtensionsTests
         };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -71,7 +71,7 @@ public class SortingExtensionsTests
 
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -93,7 +93,7 @@ public class SortingExtensionsTests
         var rows = CreateNestedRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Customer.Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Customer.Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -112,7 +112,7 @@ public class SortingExtensionsTests
         var rows = CreateNestedRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "customer.name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "customer.name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -131,7 +131,7 @@ public class SortingExtensionsTests
         var rows = CreateNestedRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "buyer.fullName", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "buyer.fullName", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -150,7 +150,7 @@ public class SortingExtensionsTests
         var rows = CreateNestedRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Customer.Missing", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Customer.Missing", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act / Assert
@@ -159,13 +159,13 @@ public class SortingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNestedClassWithSortAttribute_WhenApplySorting_ThenKeepsExistingNestedClassSort()
+    public void GivenNestedClassWithDefaultSortAttribute_WhenApplySorting_ThenKeepsExistingNestedClassSort()
     {
         // Arrange
         var rows = CreateNestedRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Customer", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Customer", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -183,7 +183,7 @@ public class SortingExtensionsTests
         var rows = CreateRequiredSortRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -201,7 +201,7 @@ public class SortingExtensionsTests
         var rows = CreateRequiredSortRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "name", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "name", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -233,7 +233,7 @@ public class SortingExtensionsTests
         var rows = CreateRequiredSortRows();
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Id", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -315,7 +315,7 @@ public class SortingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNoSortAttributesAndId_WhenSortingIsEmpty_ThenSortsByIdAscending()
+    public void GivenNoDefaultSortAttributesAndId_WhenSortingIsEmpty_ThenSortsByIdAscending()
     {
         // Arrange
         var rows = new[]
@@ -358,7 +358,7 @@ public class SortingExtensionsTests
         var rows = new[] { new NoSortRow { Id = 1, Secret = "x" } };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Secret", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "Secret", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act
@@ -370,13 +370,13 @@ public class SortingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenEmptySortColumnName_WhenApplySorting_ThenThrows()
+    public void GivenEmptySortPropertyName_WhenApplySorting_ThenThrows()
     {
         // Arrange
         var rows = new[] { new SortRow { Id = 1, Name = "Ann" } };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "", SortDirection = SortDirectionEnum.Asc }
+            new SortingDto { SortPropertyName = "", SortDirection = SortDirectionEnum.Asc }
         };
 
         // Act / Assert
@@ -396,8 +396,8 @@ public class SortingExtensionsTests
         };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Desc },
-            new SortingDto { SortColumnName = "Id", SortDirection = SortDirectionEnum.Desc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Desc },
+            new SortingDto { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Desc }
         };
 
         // Act
@@ -479,7 +479,7 @@ public class SortingExtensionsTests
 
     private sealed class NestedCustomer
     {
-        [Sort]
+        [DefaultSort]
         [JsonPropertyName("fullName")]
         public string? Name { get; set; }
     }
@@ -494,7 +494,7 @@ public class SortingExtensionsTests
 
     private sealed class SortByUnknownLeafRow
     {
-        [Sort]
+        [DefaultSort]
         [SortBy("Customer.Missing")]
         public int Id { get; set; }
 
@@ -518,7 +518,7 @@ public class SortingExtensionsTests
 
     private sealed class SortByMultiRow
     {
-        [Sort]
+        [DefaultSort]
         [SortBy("Name", "Id")]
         public int Id { get; set; }
 
@@ -527,14 +527,14 @@ public class SortingExtensionsTests
 
     private sealed class SortByEmptyRow
     {
-        [Sort]
+        [DefaultSort]
         [SortBy("")]
         public int Id { get; set; }
     }
 
     private sealed class SortByUnknownRootRow
     {
-        [Sort]
+        [DefaultSort]
         [SortBy("Missing.Name")]
         public int Id { get; set; }
 

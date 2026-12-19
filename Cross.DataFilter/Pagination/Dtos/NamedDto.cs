@@ -4,6 +4,6 @@ public class NamedDto
 {
     public int Id { get; set; }
 
-    [Sort]
+    [DefaultSort]
     public string Name { get; set; }
 }

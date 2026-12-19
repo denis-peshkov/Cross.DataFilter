@@ -10,6 +10,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
 - Renamed `OrderingExtension` / `ApplyOrdering` to `SortingExtensions` / `ApplySorting`, matching the `Sorting` namespace and `SortingDto`.
+- Renamed `[Sort]` to `[DefaultSort]`, `SortingDto.SortColumnName` to `SortPropertyName`, and `[SortBy].Names` to `Paths`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps). Nested paths use `nestedFilter: true` and `[NestedPathMapping]`.
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.
@@ -26,7 +27,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Aligned pack `config.nuspec` `Microsoft.EntityFrameworkCore` dependency with the csproj (**8.0.31**).
 - String sort keys stay null instead of calling `ToLower` on a missing value.
 - Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
-- `[RequiredSort]` is always appended after client/`[Sort]` columns.
+- `[RequiredSort]` is always appended after client/`[DefaultSort]` columns.
 - Operand `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null operand value.
 - Nested path filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.

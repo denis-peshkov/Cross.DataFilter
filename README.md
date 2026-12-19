@@ -95,8 +95,8 @@ Paging, `IHasPaging`, and the autocomplete handler: [`Pagination/README.md`](Cro
 ```csharp
 IReadOnlyCollection<SortingDto>? sorting =
 [
-    new() { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc },
-    new() { SortColumnName = "Id", SortDirection = SortDirectionEnum.Asc },
+    new() { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc },
+    new() { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Asc },
 ];
 var filtered = db.Entities.ApplyFilter(filter);
 // paging: page starts at 1; null page/pageSize = no paging

@@ -25,7 +25,7 @@ Thank you for your interest in the project.
 
 - paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
-- attribute-driven sorting (`SortingDto`, `[Sort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
+- attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
 - **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFilter`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
 
 Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.

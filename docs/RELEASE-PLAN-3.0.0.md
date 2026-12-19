@@ -42,7 +42,7 @@
 - Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
-- Пустой client sorting: сначала `[Sort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
+- Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 
 ---
 
@@ -59,7 +59,7 @@
 | ✅ BREAKING 2.0.4→3.0.0 | TOC + секция namespace / rule filter |
 | ✅ #H1 nuspec EF Core | `config.nuspec` `Microsoft.EntityFrameworkCore` **8.0.8** → **8.0.31**, как в csproj |
 | ✅ #L1 grouped DTOs | dismissed: `GroupedAutoCompleteResult` нужен как публичный контракт; `GroupedItemDto` остаётся строкой этого результата |
-| ✅ #L2 Id Asc fallback | dismissed: пустой sorting → `[Sort]`, иначе `Id` Asc; так и должно быть для стабильной пагинации |
+| ✅ #L2 Id Asc fallback | dismissed: пустой sorting → `[DefaultSort]`, иначе `Id` Asc; так и должно быть для стабильной пагинации |
 | ✅ #M1 IDataFilterService filter-only | Убраны paging/sort overloads; host после `GetFiltered` зовёт `PaginateAsync` |
 | ✅ #M2 Rule docs | README / Rule README / Pagination README описывают filter-only сервис + общий Pagination |
 | ✅ Rule filter extensions | `IDataFilterService` / `DataFilterService` сняты; `GetFiltered` / `GetIncludeFilter` — расширения `IQueryable` |
@@ -72,7 +72,7 @@
 | ✅ #H6 remap EQUALS OR | несколько destination id склеиваются через `OrElse` |
 | ✅ #H8 Sort string ToLower null-guard | null ключ остаётся null; non-null по-прежнему `ToLower` в общем `SortBy` |
 | ✅ #H9 Nested sort path by segments | `Customer.Name` / `customer.name` резолвятся по сегментам; `AddOrder` получает полный CLR path |
-| ✅ #H10 RequiredSort always appended | `[RequiredSort]` всегда идёт после client/`[Sort]`; пустой sorting больше не глотает required key |
+| ✅ #H10 RequiredSort always appended | `[RequiredSort]` всегда идёт после client/`[DefaultSort]`; пустой sorting больше не глотает required key |
 | ✅ #M3 GetLambdaExpression IsEmpty | `IsEmpty` не конвертирует value: `string` = null/`""`, reference/`Nullable<>` = null |
 | ✅ #M4 Include filter on arrays | элемент `T[]` берётся через `GetElementType()`; `List<T>` / `ICollection<T>` без регрессии |
 | ✅ #M6 SortBy unknown segment | неизвестный сегмент сразу бросает; нет silent sort по следующему найденному свойству |

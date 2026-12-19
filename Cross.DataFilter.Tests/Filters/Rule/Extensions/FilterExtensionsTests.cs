@@ -49,7 +49,7 @@ public class FilterExtensionsTests
         var filter = new TestEntityFilter { Name = "Al-|-contains" };
         var sorting = new[]
         {
-            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Desc }
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Desc }
         };
 
         // Act

@@ -52,8 +52,11 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
 | Sort entry point | `ApplyOrdering` (`OrderingExtension` / `OrderingExtensions`) | `ApplySorting` (`SortingExtensions`) |
+| Default sort attribute | `[Sort]` | `[DefaultSort]` |
+| `SortingDto` property | `SortColumnName` | `SortPropertyName` |
+| `[SortBy]` paths | `Names` | `Paths` |
 
-**Action:** replace `ApplyOrdering` with `ApplySorting`. `[Sort]`, `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay.
+**Action:** replace `ApplyOrdering` with `ApplySorting`. Rename `[Sort]` to `[DefaultSort]`. Send `sortPropertyName` instead of `sortColumnName`. `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay; `[SortBy]` now exposes `Paths`.
 
 ### EF Core package
 
@@ -70,7 +73,7 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Sort column alias | CLR name, `[JsonPropertyName]`, or `[BindProperty]` | CLR name or `[JsonPropertyName]` |
 | ASP.NET Core dependency | NuGet `Microsoft.AspNetCore.Mvc.Core` **2.3.0** | none |
 
-**Action:** send `sortColumnName` as the entity property name or its `[JsonPropertyName]`. If a host sorted by a `[BindProperty(Name = "...")]` alias, switch that alias to `[JsonPropertyName]` or the property name. The package no longer pulls ASP.NET Core.
+**Action:** send `sortPropertyName` as the entity property name or its `[JsonPropertyName]`. If a host sorted by a `[BindProperty(Name = "...")]` alias, switch that alias to `[JsonPropertyName]` or the property name. The package no longer pulls ASP.NET Core.
 
 ---
 
