@@ -29,7 +29,7 @@
 - Maintainer kit (`.cursor` rules/skills/triage, CONTRIBUTING) — часть репозитория, не NuGet.
 - Канон release notes — `docs/CHANGELOG.md` (корневой `ReleaseNotes.md` не вести).
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
-- TFM библиотеки: `net8.0` до отдельного product decision о multi-targeting.
+- TFM библиотеки: `net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`.
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI в этом репозитории сейчас — только `.github/workflows/dotnet.yml` (branch-policy / back-merge workflows пока нет).
 - Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).

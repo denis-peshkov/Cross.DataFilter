@@ -21,6 +21,8 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Library
 
 - Added Rule `FilterExtensions` / helpers, `ConditionFilterExtensions`, `FilterFieldExtensions`, and `CollectionFilterExtensions`.
+- Multi-target `net6.0`, `net7.0`, `net8.0`, `net9.0`, `net10.0`, and `net11.0`. Each TFM depends on the matching EF Core major; `net8.0` stays on **8.0.31**.
+- Pack `config.nuspec` description, tags, and releaseNotes match the current filter/sort/page surface and TFMs.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - Refined `ApplySorting` / pagination helpers after the folder split.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.

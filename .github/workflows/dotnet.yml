@@ -48,8 +48,14 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          # Library + tests TFM is net8.0 only (see Cross.DataFilter*.csproj).
-          dotnet-version: 8.0.x
+          # Library + tests TFMs: net6.0–net11.0 (see Cross.DataFilter*.csproj).
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
 
       - name: Setup NuGet
         uses: NuGet/setup-nuget@v2.0.0

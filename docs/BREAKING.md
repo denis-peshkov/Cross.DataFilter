@@ -63,9 +63,10 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
-| `Microsoft.EntityFrameworkCore` (`config.nuspec` dependency) | **8.0.8** | **8.0.31** |
+| Target frameworks | `net8.0` | `net6.0`, `net7.0`, `net8.0`, `net9.0`, `net10.0`, `net11.0` |
+| `Microsoft.EntityFrameworkCore` (`config.nuspec` dependency) | **8.0.8** | per TFM: **6.0.36** / **7.0.20** / **8.0.31** / **9.0.23** / **10.0.16** / **11.0.1** |
 
-**Action:** restore EF Core **8.0.31** or a compatible later **8.0.x** patch. The published nuspec lower bound now matches the library `PackageReference`.
+**Action:** restore the EF Core version that matches the host TFM major. A `net8.0` host keeps **8.0.31** or a compatible later **8.0.x** patch. The published nuspec lower bound now matches the library `PackageReference` for that TFM.
 
 ### Sort aliases and ASP.NET Core
 

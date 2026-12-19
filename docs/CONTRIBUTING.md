@@ -30,7 +30,7 @@ Thank you for your interest in the project.
 
 Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.
 
-Supported TFM: **net8.0**. Package dependencies include Cross.CQRS **12.0.0** and EF Core **8.0.x**.
+Supported TFMs: **net6.0**, **net7.0**, **net8.0**, **net9.0**, **net10.0**, **net11.0**. Package dependencies include Cross.CQRS **12.0.0** and EF Core matching the TFM major (**6.0.36** / **7.0.20** / **8.0.31** / **9.0.23** / **10.0.16** / **11.0.1**).
 
 Consumers send queries through MediatR (`IMediator` / `ISender`) after registering Cross.CQRS in the host.
 

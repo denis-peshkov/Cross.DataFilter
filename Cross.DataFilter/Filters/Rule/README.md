@@ -201,7 +201,7 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 
 | Entity type | Send | Notes |
 |---|---|---|
-| `string` | as-is | `Contains` / `StartsWith` / `EndsWith` are ordinal, case-sensitive on `net8.0`. |
+| `string` | as-is | `Contains` / `StartsWith` / `EndsWith` are ordinal and case-sensitive. |
 | `int`, `long`, `decimal`, `double` | invariant | Decimal separator is `.`, not `,`. `99,5` fails. |
 | `bool` | `true` / `false` | |
 | `Guid` | `D` format | `3fa85f64-5717-4562-b3fc-2c963f66afa6` |

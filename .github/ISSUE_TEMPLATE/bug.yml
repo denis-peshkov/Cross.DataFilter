@@ -34,7 +34,7 @@ body:
     id: efcore-version
     attributes:
       label: Microsoft.EntityFrameworkCore version
-      description: Host / package EF Core version (library currently targets 8.0.x)
+      description: Host / package EF Core version (library uses the EF Core major that matches the TFM)
       placeholder: "8.0.x"
     validations:
       required: false
@@ -44,7 +44,12 @@ body:
     attributes:
       label: Target framework (TFM)
       options:
+        - net6.0
+        - net7.0
         - net8.0
+        - net9.0
+        - net10.0
+        - net11.0
         - Other (describe below)
     validations:
       required: true
