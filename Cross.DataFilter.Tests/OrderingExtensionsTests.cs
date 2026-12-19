@@ -175,6 +175,82 @@ public class OrderingExtensionsTests
         Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
     }
 
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenRequiredSortOnId_WhenClientSortsByName_ThenAppendsIdAfterEqualNames()
+    {
+        // Arrange
+        var rows = CreateRequiredSortRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:2", "Ann:1", "Bob:3" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenRequiredSortOnId_WhenClientSortsByNameDifferentCase_ThenAppendsIdAfterEqualNames()
+    {
+        // Arrange
+        var rows = CreateRequiredSortRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:2", "Ann:1", "Bob:3" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenRequiredSortOnIdDescending_WhenSortingIsEmpty_ThenAppliesRequiredSort()
+    {
+        // Arrange
+        var rows = CreateRequiredSortRows();
+
+        // Act
+        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 3, 2, 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenRequiredSortOnId_WhenClientAlreadySortsById_ThenKeepsClientDirection()
+    {
+        // Arrange
+        var rows = CreateRequiredSortRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Id", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2, 3 }));
+    }
+
+    private static RequiredSortRow[] CreateRequiredSortRows()
+        => new[]
+        {
+            new RequiredSortRow { Id = 2, Name = "Ann" },
+            new RequiredSortRow { Id = 1, Name = "Ann" },
+            new RequiredSortRow { Id = 3, Name = "Bob" }
+        };
+
     private static NestedSortRow[] CreateNestedRows()
         => new[]
         {
@@ -211,6 +287,14 @@ public class OrderingExtensionsTests
     {
         [Sort]
         [JsonPropertyName("fullName")]
+        public string? Name { get; set; }
+    }
+
+    private sealed class RequiredSortRow
+    {
+        [RequiredSort(SortDirectionEnum.Desc)]
+        public int Id { get; set; }
+
         public string? Name { get; set; }
     }
 

@@ -19,6 +19,7 @@ public static class OrderingExtensions
 
         var type = typeof(TEntity);
         var props = type.GetRuntimeProperties().ToList();
+        var appliedSortNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (sorting.Any())
         {
             foreach (var sort in sorting)
@@ -31,6 +32,7 @@ public static class OrderingExtensions
                 }
 
                 source = source.AddOrder(sortProperty, sort.SortDirection ?? SortDirectionEnum.Asc, resolvedProperty.Path);
+                appliedSortNames.Add(resolvedProperty.Path.Split('.')[0]);
             }
         }
         else
@@ -44,36 +46,42 @@ public static class OrderingExtensions
                 .Where(x => x.Attr != null)
                 .OrderBy(x => x.Attr!.Order)
                 .ToList();
-            if (data.Count > 0)
+            foreach (var p in data)
             {
-                foreach (var p in data)
-                {
-                    source = source.AddOrder(p.Property, p.Attr!.Direction);
-                }
-            }
-            else
-            {
-                // Stable Skip/Take (incl. Include): default Id Asc when no client sort and no [Sort] attributes.
-                var idProperty = props.FirstOrDefault(x => string.Equals(x.Name, "Id", StringComparison.OrdinalIgnoreCase));
-                if (idProperty != null)
-                {
-                    source = source.AddOrder(idProperty, SortDirectionEnum.Asc);
-                }
+                source = source.AddOrder(p.Property, p.Attr!.Direction);
+                appliedSortNames.Add(p.Property.Name);
             }
         }
 
-        var requredSorts = props
-            .Where(x => sorting.Select(s => s.SortColumnName).Contains(x.Name.ToLowerInvariant()))
-            .Where(x => x.GetCustomAttribute<RequiredSortAttribute>(false) != null)
+        // Required keys always follow the primary sort so equal client keys stay stable.
+        var requiredSorts = props
             .Select(x => new
             {
                 Property = x,
-                Attr = x.GetCustomAttribute<RequiredSortAttribute>()!
-            });
+                Attr = x.GetCustomAttribute<RequiredSortAttribute>()
+            })
+            .Where(x => x.Attr != null)
+            .OrderBy(x => x.Attr!.Order);
 
-        foreach (var sort in requredSorts.OrderBy(x => x.Attr.Order))
+        foreach (var sort in requiredSorts)
         {
-            source = source.AddOrder(sort.Property, sort.Attr.Direction);
+            if (appliedSortNames.Contains(sort.Property.Name))
+            {
+                continue;
+            }
+
+            source = source.AddOrder(sort.Property, sort.Attr!.Direction);
+            appliedSortNames.Add(sort.Property.Name);
+        }
+
+        if (appliedSortNames.Count == 0)
+        {
+            // Stable Skip/Take (incl. Include): default Id Asc when no client sort, [Sort], or [RequiredSort].
+            var idProperty = props.FirstOrDefault(x => string.Equals(x.Name, "Id", StringComparison.OrdinalIgnoreCase));
+            if (idProperty != null)
+            {
+                source = source.AddOrder(idProperty, SortDirectionEnum.Asc);
+            }
         }
 
         return (IOrderedQueryable<TEntity>)source;
