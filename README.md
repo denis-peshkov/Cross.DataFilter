@@ -55,9 +55,18 @@ Clone repository or Install Nuget Package
 Install-Package Cross.DataFilter
 ```
 
+## Filtering models
+
+Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `PaginatedItemsQuery`) live outside the filter engines.
+
+| Model | Location | Who applies filter |
+|---|---|---|
+| **Explicit** | [`Filters/Explicit`](Cross.DataFilter/Filters/Explicit/README.md) | Host handler (`Where` on `query.Filter`) |
+| **Rule** | [`Filters/Rule`](Cross.DataFilter/Filters/Rule/README.md) | Library (`value-|-rule` string protocol) |
+
 ## Quick Start
 
-### Basic Pagination Query
+### Explicit filter + pagination query
 
 ```csharp
 public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
@@ -66,6 +75,8 @@ public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
         : base(page, pageSize, sorting, filter) { }
 }
 ```
+
+In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filters/Explicit/README.md`](Cross.DataFilter/Filters/Explicit/README.md)).
 
 ### AutoComplete Implementation
 
@@ -77,13 +88,22 @@ public sealed record MyAutoCompleteQuery : AutoCompleteQuery<MyFilter>
 }
 ```
 
-## Configuration
+Paging, `IHasPaging`, and the autocomplete handler: [`Pagination/README.md`](Cross.DataFilter/Pagination/README.md).
 
-### Basic Setup
+### Rule filter (optional)
 
 ```csharp
-services.AddCrossDataFilter();
+IReadOnlyCollection<SortingDto>? sorting =
+[
+    new() { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc },
+    new() { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Asc },
+];
+var filtered = db.Entities.ApplyFilter(filter);
+// paging: page starts at 1; null page/pageSize = no paging
+var page = await filtered.PaginateAsync(page: 1, pageSize: 20, sorting, cancellationToken);
 ```
+
+Call `ApplyFilter` on the query. Details and examples: [`Filters/Rule/README.md`](Cross.DataFilter/Filters/Rule/README.md).
 
 ## Issues and Pull Request
 
@@ -100,113 +120,75 @@ Note - test project is not a part of nuget package. You have to clone repository
 
 ### Memory Optimization
 - [ ] Large dataset optimization
-  - Общая оптимизация для больших наборов данных:
-    - Эффективные SQL запросы
-    - Правильное использование индексов
-    - Оптимизация JOIN операций
-    - Эффективные стратегии подсчета общего количества записей
-    - Асинхронная загрузка данных
-    - Умное кэширование результатов
+  - [ ] Общая оптимизация для больших наборов данных:
+    - [ ] Эффективные стратегии подсчета общего количества записей
+    - [x] Асинхронная загрузка данных
 - [ ] Streaming results for large datasets
-  - Специфический подход обработки данных:
-    - Потоковая передача данных без загрузки всего набора в память
-    - Использование yield return для постепенной обработки
-    - Server-Sent Events для real-time передачи
-    - Чтение данных частями (batch processing)
-- [ ] Parallel query support
-  - Параллельное выполнение запросов для повышения производительности:
-    - Распараллеливание тяжелых операций фильтрации
-    - Concurrent выполнение агрегаций
-    - Асинхронная загрузка связанных данных
-    - Балансировка нагрузки между потоками
-    - Контроль за количеством параллельных запросов
-- [ ] Query profiling
-  - Анализ и оптимизация производительности запросов:
-    - Измерение времени выполнения запросов
-    - Отслеживание используемых ресурсов
-    - Анализ планов выполнения
-    - Выявление узких мест
-    - Сбор метрик для разных типов запросов
-    - Логирование проблемных паттернов
+  - [ ] Специфический подход обработки данных:
+    - [ ] Потоковая передача данных без загрузки всего набора в память
+    - [ ] Использование yield return для постепенной обработки
+    - [ ] Чтение данных частями (batch processing)
 - [ ] Memory-efficient data structures
-  - Фокус на **выборе структур данных**:
-    - Использование ArrayPool<T> вместо обычных массивов
-    - Применение Span<T>/Memory<T> для работу с памятью без аллокаций
-    - Структуры вместо классов где это уместно
-    - Использование компактных коллекций (например, BitArray вместо bool[])
-- [ ] Memory usage optimization
-  - Фокус на **эффективном использовании памяти**:
-    - Правильное управление жизненным циклом объектов
-    - Своевременное освобождение ресурсов
-    - Оптимизация размера кэша
-    - Контроль за утечками памяти
-    - Мониторинг общего потребления памяти
-    - Уменьшение пиковых нагрузок на память
-- [ ] Garbage collection optimization
-- Фокус на **настройке работы сборщика мусора**:
-  - Выбор подходящего режима GC (Server/Workstation)
-  - Настройка поколений GC
-  - Оптимизация частоты сборок
-  - Управление размером Large Object Heap
-  - Настройка порогов для разных поколений
-  - Минимизация фрагментации кучи
+  - [ ] Фокус на **выборе структур данных**:
+    - [ ] Использование ArrayPool<T> вместо обычных массивов
+    - [ ] Применение Span<T>/Memory<T> для работу с памятью без аллокаций
+    - [ ] Структуры вместо классов где это уместно
+    - [ ] Использование компактных коллекций (например, BitArray вместо bool[])
 
 ### AutoComplete
-- [ ] Customizable search algorithms
-- [ ] Performance improvements
+- [x] Performance improvements
 
 ### Filtering
-- [ ] Dynamic filters
-  - Важная и базовая функциональность:
-    - Создание фильтров "на лету"
-    - Изменение условий фильтрации без перезагрузки
-    - UI для интерактивного построения фильтров
-    - **Это основа современной системы фильтрации**
+- [x] Dynamic filters
+  - [x] Важная и базовая функциональность:
+    - [x] Создание фильтров "на лету"
+    - [x] Изменение условий фильтрации без перезагрузки
+    - [x] **Это основа современной системы фильтрации**
 - [ ] Composite conditions
-  - Необходимо для сложной фильтрации:
-    - Комбинирование условий через AND/OR
-    - Группировка условий в скобках
-    - Пример: (Status = 'Active' AND Price > 100) OR (IsSpecial = true)
-    - **Нужно если простых фильтров недостаточно**
+  - [ ] Необходимо для сложной фильтрации:
+    - [x] Комбинирование условий через AND/OR
+    - [ ] Группировка условий в скобках
+    - [ ] Пример: (Status = 'Active' AND Price > 100) OR (IsSpecial = true)
+    - [ ] **Нужно если простых фильтров недостаточно**
 - [ ] Custom comparison operators
-  - Может быть избыточным:
-    - Стандартных операторов (=, >, <, !=, LIKE) часто достаточно
-    - Имеет смысл только при специфичных требованиях
-    - Пример: геопространственные операторы, специальные текстовые сравнения
-    - **Можно отложить или убрать, если нет особых требований**
-- [ ] Nested property filters
-  - Зависит от структуры данных:
-    - Нужно если у вас сложные объекты с вложенностью
-    - Пример: User.Address.City или Order.Items[].Product.Category
-    - **Необходимо только при работе со сложными объектами**
+  - [ ] Может быть избыточным:
+    - [ ] Стандартных операторов (=, >, <, !=, LIKE) часто достаточно
+    - [ ] Имеет смысл только при специфичных требованиях
+    - [ ] Пример: геопространственные операторы, специальные текстовые сравнения
+    - [ ] **Можно отложить или убрать, если нет особых требований**
+- [x] Nested property filters
+  - [x] Зависит от структуры данных:
+    - [x] Нужно если у вас сложные объекты с вложенностью
+    - [x] Пример: User.Address.City или Order.Items[].Product.Category
+    - [x] **Необходимо только при работе со сложными объектами**
 
 ### Sorting
 - [x] Multi-level sorting
-  - **Важная базовая функциональность:**
-    - Сортировка по нескольким полям одновременно
-    - Пример: сначала по статусу, потом по дате, потом по имени
-    - Разные направления сортировки для разных полей
-    - **Это стандартное требование для современных таблиц**
-- [ ] Nested property sorting
-  - Зависит от структуры данных:
-    - Нужно при работе со сложными объектами
-    - Пример: сортировка по User.Profile.LastName
-    - Полезно при связанных данных
-    - **Необходимо только при наличии вложенных объектов**
+  - [x] **Важная базовая функциональность:**
+    - [x] Сортировка по нескольким полям одновременно
+    - [x] Пример: сначала по статусу, потом по дате, потом по имени
+    - [x] Разные направления сортировки для разных полей
+    - [x] **Это стандартное требование для современных таблиц**
+- [x] Nested property sorting
+  - [x] Зависит от структуры данных:
+    - [x] Нужно при работе со сложными объектами
+    - [x] Пример: сортировка по User.Profile.LastName
+    - [x] Полезно при связанных данных
+    - [x] **Необходимо только при наличии вложенных объектов**
 - [ ] Custom comparators
-  - Может быть избыточным:
-    - Стандартных компараторов часто достаточно
-    - Нужно для специальных случаев:
-      - Сложная логика сравнения
-      - Специфичные бизнес-правила
-      - Кастомный порядок сортировки
-    - **Можно отложить до появления особых требований**
-- [ ] Sort expression building
-  - Зависит от реализации:
-    - Построение динамических выражений сортировки
-    - Преобразование UI-команд в выражения для БД
-    - Интеграция с ORM или другими системами
-    - **Техническая необходимость зависит от архитектуры**
+  - [ ] Может быть избыточным:
+    - [ ] Стандартных компараторов часто достаточно
+    - [ ] Нужно для специальных случаев:
+      - [ ] Сложная логика сравнения
+      - [ ] Специфичные бизнес-правила
+      - [ ] Кастомный порядок сортировки
+    - [ ] **Можно отложить до появления особых требований**
+- [x] Sort expression building
+  - [x] Зависит от реализации:
+    - [x] Построение динамических выражений сортировки
+    - [x] Преобразование UI-команд в выражения для БД
+    - [x] Интеграция с ORM или другими системами
+    - [x] **Техническая необходимость зависит от архитектуры**
 
 ### Database Integration
 - [x] EF Core optimization

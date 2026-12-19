@@ -100,8 +100,8 @@ Skill [`release-plan`](SKILL.md) → **Section** · domain hint
 Downstream triage **coderabbit** по-прежнему пишет только в **текущий** version plan (не в `TO-DO.md` для delta findings) и пропускает дубликаты, уже открытые в текущем плане, любом плане «Закрыто» или `TO-DO.md`.
 
 **Легенда:** ⬜ open · ✅ done · 🟨 partial / принято · ❌ blocker
-**Критично / Высокий / Средний / Низкий** — только ⬜ **этой дельты**.
-**Закрыто** — столбец `#`: **`✅ #M13 Short title`** / **`✅ #H3 …`** (legacy `✅ #34 …` ok). Без id: **`✅ Short title`**.
+**Критично / Высокий / Средний / Низкий** — только ⬜ **этой дельты** (`### H2. Title` + `⬜` описание).
+**Закрыто** — столбец `#`: **`✅ #M13 Short title`** / **`✅ #H3 …`** (legacy `✅ #34 …` ok). Без id: **`✅ Short title`**. Перенос в «Закрыто» + удаление из C/H/M/L — **только** при закрытии; иначе open не трогать.
 
 Пустые severity-секции оставлять как заголовок + `---`.
 
@@ -129,7 +129,7 @@ Downstream triage **coderabbit** по-прежнему пишет только �
 |---|---|
 | Содержимое | Open backlog вне дельты version plan; **Принято** — lasting contracts/trade-offs между релизами; планы = только дельта релиза |
 | Секции | Четыре open: Критично / Высокий / Средний / Низкий (пустые = заголовок + `---`) **и** **Принято** (список bullets; может быть пустым) |
-| Формат open | `### M13. Title` + описание **без** статус-маркеров (`⬜`/`✅`/…) |
+| Формат open | `### M13. Title` + `⬜` описание (в version plan); в TO-DO — без `⬜` |
 | Формат Принято | bullet `- …` (без id / без ⬜✅ / **без версии** `2.x`/`v2.x`); дедуп по смыслу |
 | Id | Общий namespace с version plan. Новый id = **max(TO-DO high-water, current plan open+«Закрыто» ids) + 1**. Не gap-fill / не переиспользовать |
 | High-water | Строка **`Id high-water`** в шапке TO-DO = якорь **после последнего finalize**. **Писать только при finalize** (`max(старый HW, все id закрываемого релиза)`). Во время релиза high-water **не** обновлять |
@@ -191,7 +191,7 @@ bash .cursor/skills/release-plan/scripts/resolve-target-version.sh --json
 
 `target_version` = **GitVersion** `MajorMinorPatch` на **текущей** ветке (`GitVersion.yml` + история). Любая ветка.
 
-Ручной override: `--version X.Y.Z`. Скрипт: `dotnet-gitversion /nofetch /showvariable MajorMinorPatch` (`PATH` / `~/.dotnet/tools`; без `/nofetch` возможен hang на remote fetch). `from_version` — последний стабильный `vX.Y.Z` tag. Поля BREAKING: `breaking_from`, `breaking_to`.
+Ручной override: `--version X.Y.Z`. Скрипт: `dotnet-gitversion /nofetch /showvariable MajorMinorPatch` (`PATH` / `~/.dotnet/tools`; без `/nofetch` возможен hang на remote fetch). `from_version` — последний стабильный `vX.Y.Z` tag (без prerelease/`v*`-fallback; если stable нет → синтетический `0.0.0` для BREAKING/changelog, не git tag). Поля BREAKING: `breaking_from`, `breaking_to`.
 
 **Текущий** `docs/RELEASE-PLAN-X.Y.Z.md` = план **целевой** версии (`target_version` / user / `**Версия:**` в файле). Писать закрытия только в **текущий** plan — не в shipped historical plans. Не использовать `RELEASE-PLAN-to-master.md`.
 
@@ -334,7 +334,7 @@ node .cursor/skills/release-plan/scripts/update-changelog.mjs --write
 |---|---|
 | `RELEASE-PLAN.md` (корень репо) | Аудит библиотеки / hardening backlog |
 | `docs/RELEASE-PLAN-to-master.md` | Исторические readiness-чеклисты → `master` |
-| `docs/BREAKING.md` | Breaking changes для NuGet-потребителей |
+| `docs/BREAKING.md` | Breaking changes для пользователей / пакетов |
 
 Version plans (`docs/RELEASE-PLAN-X.Y.Z.md`) и `docs/TO-DO.md` — см. выше. **Не** подменять чеклист to-master version plan’ом.
 

@@ -2,7 +2,7 @@
 
 Нерешённые пункты вне дельты version plan + кросс-версионные принятые trade-off’ы.
 
-**Id high-water (не переиспользовать ≤):** `C0` `H0` `M0` `L0`
+**Id high-water (не переиспользовать ≤):** `C0` `H10` `M7` `L2`
 
 ---
 
@@ -26,10 +26,15 @@
 
 - Git tags: только stable SemVer с `master` / `release/*` / `hotfix/*` (никогда с `dev`; без pre-release suffix). NuGet push на `master`/`release/*`/`hotfix/*` (и при необходимости pre-release с других веток по CI).
 - SemVer только через `GitVersion.yml` (без CI override / matrix fallback).
-- Maintainer kit (`.cursor` rules/skills/triage) — часть репозитория, не NuGet.
+- Maintainer kit (`.cursor` rules/skills/triage, CONTRIBUTING) — часть репозитория, не NuGet.
 - Канон release notes — `docs/CHANGELOG.md` (корневой `ReleaseNotes.md` не вести).
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
 - TFM библиотеки: `net8.0` до отдельного product decision о multi-targeting.
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI в этом репозитории сейчас — только `.github/workflows/dotnet.yml` (branch-policy / back-merge workflows пока нет).
-- Лицензия исходников — MIT в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`MIT`).
+- Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).
+- Query base types — `abstract record` (`PaginatedItemsQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records.
+- Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking; миграция в `docs/BREAKING.md`.
+- Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
+- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
+- Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.

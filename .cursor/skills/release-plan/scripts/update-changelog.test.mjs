@@ -67,7 +67,7 @@ describe('buildGroupedBullets', () => {
       paths: [
         '.github/workflows/dotnet.yml',
         'GitVersion.yml',
-        'CONTRIBUTING.md',
+        'docs/CONTRIBUTING.md',
         '.cursor/skills/gitversion-strategy/scripts/run-matrix.mjs',
         'docs/CHANGELOG.md',
         'Lib/Thing.cs',
@@ -89,7 +89,7 @@ describe('buildGroupedBullets', () => {
     const tool = pathBullet('Repository tooling', new Set([
       '.cursor/skills/gitversion-strategy/scripts/run-matrix.mjs',
     ]));
-    const docs = pathBullet('Documentation', new Set(['CONTRIBUTING.md']));
+    const docs = pathBullet('Documentation', new Set(['docs/CONTRIBUTING.md']));
     const all = [...ci, ...ver, ...tool, ...docs].join('\n');
     assert.match(ci[0], /dotnet\.yml/);
     assert.match(ver[0], /GitVersion\.yml/);

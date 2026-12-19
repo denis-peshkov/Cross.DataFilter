@@ -82,9 +82,29 @@ For each PR (priority — overlap candidates):
 
 **Our PRs**: author in collaborators.
 
-**CI rollup** (`statusCheckRollup.state` from `gh pr list`): `SUCCESS` → clean; `FAILURE` → dirty; `PENDING` / missing / anything else → unstable or unknown.
+**CI rollup** (`statusCheckRollup` from `gh pr list --json`): an **array** of check entries (not one object with `.state`). Classify by aggregating each entry:
 
-**External — ready**: ≤1000 additions, ≤10 files, not CONFLICTING, **CI clean only** (`SUCCESS` — all required checks passed).
+| Per-entry signal | Prefer fields |
+|---|---|
+| Success | `conclusion` / `state` in `SUCCESS` (or `NEUTRAL` / `SKIPPED` if you treat them as non-blocking) |
+| Failed | `FAILURE`, `TIMED_OUT`, `CANCELLED`, `ACTION_REQUIRED`, `ERROR`, `startup_failure` |
+| Pending | `status` in `QUEUED` / `IN_PROGRESS` / `PENDING`, or missing `conclusion` while not terminal |
+
+**Aggregate (order matters):**
+
+1. Empty / missing rollup → **unknown**
+2. Any **failed** → **dirty**
+3. Else any **pending** → **unstable**
+4. Else all success (or only non-blocking neutrals) → **clean**
+
+Preserve pending and failed in collected JSON (do not collapse to a fake overall `.state`). Example jq sketch:
+
+```bash
+# After: gh pr view N --json statusCheckRollup
+# dirty if any failure; unstable if any pending; clean if all success; else unknown
+```
+
+**External — ready**: ≤1000 additions, ≤10 files, not CONFLICTING, **CI clean only** (aggregate = all checks passed).
 
 **External — problematic**: XL, conflict, **CI unstable/dirty/unknown**, overlap.
 
@@ -113,7 +133,7 @@ Default: refresh remote base; **fail** if fetch cannot run. **`offline`** (user 
 
 ```bash
 BASE="${BASE:-master}"          # or: dev
-BRANCH="${BRANCH:-HEAD}"        # local: HEAD; named: hotfix/foo (origin/hotfix/foo → stripped to hotfix/foo)
+BRANCH="${BRANCH:-HEAD}"        # local: HEAD; named: foo | origin/foo (explicit origin/ kept as remote)
 OFFLINE=0                       # 1 when user passed "offline"
 
 if [[ "$OFFLINE" -eq 0 ]]; then
@@ -142,16 +162,25 @@ fi
 if [[ "$BRANCH" == "HEAD" ]]; then
   BRANCH_REF="HEAD"
 else
-  # Strip leading origin/ so fetch/ref never become origin/origin/…
-  BRANCH="${BRANCH#origin/}"
-  if git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
+  WANT_REMOTE=0
+  if [[ "$BRANCH" == origin/* ]]; then
+    # Explicit origin/foo → always remote tip (do not prefer a divergent local foo).
+    WANT_REMOTE=1
+    BRANCH="${BRANCH#origin/}"
+  fi
+  if [[ "$WANT_REMOTE" -eq 0 ]] && git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
     BRANCH_REF="$BRANCH"
   else
+    # Remote tip (explicit origin/… or unprefixed name not found locally).
     if [[ "$OFFLINE" -eq 0 ]]; then
-      git fetch origin "$BRANCH" 2>/dev/null || true
+      if ! git fetch origin "$BRANCH"; then
+        echo "error: git fetch origin $BRANCH failed — fix network/auth or retry with offline" >&2
+        exit 1
+      fi
     fi
     if git rev-parse --verify "origin/$BRANCH" >/dev/null 2>&1; then
       BRANCH_REF="origin/$BRANCH"
+      # If offline: report must note remote tip may be stale
     else
       echo "error: branch '$BRANCH' not found (local or origin/)" >&2
       exit 1
@@ -247,5 +276,5 @@ PR_NUMBER=42 CURSOR_API_KEY=... yarn pr-triage
 ## Saving
 
 - PR audit: `.cursor/triage/docs/prs-YYYY-MM-DD.md`
-- Branch/local: `.cursor/triage/docs/branch-<safe-name>-YYYY-MM-DD.md`  
+- Branch/local: `.cursor/triage/docs/branch-<safe-name>-YYYY-MM-DD.md`
   (sanitize branch name: `/` → `-`)
