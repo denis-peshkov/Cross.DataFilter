@@ -136,7 +136,7 @@ Note - test project is not a part of nuget package. You have to clone repository
     - [ ] Использование компактных коллекций (например, BitArray вместо bool[])
 
 ### AutoComplete
-- [ ] Performance improvements
+- [x] Performance improvements
 
 ### Filtering
 - [x] Dynamic filters
@@ -146,7 +146,7 @@ Note - test project is not a part of nuget package. You have to clone repository
     - [x] **Это основа современной системы фильтрации**
 - [ ] Composite conditions
   - [ ] Необходимо для сложной фильтрации:
-    - [ ] Комбинирование условий через AND/OR
+    - [x] Комбинирование условий через AND/OR
     - [ ] Группировка условий в скобках
     - [ ] Пример: (Status = 'Active' AND Price > 100) OR (IsSpecial = true)
     - [ ] **Нужно если простых фильтров недостаточно**
