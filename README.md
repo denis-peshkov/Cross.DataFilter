@@ -139,11 +139,11 @@ Note - test project is not a part of nuget package. You have to clone repository
 - [ ] Performance improvements
 
 ### Filtering
-- [ ] Dynamic filters
-  - [ ] Важная и базовая функциональность:
+- [x] Dynamic filters
+  - [x] Важная и базовая функциональность:
     - [x] Создание фильтров "на лету"
     - [x] Изменение условий фильтрации без перезагрузки
-    - [ ] **Это основа современной системы фильтрации**
+    - [x] **Это основа современной системы фильтрации**
 - [ ] Composite conditions
   - [ ] Необходимо для сложной фильтрации:
     - [ ] Комбинирование условий через AND/OR
