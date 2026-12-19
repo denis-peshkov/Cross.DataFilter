@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H2 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H1 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H2 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H1 M5 L0.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H9. Nested sort name не резолвится по сегментам
-
-⬜ `GetProperty` для `Customer.Name` на каждом шаге сравнивает property с **полной** строкой `sortPropertyName`, а не с текущим сегментом. README обещает nested path через `.` (`customer.name`).
 
 ### H10. `[RequiredSort]` применяется только если колонка уже в client sorting
 
@@ -99,6 +95,7 @@
 | ✅ #H5 remap no match | пустой remap lookup даёт `Where(_ => false)`, не все строки |
 | ✅ #H6 remap EQUALS OR | несколько destination id склеиваются через `OrElse` |
 | ✅ #H8 Sort string ToLower null-guard | null ключ остаётся null; non-null по-прежнему `ToLower` в общем `SortBy` |
+| ✅ #H9 Nested sort path by segments | `Customer.Name` / `customer.name` резолвятся по сегментам; `AddOrder` получает полный CLR path |
 
 ---
 
@@ -113,7 +110,7 @@
 ## Приоритет фиксов
 
 1. **M3** — operand filter: `IsEmpty`.
-2. **H9 / H10 / M6** — sorting: nested names, RequiredSort, path errors.
+2. **H10 / M6** — sorting: RequiredSort, path errors.
 3. **M4 / M5** — include на массивах; overflow offset.
 4. **M7** — tooling: формат TO-DO.
 

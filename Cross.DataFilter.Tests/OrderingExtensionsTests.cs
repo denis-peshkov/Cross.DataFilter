@@ -85,9 +85,132 @@ public class OrderingExtensionsTests
             Is.EqualTo(new[] { "alpha", "Beta" }));
     }
 
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNestedSortPath_WhenApplyOrdering_ThenSortsByNestedProperty()
+    {
+        // Arrange
+        var rows = CreateNestedRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Customer.Name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 2, 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNestedSortPathDifferentCase_WhenApplyOrdering_ThenSortsByNestedProperty()
+    {
+        // Arrange
+        var rows = CreateNestedRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "customer.name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 2, 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNestedJsonPropertyNamePath_WhenApplyOrdering_ThenSortsByNestedProperty()
+    {
+        // Arrange
+        var rows = CreateNestedRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "buyer.fullName", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 2, 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenUnknownNestedSortSegment_WhenApplyOrdering_ThenThrows()
+    {
+        // Arrange
+        var rows = CreateNestedRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Customer.Missing", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act / Assert
+        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering(sorting).ToList());
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNestedClassWithSortAttribute_WhenApplyOrdering_ThenKeepsExistingNestedClassSort()
+    {
+        // Arrange
+        var rows = CreateNestedRows();
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Customer", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
+    }
+
+    private static NestedSortRow[] CreateNestedRows()
+        => new[]
+        {
+            new NestedSortRow
+            {
+                Id = 1,
+                Name = "Ann",
+                Customer = new NestedCustomer { Name = "Zed" }
+            },
+            new NestedSortRow
+            {
+                Id = 2,
+                Name = "Zed",
+                Customer = new NestedCustomer { Name = "Ann" }
+            }
+        };
+
     private sealed class SortRow
     {
         public int Id { get; set; }
+        public string? Name { get; set; }
+    }
+
+    private sealed class NestedSortRow
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+
+        [JsonPropertyName("buyer")]
+        public NestedCustomer? Customer { get; set; }
+    }
+
+    private sealed class NestedCustomer
+    {
+        [Sort]
+        [JsonPropertyName("fullName")]
         public string? Name { get; set; }
     }
 

@@ -23,14 +23,14 @@ public static class OrderingExtensions
         {
             foreach (var sort in sorting)
             {
-                var sortProperty = GetProperty(props, sort.SortColumnName)
-                    ?? throw new ArgumentException($"Property {sort.SortColumnName} does not exist in {type.Name}");
+                var resolvedProperty = GetProperty(props, sort.SortColumnName);
+                var sortProperty = resolvedProperty.Property;
                 if (sortProperty.GetCustomAttribute<NoSortAttribute>() != null)
                 {
                     throw new ArgumentException($"Sort on property {sort.SortColumnName} not allowed in {type.Name}");
                 }
 
-                source = source.AddOrder(sortProperty, sort.SortDirection ?? SortDirectionEnum.Asc);
+                source = source.AddOrder(sortProperty, sort.SortDirection ?? SortDirectionEnum.Asc, resolvedProperty.Path);
             }
         }
         else
@@ -79,28 +79,35 @@ public static class OrderingExtensions
         return (IOrderedQueryable<TEntity>)source;
     }
 
-    private static PropertyInfo GetProperty(IEnumerable<PropertyInfo> props, string sortPropertyName)
+    private static (PropertyInfo Property, string Path) GetProperty(IEnumerable<PropertyInfo> props, string sortPropertyName)
     {
         var names = sortPropertyName.Split('.', StringSplitOptions.RemoveEmptyEntries);
 
         PropertyInfo currentProp = null;
         var currentProps = props;
+        var pathParts = new List<string>();
 
         foreach (var name in names)
         {
             currentProp = currentProps
-                    .Where(x => string.Equals(x.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(x.GetCustomAttribute<JsonPropertyNameAttribute>()?.Name, sortPropertyName, StringComparison.OrdinalIgnoreCase))
+                    .Where(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(x.GetCustomAttribute<JsonPropertyNameAttribute>()?.Name, name, StringComparison.OrdinalIgnoreCase))
                     .FirstOrDefault()
                 ?? throw new NotSupportedException();
 
+            pathParts.Add(currentProp.Name);
             currentProps = currentProp.PropertyType.GetProperties();
         }
 
-        return currentProp ?? throw new NotSupportedException();
+        if (currentProp == null)
+        {
+            throw new NotSupportedException();
+        }
+
+        return (currentProp, string.Join(".", pathParts));
     }
 
-    private static IOrderedQueryable<T> AddOrder<T>(this IQueryable<T> query, PropertyInfo sortProperty, SortDirectionEnum sortDirectionEnum = SortDirectionEnum.Asc)
+    private static IOrderedQueryable<T> AddOrder<T>(this IQueryable<T> query, PropertyInfo sortProperty, SortDirectionEnum sortDirectionEnum = SortDirectionEnum.Asc, string? sortPath = null)
     {
         var names = sortProperty.GetCustomAttribute<SortByAttribute>()?.Names.ToList();
         if (names != null)
@@ -113,7 +120,8 @@ public static class OrderingExtensions
             return (IOrderedQueryable<T>)query;
         }
 
-        var name = sortProperty.Name;
+        // Nested client names must keep the full CLR path; the leaf property name alone sorts the wrong member.
+        var name = sortPath ?? sortProperty.Name;
 
         if (sortProperty.PropertyType.IsClass && sortProperty.PropertyType != typeof(string))
         {
