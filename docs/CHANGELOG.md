@@ -4,7 +4,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ---
 
-## v3.0.0 — 18 Dec 2026
+## v3.0.0 — 19 Dec 2026
 
 ### Breaking / API
 
@@ -24,6 +24,13 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Refined `ApplyOrdering` / pagination helpers after the folder split.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.
 - Aligned pack `config.nuspec` `Microsoft.EntityFrameworkCore` dependency with the csproj (**8.0.31**).
+- String sort keys stay null instead of calling `ToLower` on a missing value.
+- Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
+- `[RequiredSort]` is always appended after client/`[Sort]` columns.
+- Operand `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null operand value.
+- Include filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
+- Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.
+- `PaginatedItemsQueryValidator` validates `page` and `pageSize` independently.
 
 ### Tests
 
@@ -31,6 +38,8 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Added coverage that sorting still accepts `[JsonPropertyName]` aliases after `[BindProperty]` matching was removed.
 - Added coverage that `AutoCompleteQuery` exposes paging through `IHasPaging`.
 - Added coverage that `ApplyFilter` applies Rule filters on the query and leaves sorting/paging to `PaginateAsync`.
+- Tests now mirror library folders (`Filters`, `Pagination`, `Sorting`).
+- Added coverage for rule operators, collection/field helpers, operand filters, and ordering fallbacks.
 
 ### Documentation
 
