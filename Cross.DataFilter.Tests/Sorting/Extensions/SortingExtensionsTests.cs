@@ -1,11 +1,11 @@
 ﻿namespace Cross.DataFilter.Tests;
 
 [TestFixture]
-public class OrderingExtensionsTests
+public class SortingExtensionsTests
 {
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNullStringKey_WhenApplyOrderingOnEnumerable_ThenDoesNotThrowAndKeepsAllRows()
+    public void GivenNullStringKey_WhenApplySortingOnEnumerable_ThenDoesNotThrowAndKeepsAllRows()
     {
         // Arrange
         var rows = new[]
@@ -20,7 +20,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered, Has.Count.EqualTo(3));
@@ -32,7 +32,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenMixedCaseStringKeys_WhenApplyOrderingOnEnumerable_ThenSortsCaseInsensitively()
+    public void GivenMixedCaseStringKeys_WhenApplySortingOnEnumerable_ThenSortsCaseInsensitively()
     {
         // Arrange
         var rows = new[]
@@ -47,7 +47,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Name), Is.EqualTo(new[] { "alpha", "Beta", "Gamma" }));
@@ -55,11 +55,11 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.INTEGRATION)]
-    public void GivenNullStringKey_WhenApplyOrderingOnEfQuery_ThenDoesNotThrowAndKeepsAllRows()
+    public void GivenNullStringKey_WhenApplySortingOnEfQuery_ThenDoesNotThrowAndKeepsAllRows()
     {
         // Arrange
         var options = new DbContextOptionsBuilder<SortRowDbContext>()
-            .UseInMemoryDatabase(nameof(GivenNullStringKey_WhenApplyOrderingOnEfQuery_ThenDoesNotThrowAndKeepsAllRows))
+            .UseInMemoryDatabase(nameof(GivenNullStringKey_WhenApplySortingOnEfQuery_ThenDoesNotThrowAndKeepsAllRows))
             .Options;
 
         using var dbContext = new SortRowDbContext(options);
@@ -75,7 +75,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = dbContext.Rows.AsNoTracking().ApplyOrdering(sorting).ToList();
+        var ordered = dbContext.Rows.AsNoTracking().ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered, Has.Count.EqualTo(3));
@@ -87,7 +87,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNestedSortPath_WhenApplyOrdering_ThenSortsByNestedProperty()
+    public void GivenNestedSortPath_WhenApplySorting_ThenSortsByNestedProperty()
     {
         // Arrange
         var rows = CreateNestedRows();
@@ -97,7 +97,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
@@ -106,7 +106,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNestedSortPathDifferentCase_WhenApplyOrdering_ThenSortsByNestedProperty()
+    public void GivenNestedSortPathDifferentCase_WhenApplySorting_ThenSortsByNestedProperty()
     {
         // Arrange
         var rows = CreateNestedRows();
@@ -116,7 +116,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
@@ -125,7 +125,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNestedJsonPropertyNamePath_WhenApplyOrdering_ThenSortsByNestedProperty()
+    public void GivenNestedJsonPropertyNamePath_WhenApplySorting_ThenSortsByNestedProperty()
     {
         // Arrange
         var rows = CreateNestedRows();
@@ -135,7 +135,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
@@ -144,7 +144,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenUnknownNestedSortSegment_WhenApplyOrdering_ThenThrows()
+    public void GivenUnknownNestedSortSegment_WhenApplySorting_ThenThrows()
     {
         // Arrange
         var rows = CreateNestedRows();
@@ -154,12 +154,12 @@ public class OrderingExtensionsTests
         };
 
         // Act / Assert
-        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering(sorting).ToList());
+        Assert.Throws<NotSupportedException>(() => rows.ApplySorting(sorting).ToList());
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNestedClassWithSortAttribute_WhenApplyOrdering_ThenKeepsExistingNestedClassSort()
+    public void GivenNestedClassWithSortAttribute_WhenApplySorting_ThenKeepsExistingNestedClassSort()
     {
         // Arrange
         var rows = CreateNestedRows();
@@ -169,7 +169,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Customer!.Name), Is.EqualTo(new[] { "Ann", "Zed" }));
@@ -187,7 +187,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:2", "Ann:1", "Bob:3" }));
@@ -205,7 +205,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:2", "Ann:1", "Bob:3" }));
@@ -219,7 +219,7 @@ public class OrderingExtensionsTests
         var rows = CreateRequiredSortRows();
 
         // Act
-        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+        var ordered = rows.ApplySorting(Array.Empty<SortingDto>()).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 3, 2, 1 }));
@@ -237,7 +237,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2, 3 }));
@@ -245,7 +245,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenSortByUnknownLeafSegment_WhenApplyOrdering_ThenThrowsMissingSegment()
+    public void GivenSortByUnknownLeafSegment_WhenApplySorting_ThenThrowsMissingSegment()
     {
         // Arrange
         var rows = new[]
@@ -259,7 +259,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplySorting().ToList());
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("Missing"));
@@ -268,7 +268,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenSortByUnknownRootSegment_WhenApplyOrdering_ThenThrowsAndDoesNotSortByLaterSegment()
+    public void GivenSortByUnknownRootSegment_WhenApplySorting_ThenThrowsAndDoesNotSortByLaterSegment()
     {
         // Arrange
         var rows = new[]
@@ -288,7 +288,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplySorting().ToList());
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("Missing"));
@@ -297,7 +297,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNullSorting_WhenApplyOrdering_ThenUsesIdFallback()
+    public void GivenNullSorting_WhenApplySorting_ThenUsesIdFallback()
     {
         // Arrange
         var rows = new[]
@@ -307,7 +307,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.AsQueryable().ApplyOrdering(null).ToList();
+        var ordered = rows.AsQueryable().ApplySorting(null).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2 }));
@@ -326,7 +326,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+        var ordered = rows.ApplySorting(Array.Empty<SortingDto>()).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2, 3 }));
@@ -344,7 +344,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+        var ordered = rows.ApplySorting(Array.Empty<SortingDto>()).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => x.Name), Is.EqualTo(new[] { "Zed", "Ann" }));
@@ -352,7 +352,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNoSortProperty_WhenApplyOrdering_ThenThrows()
+    public void GivenNoSortProperty_WhenApplySorting_ThenThrows()
     {
         // Arrange
         var rows = new[] { new NoSortRow { Id = 1, Secret = "x" } };
@@ -362,7 +362,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var exception = Assert.Throws<ArgumentException>(() => rows.ApplyOrdering(sorting).ToList());
+        var exception = Assert.Throws<ArgumentException>(() => rows.ApplySorting(sorting).ToList());
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("Secret"));
@@ -370,7 +370,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenEmptySortColumnName_WhenApplyOrdering_ThenThrows()
+    public void GivenEmptySortColumnName_WhenApplySorting_ThenThrows()
     {
         // Arrange
         var rows = new[] { new SortRow { Id = 1, Name = "Ann" } };
@@ -380,12 +380,12 @@ public class OrderingExtensionsTests
         };
 
         // Act / Assert
-        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering(sorting).ToList());
+        Assert.Throws<NotSupportedException>(() => rows.ApplySorting(sorting).ToList());
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenTwoDescendingSorts_WhenApplyOrdering_ThenUsesThenByDescending()
+    public void GivenTwoDescendingSorts_WhenApplySorting_ThenUsesThenByDescending()
     {
         // Arrange
         var rows = new[]
@@ -401,7 +401,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering(sorting).ToList();
+        var ordered = rows.ApplySorting(sorting).ToList();
 
         // Assert
         Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Bob:3", "Ann:2", "Ann:1" }));
@@ -409,7 +409,7 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenSortByMultipleNames_WhenApplyOrdering_ThenSortsByEachName()
+    public void GivenSortByMultipleNames_WhenApplySorting_ThenSortsByEachName()
     {
         // Arrange
         var rows = new[]
@@ -420,7 +420,7 @@ public class OrderingExtensionsTests
         };
 
         // Act
-        var ordered = rows.ApplyOrdering().ToList();
+        var ordered = rows.ApplySorting().ToList();
 
         // Assert
         Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:1", "Ann:2", "Bob:3" }));
@@ -428,13 +428,13 @@ public class OrderingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenSortByEmptyName_WhenApplyOrdering_ThenThrows()
+    public void GivenSortByEmptyName_WhenApplySorting_ThenThrows()
     {
         // Arrange
         var rows = new[] { new SortByEmptyRow { Id = 1 } };
 
         // Act / Assert
-        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+        Assert.Throws<NotSupportedException>(() => rows.ApplySorting().ToList());
     }
 
     private static RequiredSortRow[] CreateRequiredSortRows()

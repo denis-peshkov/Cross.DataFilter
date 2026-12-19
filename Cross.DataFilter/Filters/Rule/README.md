@@ -91,7 +91,7 @@ public sealed class ProductFilter
 | `sortColumnName` | `string` | Entity property. Matched **case-insensitively**. Also accepts `[JsonPropertyName]` names. Nested path uses `.` (`customer.name`). |
 | `sortDirection` | `Asc` \| `Desc` \| omitted | Omitted → `Asc`. Enum numeric values: `Asc = 1`, `Desc = 2`. |
 
-Unknown sort column → `ArgumentException`. `[NoSort]` on the property → `ArgumentException`. If the client sends no sorting, the engine uses `[Sort]` attributes, otherwise `Id` ascending when `Id` exists.
+Unknown sort column → `ArgumentException`. `[NoSort]` on the property → `ArgumentException`. If the client sends no sorting, the engine uses `[Sort]` attributes, otherwise `Id` ascending when `Id` exists. `[RequiredSort]` is always appended after the primary sort. `[SortBy]` sorts a column by other properties.
 
 Filter **property** names are **case-sensitive** (`Type.GetProperty`). JSON camelCase (`name`) binds to `Name` on the DTO; the DTO property name must then match the **entity** property (`Name`), not the JSON key.
 
@@ -232,7 +232,7 @@ public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, Cance
 | `ApplyFilter(filter, nestedFilter: true)` | `IQueryable<T>` | Nested `_` paths |
 | `ApplyFilter(filter, nestedFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
 
-Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `nestedFilter` and `remapFields` are off by default. Nested UI columns require `nestedFilter: true`.
+Sort and page after the filter with shared `ApplySorting` / `PaginateAsync`. `nestedFilter` and `remapFields` are off by default. Nested UI columns require `nestedFilter: true`.
 
 ## Nested path filter
 

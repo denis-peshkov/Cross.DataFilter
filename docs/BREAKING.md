@@ -23,8 +23,8 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | DTOs | `Cross.DataFilter.Dtos` | `Cross.DataFilter.Pagination.Dtos` (`SortingDto` → `Cross.DataFilter.Sorting.Dtos`) |
 | Query handlers | `Cross.DataFilter.Handlers` | `Cross.DataFilter.Pagination.Handlers` |
 | Pagination extensions | `Cross.DataFilter.Extensions` (`PaginatedExtensions`) | `Cross.DataFilter.Pagination.Extensions` |
-| Sort attributes / enums / ordering | `Cross.DataFilter.Attributes` / `.Enums` / `.Extensions` (`OrderingExtension`) | `Cross.DataFilter.Sorting.Attributes` / `.Enums` / `.Extensions` (`OrderingExtensions`) |
-| Host setup | README `services.AddCrossDataFilter()` | query extensions (`ApplyFilter`, `PaginateAsync`, `ApplyOrdering`) |
+| Sort attributes / enums / sorting | `Cross.DataFilter.Attributes` / `.Enums` / `.Extensions` (`OrderingExtension`, `ApplyOrdering`) | `Cross.DataFilter.Sorting.Attributes` / `.Enums` / `.Extensions` (`SortingExtensions`, `ApplySorting`) |
+| Host setup | README `services.AddCrossDataFilter()` | query extensions (`ApplyFilter`, `PaginateAsync`, `ApplySorting`) |
 
 **Action:** update `using` directives (or fully-qualified names) for pagination, sorting, and DTO types. Drop `AddCrossDataFilter()` from host startup if it was copied from the README.
 
@@ -45,7 +45,15 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Rule filter call | n/a (new) | `query.ApplyFilter(filter)` then shared `PaginateAsync`. Nested / remap: `ApplyFilter(filter, nestedFilter: true, remapFields)`. |
 | Nested path mapping | n/a (new) | `[NestedPathMapping("Customer_Name")]`; path separator `FilterProtocol.NESTED_PATH_SEPARATOR` (`_`). |
 
-**Action:** optional new surface. Call `ApplyFilter` on the query, then sort and page with `PaginateAsync` or `ApplyOrdering` + `ApplyPaging`. Nested columns and label→id remap use the same method with `nestedFilter: true`. Map a DTO property to a nested path with `[NestedPathMapping]`. Existing pagination/sort hosts keep working after the namespace updates above.
+**Action:** optional new surface. Call `ApplyFilter` on the query, then sort and page with `PaginateAsync` or `ApplySorting` + `ApplyPaging`. Nested columns and label→id remap use the same method with `nestedFilter: true`. Map a DTO property to a nested path with `[NestedPathMapping]`. Existing pagination/sort hosts keep working after the namespace updates above.
+
+### Sorting names
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| Sort entry point | `ApplyOrdering` (`OrderingExtension` / `OrderingExtensions`) | `ApplySorting` (`SortingExtensions`) |
+
+**Action:** replace `ApplyOrdering` with `ApplySorting`. `[Sort]`, `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay.
 
 ### EF Core package
 

@@ -9,7 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
-- Renamed `OrderingExtension` to `OrderingExtensions`, matching `PaginatedExtensions`.
+- Renamed `OrderingExtension` / `ApplyOrdering` to `SortingExtensions` / `ApplySorting`, matching the `Sorting` namespace and `SortingDto`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps). Nested paths use `nestedFilter: true` and `[NestedPathMapping]`.
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.
@@ -21,7 +21,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 - Added Rule `FilterExtensions` / helpers, `OperandFilterExtensions`, `FilterFieldExtensions`, and `CollectionFilterExtensions`.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
-- Refined `ApplyOrdering` / pagination helpers after the folder split.
+- Refined `ApplySorting` / pagination helpers after the folder split.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.
 - Aligned pack `config.nuspec` `Microsoft.EntityFrameworkCore` dependency with the csproj (**8.0.31**).
 - String sort keys stay null instead of calling `ToLower` on a missing value.

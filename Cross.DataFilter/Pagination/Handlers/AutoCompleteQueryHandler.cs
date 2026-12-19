@@ -18,7 +18,7 @@ public abstract class AutoCompleteQueryHandler<T, TFilter> : QueryHandler<T, Aut
 
         if (OrderByName)
         {
-            dbQuery = dbQuery.ApplyOrdering();
+            dbQuery = dbQuery.ApplySorting();
         }
 
         if (query is { PageSize: not null, Page: not null })

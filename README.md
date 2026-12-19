@@ -57,7 +57,7 @@ Install-Package Cross.DataFilter
 
 ## Filtering models
 
-Shared **sorting** (`SortingDto`, `ApplyOrdering`) and **pagination** (`PaginateAsync`, `PaginatedItemsQuery`) live outside the filter engines.
+Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `PaginatedItemsQuery`) live outside the filter engines.
 
 | Model | Location | Who applies filter |
 |---|---|---|

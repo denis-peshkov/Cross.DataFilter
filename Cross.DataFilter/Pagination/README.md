@@ -17,7 +17,7 @@
 
 ```csharp
 var page = source
-    .ApplyOrdering(sorting)
+    .ApplySorting(sorting)
     .ApplyPaging(page: 2, pageSize: 20);
 ```
 

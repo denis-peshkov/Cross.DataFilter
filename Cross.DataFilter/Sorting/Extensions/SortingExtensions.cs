@@ -1,17 +1,17 @@
 ﻿namespace Cross.DataFilter.Sorting.Extensions;
 
-public static class OrderingExtensions
+public static class SortingExtensions
 {
-    public static IOrderedQueryable<TEntity> ApplyOrdering<TEntity>(this IEnumerable<TEntity> source)
-        => source.ApplyOrdering(Array.Empty<SortingDto>());
+    public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IEnumerable<TEntity> source)
+        => source.ApplySorting(Array.Empty<SortingDto>());
 
-    public static IOrderedQueryable<TEntity> ApplyOrdering<TEntity>(this IEnumerable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
-        => source.AsQueryable().ApplyOrdering(sorting);
+    public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IEnumerable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
+        => source.AsQueryable().ApplySorting(sorting);
 
-    public static IOrderedQueryable<TEntity> ApplyOrdering<TEntity>(this IQueryable<TEntity> source)
-        => source.ApplyOrdering(Array.Empty<SortingDto>());
+    public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IQueryable<TEntity> source)
+        => source.ApplySorting(Array.Empty<SortingDto>());
 
-    public static IOrderedQueryable<TEntity> ApplyOrdering<TEntity>(this IQueryable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
+    public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IQueryable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
     {
         ArgumentNullException.ThrowIfNull(source);
 
@@ -76,7 +76,7 @@ public static class OrderingExtensions
 
         if (appliedSortNames.Count == 0)
         {
-            // Stable Skip/Take (incl. Include): default Id Asc when no client sort, [Sort], or [RequiredSort].
+            // Stable Skip/Take: default Id Asc when no client sort, [Sort], or [RequiredSort].
             var idProperty = props.FirstOrDefault(x => string.Equals(x.Name, "Id", StringComparison.OrdinalIgnoreCase));
             if (idProperty != null)
             {

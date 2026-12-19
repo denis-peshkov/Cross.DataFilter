@@ -49,7 +49,7 @@ public static class PaginatedExtensions
         ArgumentNullException.ThrowIfNull(source);
 
         var data = await source
-            .ApplyOrdering(sorting)
+            .ApplySorting(sorting)
             .ApplyPaging(page, pageSize)
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
