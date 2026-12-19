@@ -25,10 +25,10 @@ public class FilterDtoTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenFilterOperandDto_WhenSetProperties_ThenGettersReturnAssignedValues()
+    public void GivenFilterConditionDto_WhenSetProperties_ThenGettersReturnAssignedValues()
     {
         // Arrange
-        var dto = new FilterOperandDto
+        var dto = new FilterConditionDto
         {
             LogicalOperator = "And",
             Name = "Name",

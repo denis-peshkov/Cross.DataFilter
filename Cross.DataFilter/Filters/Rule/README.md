@@ -131,7 +131,7 @@ foreach (var field in fields)
 }
 ```
 
-### Structured operand — `FilterOperandDto`
+### Structured condition — `FilterConditionDto`
 
 Frontend-friendly object form of one cell. **`ApplyFilter` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
 
@@ -145,8 +145,8 @@ Frontend-friendly object form of one cell. **`ApplyFilter` does not read this ty
 Map to the string protocol used by `ApplyFilter`:
 
 ```csharp
-static string ToRuleCell(FilterOperandDto operand)
-    => $"{operand.Value}{FilterProtocol.FILTER_SEPARATOR}{operand.Operator}";
+static string ToRuleCell(FilterConditionDto condition)
+    => $"{condition.Value}{FilterProtocol.FILTER_SEPARATOR}{condition.Operator}";
 // "Widget-|-contains"
 ```
 
@@ -193,7 +193,7 @@ A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is 
 
 `inRange` value is `from_to` (underscore). Both ends are inclusive (`>=` and `<=`).
 
-Several filled filter properties combine with **AND**. `ApplyFilter` has **no OR** between columns. OR / mixed logic needs `OperandFilterExtensions.GetLambdaExpression` or host `Where`.
+Several filled filter properties combine with **AND**. `ApplyFilter` has **no OR** between columns. OR / mixed logic needs `ConditionFilterExtensions.GetLambdaExpression` or host `Where`.
 
 ### Value encoding by CLR type
 
@@ -371,7 +371,7 @@ The string protocol allows **one** cell per DTO property. “Name contains A **o
 Options:
 
 1. Add two DTO fields mapped to the same entity property (nested path + `[NestedPathMapping("Name")]` twice) — still AND between properties.
-2. Map `FilterOperandDto[]` to `GetLambdaExpression`. Remember: all `And` clauses are folded, all `Or` clauses are folded, then the two groups combine with **OR** — not left-to-right precedence.
+2. Map `FilterConditionDto[]` to `GetLambdaExpression`. Remember: all `And` clauses are folded, all `Or` clauses are folded, then the two groups combine with **OR** — not left-to-right precedence.
 
 ```csharp
 // (Name contains Widget AND Price >= 10) OR (Sku starts with OLD)
@@ -384,7 +384,7 @@ Options:
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 
-`GetLambdaExpression` `IsEmpty` ignores the operand value. A `string` matches `null` or `""`. Other reference types and `Nullable<>` match `null`. Non-nullable value types never match.
+`GetLambdaExpression` `IsEmpty` ignores the comparison value. A `string` matches `null` or `""`. Other reference types and `Nullable<>` match `null`. Non-nullable value types never match.
 
 ## Direct helpers
 
@@ -422,4 +422,4 @@ var q = db.Products.Where(inList);
 
 ## See also
 
-- Implementation: `Extensions/FilterExtensions.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/OperandFilterExtensions.cs`, `Extensions/FilterFieldExtensions.cs`, `Extensions/CollectionFilterExtensions.cs`
+- Implementation: `Extensions/FilterExtensions.cs`, `Helpers/FilterRuleHelper.cs`, `Extensions/ConditionFilterExtensions.cs`, `Extensions/FilterFieldExtensions.cs`, `Extensions/CollectionFilterExtensions.cs`

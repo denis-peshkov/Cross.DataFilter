@@ -1,8 +1,8 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Extensions;
 
-public static class OperandFilterExtensions
+public static class ConditionFilterExtensions
 {
-    public static Expression<Func<TEntity, bool>> GetLambdaExpression<TEntity>(List<(string PropertyName, string PropertyValue, LogicalOperatorEnum LogicalOperator, OperatorEnum OperandOperator)> filterFields)
+    public static Expression<Func<TEntity, bool>> GetLambdaExpression<TEntity>(List<(string PropertyName, string PropertyValue, LogicalOperatorEnum LogicalOperator, OperatorEnum ComparisonOperator)> filterFields)
     {
         Expression valueExpressionAnd = null;
         Expression valueExpressionOr = null;
@@ -20,13 +20,13 @@ public static class OperandFilterExtensions
             {
                 case LogicalOperatorEnum.And:
                     valueExpressionAnd = valueExpressionAnd == null
-                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
-                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionAnd, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
+                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.ComparisonOperator)
+                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionAnd, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.ComparisonOperator));
                     break;
                 case LogicalOperatorEnum.Or:
                     valueExpressionOr = valueExpressionOr == null
-                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
-                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionOr, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
+                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.ComparisonOperator)
+                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionOr, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.ComparisonOperator));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -58,16 +58,16 @@ public static class OperandFilterExtensions
         return lambda;
     }
 
-    public static List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum operandOperator)> AddFilterOperand(
+    public static List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum comparisonOperator)> AddFilterCondition(
         string propertyName,
         string propertyValue,
         LogicalOperatorEnum logicalOperator,
-        OperatorEnum operandOperator,
-        List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum operandOperator)> filterFields)
+        OperatorEnum comparisonOperator,
+        List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum comparisonOperator)> filterFields)
     {
-        filterFields ??= new List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum operandOperator)>();
+        filterFields ??= new List<(string propertyName, string propertyValue, LogicalOperatorEnum logicalOperator, OperatorEnum comparisonOperator)>();
 
-        filterFields.Add((propertyName, propertyValue, logicalOperator, operandOperator));
+        filterFields.Add((propertyName, propertyValue, logicalOperator, comparisonOperator));
 
         return filterFields;
     }
@@ -122,25 +122,25 @@ public static class OperandFilterExtensions
         return containsMethodExp;
     }
 
-    private static Expression BuildExpression(ParameterExpression parameterExpression, string propertyName, string propertyValue, OperatorEnum operandOperator)
+    private static Expression BuildExpression(ParameterExpression parameterExpression, string propertyName, string propertyValue, OperatorEnum comparisonOperator)
     {
         Expression expression;
         var left = ResolveMember(parameterExpression, propertyName);
 
-        // IsEmpty ignores the operand value, including null, and must not convert it.
-        if (operandOperator == OperatorEnum.IsEmpty)
+        // IsEmpty ignores the comparison value, including null, and must not convert it.
+        if (comparisonOperator == OperatorEnum.IsEmpty)
         {
             return BuildIsEmptyExpression(left);
         }
 
         var right = Expression.Constant(propertyValue, propertyValue.GetType());
 
-        var methodName = Enum.GetName(operandOperator);
+        var methodName = Enum.GetName(comparisonOperator);
 
         if (methodName != "Contains" && methodName != "NotContains")
         {
             var value = ConvertToPropertyInfoType(left.Type, propertyValue);
-            expression = ExpressionHelper.Operators[operandOperator](left, value);
+            expression = ExpressionHelper.Operators[comparisonOperator](left, value);
         }
         else
         {

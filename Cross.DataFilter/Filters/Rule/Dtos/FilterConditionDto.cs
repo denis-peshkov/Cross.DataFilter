@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.Filters.Rule.Dtos;
 
-public class FilterOperandDto
+public class FilterConditionDto
 {
     public string LogicalOperator { get; set; }
 

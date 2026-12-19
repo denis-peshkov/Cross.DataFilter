@@ -20,7 +20,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ### Library
 
-- Added Rule `FilterExtensions` / helpers, `OperandFilterExtensions`, `FilterFieldExtensions`, and `CollectionFilterExtensions`.
+- Added Rule `FilterExtensions` / helpers, `ConditionFilterExtensions`, `FilterFieldExtensions`, and `CollectionFilterExtensions`.
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - Refined `ApplySorting` / pagination helpers after the folder split.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedItemsQuery`.
@@ -28,7 +28,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - String sort keys stay null instead of calling `ToLower` on a missing value.
 - Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
 - `[RequiredSort]` is always appended after client/`[DefaultSort]` columns.
-- Operand `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null operand value.
+- Condition `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null comparison value.
 - Nested path filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.
 - `PaginatedItemsQueryValidator` validates `page` and `pageSize` independently.
@@ -40,7 +40,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Added coverage that `AutoCompleteQuery` exposes paging through `IHasPaging`.
 - Added coverage that `ApplyFilter` applies Rule filters on the query and leaves sorting/paging to `PaginateAsync`.
 - Tests now mirror library folders (`Filters`, `Pagination`, `Sorting`).
-- Added coverage for rule operators, collection/field helpers, operand filters, and ordering fallbacks.
+- Added coverage for rule operators, collection/field helpers, condition filters, and ordering fallbacks.
 
 ### Documentation
 

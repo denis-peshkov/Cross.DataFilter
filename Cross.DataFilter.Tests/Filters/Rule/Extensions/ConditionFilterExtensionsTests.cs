@@ -1,7 +1,7 @@
 ﻿namespace Cross.DataFilter.Tests;
 
 [TestFixture]
-public class OperandFilterExtensionsTests
+public class ConditionFilterExtensionsTests
 {
     [Test]
     [Category(TestCategory.UNIT)]
@@ -9,7 +9,7 @@ public class OperandFilterExtensionsTests
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             LogicalOperatorEnum.And,
@@ -17,7 +17,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -30,7 +30,7 @@ public class OperandFilterExtensionsTests
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Address.City",
             "Berlin",
             LogicalOperatorEnum.And,
@@ -38,7 +38,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -50,7 +50,7 @@ public class OperandFilterExtensionsTests
     public void GivenUnknownDottedSegment_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Address.PostCode",
             "10115",
             LogicalOperatorEnum.And,
@@ -59,7 +59,7 @@ public class OperandFilterExtensionsTests
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
-            () => OperandFilterExtensions.GetLambdaExpression<User>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<User>(conditions));
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("PostCode"));
@@ -70,7 +70,7 @@ public class OperandFilterExtensionsTests
     public void GivenUnknownFlatProperty_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Missing",
             "x",
             LogicalOperatorEnum.And,
@@ -79,7 +79,7 @@ public class OperandFilterExtensionsTests
 
         // Act / Assert
         Assert.Throws<InvalidOperationException>(
-            () => OperandFilterExtensions.GetLambdaExpression<User>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<User>(conditions));
     }
 
     [Test]
@@ -88,7 +88,7 @@ public class OperandFilterExtensionsTests
     {
         // Arrange
         var users = CreateUsersWithEmptyNames().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             string.Empty,
             LogicalOperatorEnum.And,
@@ -96,7 +96,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda).ToList();
 
         // Assert
@@ -105,11 +105,11 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNullOperandValue_WhenIsEmpty_ThenDoesNotThrowAndReturnsEmptyNames()
+    public void GivenNullValue_WhenIsEmpty_ThenDoesNotThrowAndReturnsEmptyNames()
     {
         // Arrange
         var users = CreateUsersWithEmptyNames().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             null!,
             LogicalOperatorEnum.And,
@@ -117,7 +117,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda).ToList();
 
         // Assert
@@ -135,7 +135,7 @@ public class OperandFilterExtensionsTests
             new CountRow { Count = 0 },
             new CountRow { Count = null }
         }.AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Count",
             string.Empty,
             LogicalOperatorEnum.And,
@@ -143,7 +143,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<CountRow>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<CountRow>(conditions);
         var filtered = rows.Where(lambda).ToList();
 
         // Assert
@@ -155,7 +155,7 @@ public class OperandFilterExtensionsTests
     public void GivenNullFilterFields_WhenGetLambdaExpression_ThenReturnsNull()
     {
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(null!);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(null!);
 
         // Assert
         Assert.That(lambda, Is.Null);
@@ -166,7 +166,7 @@ public class OperandFilterExtensionsTests
     public void GivenEmptyFilterFields_WhenGetLambdaExpression_ThenReturnsNull()
     {
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(new());
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(new());
 
         // Assert
         Assert.That(lambda, Is.Null);
@@ -174,25 +174,25 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenTwoAndOperands_WhenGetLambdaExpression_ThenReturnsIntersection()
+    public void GivenTwoAndConditions_WhenGetLambdaExpression_ThenReturnsIntersection()
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             LogicalOperatorEnum.And,
             OperatorEnum.Equal,
             new());
-        operands = OperandFilterExtensions.AddFilterOperand(
+        conditions = ConditionFilterExtensions.AddFilterCondition(
             "Address.City",
             "Berlin",
             LogicalOperatorEnum.And,
             OperatorEnum.Equal,
-            operands);
+            conditions);
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -209,7 +209,7 @@ public class OperandFilterExtensionsTests
             new User { Name = "Ann", Address = new Address { City = "Berlin" } },
             new User { Name = "Bob", Address = null! },
         }.AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Address",
             string.Empty,
             LogicalOperatorEnum.And,
@@ -217,7 +217,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda).ToList();
 
         // Assert
@@ -226,25 +226,25 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenOrOperands_WhenGetLambdaExpression_ThenReturnsUnionOfMatches()
+    public void GivenOrConditions_WhenGetLambdaExpression_ThenReturnsUnionOfMatches()
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             LogicalOperatorEnum.Or,
             OperatorEnum.Equal,
             new());
-        operands = OperandFilterExtensions.AddFilterOperand(
+        conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Bob",
             LogicalOperatorEnum.Or,
             OperatorEnum.Equal,
-            operands);
+            conditions);
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -253,25 +253,25 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenAndAndOrOperands_WhenGetLambdaExpression_ThenCombinesWithOrElse()
+    public void GivenAndAndOrConditions_WhenGetLambdaExpression_ThenCombinesWithOrElse()
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             LogicalOperatorEnum.And,
             OperatorEnum.Equal,
             new());
-        operands = OperandFilterExtensions.AddFilterOperand(
+        conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Bob",
             LogicalOperatorEnum.Or,
             OperatorEnum.Equal,
-            operands);
+            conditions);
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -283,7 +283,7 @@ public class OperandFilterExtensionsTests
     public void GivenInvalidLogicalOperator_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             (LogicalOperatorEnum)99,
@@ -292,16 +292,16 @@ public class OperandFilterExtensionsTests
 
         // Act / Assert
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => OperandFilterExtensions.GetLambdaExpression<User>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<User>(conditions));
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenContainsOperand_WhenGetLambdaExpression_ThenReturnsMatchingNames()
+    public void GivenContainsCondition_WhenGetLambdaExpression_ThenReturnsMatchingNames()
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "An",
             LogicalOperatorEnum.And,
@@ -309,7 +309,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -318,11 +318,11 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNotContainsOperand_WhenGetLambdaExpression_ThenExcludesMatchingNames()
+    public void GivenNotContainsCondition_WhenGetLambdaExpression_ThenExcludesMatchingNames()
     {
         // Arrange
         var users = CreateUsers().AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "An",
             LogicalOperatorEnum.And,
@@ -330,7 +330,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<User>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<User>(conditions);
         var filtered = users.Where(lambda);
 
         // Assert
@@ -347,7 +347,7 @@ public class OperandFilterExtensionsTests
             new IdRow { Id = 12 },
             new IdRow { Id = 3 }
         }.AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Id",
             "1",
             LogicalOperatorEnum.And,
@@ -355,7 +355,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<IdRow>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<IdRow>(conditions);
         var filtered = rows.Where(lambda);
 
         // Assert
@@ -372,7 +372,7 @@ public class OperandFilterExtensionsTests
             new IdRow { Id = 12 },
             new IdRow { Id = 3 }
         }.AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Id",
             "1",
             LogicalOperatorEnum.And,
@@ -380,7 +380,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<IdRow>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<IdRow>(conditions);
         var filtered = rows.Where(lambda);
 
         // Assert
@@ -397,7 +397,7 @@ public class OperandFilterExtensionsTests
             new IdRow { Id = 1 },
             new IdRow { Id = 0 }
         }.AsQueryable();
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Id",
             string.Empty,
             LogicalOperatorEnum.And,
@@ -405,7 +405,7 @@ public class OperandFilterExtensionsTests
             new());
 
         // Act
-        var lambda = OperandFilterExtensions.GetLambdaExpression<IdRow>(operands);
+        var lambda = ConditionFilterExtensions.GetLambdaExpression<IdRow>(conditions);
         var filtered = rows.Where(lambda).ToList();
 
         // Assert
@@ -414,7 +414,7 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenComparisonOperands_WhenGetLambdaExpression_ThenFiltersByOperator()
+    public void GivenComparisonConditions_WhenGetLambdaExpression_ThenFiltersByOperator()
     {
         // Arrange
         var rows = new[]
@@ -425,16 +425,16 @@ public class OperandFilterExtensionsTests
         }.AsQueryable();
 
         // Act
-        var greaterThan = rows.Where(OperandFilterExtensions.GetLambdaExpression<IdRow>(
-            OperandFilterExtensions.AddFilterOperand("Id", "2", LogicalOperatorEnum.And, OperatorEnum.GreaterThan, new())));
-        var greaterThanOrEqual = rows.Where(OperandFilterExtensions.GetLambdaExpression<IdRow>(
-            OperandFilterExtensions.AddFilterOperand("Id", "2", LogicalOperatorEnum.And, OperatorEnum.GreaterThanOrEqual, new())));
-        var lessThan = rows.Where(OperandFilterExtensions.GetLambdaExpression<IdRow>(
-            OperandFilterExtensions.AddFilterOperand("Id", "2", LogicalOperatorEnum.And, OperatorEnum.LessThan, new())));
-        var lessThanOrEqual = rows.Where(OperandFilterExtensions.GetLambdaExpression<IdRow>(
-            OperandFilterExtensions.AddFilterOperand("Id", "2", LogicalOperatorEnum.And, OperatorEnum.LessThanOrEqual, new())));
-        var notEqual = rows.Where(OperandFilterExtensions.GetLambdaExpression<IdRow>(
-            OperandFilterExtensions.AddFilterOperand("Id", "2", LogicalOperatorEnum.And, OperatorEnum.NotEqual, new())));
+        var greaterThan = rows.Where(ConditionFilterExtensions.GetLambdaExpression<IdRow>(
+            ConditionFilterExtensions.AddFilterCondition("Id", "2", LogicalOperatorEnum.And, OperatorEnum.GreaterThan, new())));
+        var greaterThanOrEqual = rows.Where(ConditionFilterExtensions.GetLambdaExpression<IdRow>(
+            ConditionFilterExtensions.AddFilterCondition("Id", "2", LogicalOperatorEnum.And, OperatorEnum.GreaterThanOrEqual, new())));
+        var lessThan = rows.Where(ConditionFilterExtensions.GetLambdaExpression<IdRow>(
+            ConditionFilterExtensions.AddFilterCondition("Id", "2", LogicalOperatorEnum.And, OperatorEnum.LessThan, new())));
+        var lessThanOrEqual = rows.Where(ConditionFilterExtensions.GetLambdaExpression<IdRow>(
+            ConditionFilterExtensions.AddFilterCondition("Id", "2", LogicalOperatorEnum.And, OperatorEnum.LessThanOrEqual, new())));
+        var notEqual = rows.Where(ConditionFilterExtensions.GetLambdaExpression<IdRow>(
+            ConditionFilterExtensions.AddFilterCondition("Id", "2", LogicalOperatorEnum.And, OperatorEnum.NotEqual, new())));
 
         // Assert
         Assert.That(greaterThan.Select(x => x.Id), Is.EquivalentTo(new[] { 3 }));
@@ -449,7 +449,7 @@ public class OperandFilterExtensionsTests
     public void GivenUnconvertiblePropertyType_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Value",
             "x",
             LogicalOperatorEnum.And,
@@ -460,7 +460,7 @@ public class OperandFilterExtensionsTests
         // Act / Assert
         Assert.That(row.Value.Code, Is.EqualTo("x"));
         Assert.Throws<NotSupportedException>(
-            () => OperandFilterExtensions.GetLambdaExpression<CustomValueRow>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<CustomValueRow>(conditions));
     }
 
     [Test]
@@ -468,7 +468,7 @@ public class OperandFilterExtensionsTests
     public void GivenBlankPropertyName_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             " ",
             "Ann",
             LogicalOperatorEnum.And,
@@ -477,7 +477,7 @@ public class OperandFilterExtensionsTests
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
-            () => OperandFilterExtensions.GetLambdaExpression<User>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<User>(conditions));
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("required"));
@@ -488,7 +488,7 @@ public class OperandFilterExtensionsTests
     public void GivenEmptyPathSegment_WhenGetLambdaExpression_ThenThrows()
     {
         // Arrange
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Address.",
             "Berlin",
             LogicalOperatorEnum.And,
@@ -497,7 +497,7 @@ public class OperandFilterExtensionsTests
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
-            () => OperandFilterExtensions.GetLambdaExpression<User>(operands));
+            () => ConditionFilterExtensions.GetLambdaExpression<User>(conditions));
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("empty segment"));
@@ -505,10 +505,10 @@ public class OperandFilterExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNullFilterFields_WhenAddFilterOperand_ThenCreatesList()
+    public void GivenNullFilterFields_WhenAddFilterCondition_ThenCreatesList()
     {
         // Act
-        var operands = OperandFilterExtensions.AddFilterOperand(
+        var conditions = ConditionFilterExtensions.AddFilterCondition(
             "Name",
             "Ann",
             LogicalOperatorEnum.And,
@@ -516,8 +516,8 @@ public class OperandFilterExtensionsTests
             null!);
 
         // Assert
-        Assert.That(operands, Has.Count.EqualTo(1));
-        Assert.That(operands[0].propertyName, Is.EqualTo("Name"));
+        Assert.That(conditions, Has.Count.EqualTo(1));
+        Assert.That(conditions[0].propertyName, Is.EqualTo("Name"));
     }
 
     [Test]
@@ -529,7 +529,7 @@ public class OperandFilterExtensionsTests
         Expression<Func<User, bool>> lambda = user => user.Name == "Ann";
 
         // Act
-        var filtered = OperandFilterExtensions.AddRule(users, lambda);
+        var filtered = ConditionFilterExtensions.AddRule(users, lambda);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Ann" }));
@@ -543,7 +543,7 @@ public class OperandFilterExtensionsTests
         var users = CreateUsers().AsQueryable();
 
         // Act
-        var filtered = OperandFilterExtensions.AddRule(users, null!);
+        var filtered = ConditionFilterExtensions.AddRule(users, null!);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Ann", "Bob" }));
