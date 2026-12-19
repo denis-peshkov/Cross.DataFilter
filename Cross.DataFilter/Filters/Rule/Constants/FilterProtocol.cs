@@ -4,7 +4,7 @@ public static class FilterProtocol
 {
     public static string FILTER_SEPARATOR => "-|-";
 
-    public static string INCLUDED_ENTITY_SEPARATOR => "_";
+    public static string NESTED_PATH_SEPARATOR => "_";
 
     public static string REMAP_FIELD_SEPARATOR => "_To_";
 }

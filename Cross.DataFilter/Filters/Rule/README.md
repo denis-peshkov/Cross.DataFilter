@@ -10,7 +10,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 |---|---|
 | UI (ag-Grid-style) sends operator + value per column | Handler needs custom LINQ, joins, or authorization scopes |
 | Many similar columns; one generic query handler | Filter fields stay typed (`int?`, `DateTime?`) |
-| Nested navigation (`includeFilter`) or label→id remap | Protocol strings would hide domain rules |
+| Nested navigation (`nestedFilter`) or label→id remap | Protocol strings would hide domain rules |
 
 ## End-to-end flow
 
@@ -229,26 +229,26 @@ public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, Cance
 | Call | Returns | Use |
 |---|---|---|
 | `ApplyFilter(filter)` | `IQueryable<T>` | Flat Rule filter on root entity properties |
-| `ApplyFilter(filter, includeFilter: true)` | `IQueryable<T>` | Nested `_` paths |
-| `ApplyFilter(filter, includeFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
+| `ApplyFilter(filter, nestedFilter: true)` | `IQueryable<T>` | Nested `_` paths |
+| `ApplyFilter(filter, nestedFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
 
-Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `includeFilter` and `remapFields` are off by default. Nested UI columns require `includeFilter: true`.
+Sort and page after the filter with shared `ApplyOrdering` / `PaginateAsync`. `nestedFilter` and `remapFields` are off by default. Nested UI columns require `nestedFilter: true`.
 
-## Nested / include filter
+## Nested path filter
 
-`includeFilter: true` walks `_`-separated paths (`INCLUDED_ENTITY_SEPARATOR`).
+`nestedFilter: true` walks `_`-separated paths (`NESTED_PATH_SEPARATOR`).
 
 ```csharp
 public sealed class OrderFilter
 {
-    [IncludedMapping("Customer_Name")]
+    [NestedPathMapping("Customer_Name")]
     public string? CustomerName { get; set; }
 
-    [IncludedMapping("Lines_Sku")]
+    [NestedPathMapping("Lines_Sku")]
     public string? LineSku { get; set; }
 }
 
-var filtered = source.ApplyFilter(query.Filter ?? new OrderFilter(), includeFilter: true);
+var filtered = source.ApplyFilter(query.Filter ?? new OrderFilter(), nestedFilter: true);
 ```
 
 | Path | Expression |
@@ -257,7 +257,7 @@ var filtered = source.ApplyFilter(query.Filter ?? new OrderFilter(), includeFilt
 | `Lines_Sku` | `order.Lines.Any(line => line.Sku …)` |
 | `Customer_Address_City` | deeper reference chain |
 
-Without `[IncludedMapping]`, the **filter property name** is the path (`Customer_Name`, not `CustomerName`). Frontend JSON keys can stay camelCase (`customerName`); the attribute holds the entity path.
+Without `[NestedPathMapping]`, the **filter property name** is the path (`Customer_Name`, not `CustomerName`). Frontend JSON keys can stay camelCase (`customerName`); the attribute holds the entity path.
 
 Two nested rules on the **same** collection are two separate `Any` calls (AND of “exists a line with …”):
 
@@ -266,7 +266,7 @@ Lines_Sku      = SKU-1-|-equals
 Lines_Quantity = 5-|-greaterThan
 ```
 
-This matches orders that have a line with `SKU-1` **and** a (possibly different) line with quantity `> 5`. It does **not** mean the same line satisfies both. Same-line AND is not supported by the include engine.
+This matches orders that have a line with `SKU-1` **and** a (possibly different) line with quantity `> 5`. It does **not** mean the same line satisfies both. Same-line AND is not supported by the nested path engine.
 
 `string` implements `IEnumerable`. A mistaken path `Name_Length` treats the string as a collection of `char`. Keep the last segment a real scalar property.
 
@@ -275,7 +275,7 @@ This matches orders that have a line with `SKU-1` **and** a (possibly different)
 Path must contain `_To_`. `RemapFieldDto.MappedPath` equals that full path.
 
 ```csharp
-[IncludedMapping("Statuses_Name_To_StatusId")]
+[NestedPathMapping("Statuses_Name_To_StatusId")]
 public string? StatusName { get; set; }
 
 // UI: StatusName = "Pa-|-startsWith"
@@ -291,10 +291,10 @@ IReadOnlyCollection<RemapFieldDto> remapFields =
     new() { MappedPath = "Statuses_Name_To_StatusId", SourceFieldValue = "Void", DestinationFieldValue = 3 },
 ];
 
-var filtered = source.ApplyFilter(filter, includeFilter: true, remapFields);
+var filtered = source.ApplyFilter(filter, nestedFilter: true, remapFields);
 ```
 
-Several matching labels become **OR** of `equals` on the id property. Remap runs only when `includeFilter: true`.
+Several matching labels become **OR** of `equals` on the id property. Remap runs only when `nestedFilter: true`.
 
 ## Corner cases and tricky queries
 
@@ -307,7 +307,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Property `null` or `""` | Skipped. |
 | `"Widget"` (no `-|-`) | Skipped — **not** equals. |
 | Extra JSON fields | Ignored by the serializer / unused DTO properties. |
-| DTO property `Name` vs entity `Title` | Rule skipped (flat mode). Rename DTO property or use include + `[IncludedMapping]`. |
+| DTO property `Name` vs entity `Title` | Rule skipped (flat mode). Rename DTO property or use nested path + `[NestedPathMapping]`. |
 | Typed DTO field `int Id` with JSON `42` | `ToString()` is `"42"`, no `-|-`, skipped. Rule filters need protocol strings. |
 
 ### Protocol parsing
@@ -327,7 +327,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Dates in range | Prefer `2024-01-01_2024-01-31-|-inRange`. Underscores inside a bound break the split. |
 | `greaterThanOrEqual` | Shorter token `greaterThan` is checked first and is a prefix → currently behaves as `>`. Same for `lessThanOrEqual` vs `lessThan`. |
 | `notContains` | `notContains` contains the substring `contains` → currently behaves as `contains`. |
-| Include vs flat separator | Include mode finds `-|-` ignore-case; flat mode is ordinal. Same cell can theoretically differ; send the literal `-|-`. |
+| Nested vs flat separator | Nested mode finds `-|-` ignore-case; flat mode is ordinal. Same cell can theoretically differ; send the literal `-|-`. |
 
 ### Types and nulls
 
@@ -344,7 +344,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 
 | Case | Behavior |
 |---|---|
-| `includeFilter: false` with `[IncludedMapping]` | Attribute ignored; engine looks up the **DTO property name** on the root entity. |
+| `nestedFilter: false` with `[NestedPathMapping]` | Attribute ignored; engine looks up the **DTO property name** on the root entity. |
 | Collection path | `Any(...)` — “at least one child”. Works for arrays and generic collections (`T[]`, `List<T>`, `ICollection<T>`). No `All`, no `Count`. |
 | Two rules on one collection | Two `Any` — **not** the same child. |
 | Null navigation (in-memory) | May throw; EF usually translates to SQL NULL checks. |
@@ -370,7 +370,7 @@ The string protocol allows **one** cell per DTO property. “Name contains A **o
 
 Options:
 
-1. Add two DTO fields mapped to the same entity property (include + `[IncludedMapping("Name")]` twice) — still AND between properties.
+1. Add two DTO fields mapped to the same entity property (nested path + `[NestedPathMapping("Name")]` twice) — still AND between properties.
 2. Map `FilterOperandDto[]` to `GetLambdaExpression`. Remember: all `And` clauses are folded, all `Or` clauses are folded, then the two groups combine with **OR** — not left-to-right precedence.
 
 ```csharp
@@ -380,7 +380,7 @@ Options:
 
 `OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `FilterOperators` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
 
-`GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFilter(..., includeFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
+`GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFilter(..., nestedFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 
@@ -400,7 +400,7 @@ q = FilterRuleHelper.RuleProcessing(q, "Name", "Widget", "Widget-|-contains");
 Nested:
 
 ```csharp
-q = FilterRuleHelper.RuleIncludeProcessing(
+q = FilterRuleHelper.RuleNestedPathProcessing(
     db.Orders.AsNoTracking(),
     ["Customer", "Name"],
     "Acme",
@@ -417,7 +417,7 @@ var q = db.Products.Where(inList);
 ## Implementation notes (for host authors)
 
 - Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equals` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
-- Unknown flat property: skip. Unknown include leaf: `InvalidOperationException`.
+- Unknown flat property: skip. Unknown nested leaf: `InvalidOperationException`.
 - `ApplyFilter` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 
 ## See also

@@ -12,7 +12,7 @@ public class RemapFilterTests
         var filter = new OrderFilter { StatusName = "Paid-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));
@@ -27,7 +27,7 @@ public class RemapFilterTests
         var filter = new OrderFilter { StatusName = "d-|-endsWith" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1, 3 }));
@@ -42,7 +42,7 @@ public class RemapFilterTests
         var filter = new OrderFilter { StatusName = "Archived-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered, Is.Empty);
@@ -66,7 +66,7 @@ public class RemapFilterTests
         };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, remapFields);
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, remapFields);
 
         // Assert
         Assert.That(filtered, Is.Empty);
@@ -99,7 +99,7 @@ public class RemapFilterTests
 
     private sealed class OrderFilter
     {
-        [IncludedMapping("Statuses_Name_To_StatusId")]
+        [NestedPathMapping("Statuses_Name_To_StatusId")]
         public string StatusName { get; set; }
     }
 }

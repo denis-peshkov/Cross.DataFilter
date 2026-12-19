@@ -23,7 +23,7 @@ public static class FilterRuleHelper
         return queryResult;
     }
 
-    public static IQueryable<TEntity> RuleIncludeProcessing<TEntity>(IQueryable<TEntity> query, string[] propertyNames,  string propertyValue, string condition)
+    public static IQueryable<TEntity> RuleNestedPathProcessing<TEntity>(IQueryable<TEntity> query, string[] propertyNames,  string propertyValue, string condition)
     {
         var parameterExpression = Expression.Parameter(typeof(TEntity), "parameterExpression");
         var expression = GetNavigationPropertyExpression(parameterExpression, propertyValue, condition, propertyNames);

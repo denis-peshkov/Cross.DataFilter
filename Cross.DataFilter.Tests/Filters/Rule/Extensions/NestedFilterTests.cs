@@ -1,18 +1,18 @@
 ﻿namespace Cross.DataFilter.Tests;
 
 [TestFixture]
-public class IncludeFilterTests
+public class NestedFilterTests
 {
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenListCollectionPath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    public void GivenListCollectionPath_WhenApplyNestedFilter_ThenReturnsMatchingOrders()
     {
         // Arrange
         var orders = CreateListOrders().AsQueryable();
         var filter = new ListOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -20,14 +20,14 @@ public class IncludeFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenArrayCollectionPath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    public void GivenArrayCollectionPath_WhenApplyNestedFilter_ThenReturnsMatchingOrders()
     {
         // Arrange
         var orders = CreateArrayOrders().AsQueryable();
         var filter = new ArrayOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -35,14 +35,14 @@ public class IncludeFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenReferencePath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    public void GivenReferencePath_WhenApplyNestedFilter_ThenReturnsMatchingOrders()
     {
         // Arrange
         var orders = CreateListOrders().AsQueryable();
         var filter = new ListOrderFilter { CustomerName = "Ann-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -108,16 +108,16 @@ public class IncludeFilterTests
 
     private sealed class ListOrderFilter
     {
-        [IncludedMapping("Customer_Name")]
+        [NestedPathMapping("Customer_Name")]
         public string? CustomerName { get; set; }
 
-        [IncludedMapping("Lines_Sku")]
+        [NestedPathMapping("Lines_Sku")]
         public string? LineSku { get; set; }
     }
 
     private sealed class ArrayOrderFilter
     {
-        [IncludedMapping("Lines_Sku")]
+        [NestedPathMapping("Lines_Sku")]
         public string? LineSku { get; set; }
     }
 }

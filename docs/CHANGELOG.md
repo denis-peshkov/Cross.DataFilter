@@ -11,7 +11,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
 - Renamed `OrderingExtension` to `OrderingExtensions`, matching `PaginatedExtensions`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
-- Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps).
+- Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps). Nested paths use `nestedFilter: true` and `[NestedPathMapping]`.
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.
 - Removed README `AddCrossDataFilter()` setup. Hosts call query extensions directly.
 - Dropped `[BindProperty]` sort aliases and the ASP.NET Core dependency (`Microsoft.AspNetCore.Mvc.Core` **2.3.0**). Sort columns still match the CLR property name and `[JsonPropertyName]`. The published nuspec no longer lists `Microsoft.AspNetCore.Mvc.Core`.
@@ -28,7 +28,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
 - `[RequiredSort]` is always appended after client/`[Sort]` columns.
 - Operand `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null operand value.
-- Include filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
+- Nested path filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.
 - `PaginatedItemsQueryValidator` validates `page` and `pageSize` independently.
 

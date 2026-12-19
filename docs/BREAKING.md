@@ -42,9 +42,10 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
 | Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` on `IQueryable`, operators, remaps) |
-| Rule filter call | n/a (new) | `query.ApplyFilter(filter)` then shared `PaginateAsync`. Nested / remap: `ApplyFilter(filter, includeFilter: true, remapFields)`. |
+| Rule filter call | n/a (new) | `query.ApplyFilter(filter)` then shared `PaginateAsync`. Nested / remap: `ApplyFilter(filter, nestedFilter: true, remapFields)`. |
+| Nested path mapping | n/a (new) | `[NestedPathMapping("Customer_Name")]`; path separator `FilterProtocol.NESTED_PATH_SEPARATOR` (`_`). |
 
-**Action:** optional new surface. Call `ApplyFilter` on the query, then sort and page with `PaginateAsync` or `ApplyOrdering` + `ApplyPaging`. Nested columns and label→id remap use the same method with `includeFilter: true`. Existing pagination/sort hosts keep working after the namespace updates above.
+**Action:** optional new surface. Call `ApplyFilter` on the query, then sort and page with `PaginateAsync` or `ApplyOrdering` + `ApplyPaging`. Nested columns and label→id remap use the same method with `nestedFilter: true`. Map a DTO property to a nested path with `[NestedPathMapping]`. Existing pagination/sort hosts keep working after the namespace updates above.
 
 ### EF Core package
 

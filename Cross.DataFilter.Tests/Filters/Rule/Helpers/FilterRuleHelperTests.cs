@@ -183,14 +183,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenEnumerableCollectionPath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    public void GivenEnumerableCollectionPath_WhenApplyNestedFilter_ThenReturnsMatchingOrders()
     {
         // Arrange
         var orders = CreateEnumerableOrders().AsQueryable();
         var filter = new EnumerableOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -198,7 +198,7 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenUnknownNestedProperty_WhenApplyIncludeFilter_ThenThrows()
+    public void GivenUnknownNestedProperty_WhenApplyNestedFilter_ThenThrows()
     {
         // Arrange
         var orders = CreateEnumerableOrders().AsQueryable();
@@ -206,12 +206,12 @@ public class FilterRuleHelperTests
 
         // Act / Assert
         Assert.Throws<InvalidOperationException>(
-            () => orders.ApplyFilter(missingFilter, includeFilter: true).ToList());
+            () => orders.ApplyFilter(missingFilter, nestedFilter: true).ToList());
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenStringPropertyPath_WhenApplyIncludeFilter_ThenDoesNotTreatStringAsCollection()
+    public void GivenStringPropertyPath_WhenApplyNestedFilter_ThenDoesNotTreatStringAsCollection()
     {
         // Arrange
         var rows = new[]
@@ -222,7 +222,7 @@ public class FilterRuleHelperTests
         var filter = new NameLengthFilter { NameLength = "3-|-equals" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter, includeFilter: true);
+        var filtered = rows.ApplyFilter(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Ann", "Bob" }));
@@ -230,7 +230,7 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenCollectionWithoutElementType_WhenApplyIncludeFilter_ThenThrows()
+    public void GivenCollectionWithoutElementType_WhenApplyNestedFilter_ThenThrows()
     {
         // Arrange
         var orders = new[]
@@ -241,7 +241,7 @@ public class FilterRuleHelperTests
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
-            () => orders.ApplyFilter(filter, includeFilter: true).ToList());
+            () => orders.ApplyFilter(filter, nestedFilter: true).ToList());
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("no element type"));
@@ -256,7 +256,7 @@ public class FilterRuleHelperTests
         var filter = new OrderFilter { StatusName = "ai-|-contains" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));
@@ -271,7 +271,7 @@ public class FilterRuleHelperTests
         var filter = new OrderFilter { StatusName = "ai-|-notContains" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 2, 3 }));
@@ -286,7 +286,7 @@ public class FilterRuleHelperTests
         var filter = new OrderFilter { StatusName = "Paid-|-notEqual" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 2, 3 }));
@@ -301,7 +301,7 @@ public class FilterRuleHelperTests
         var filter = new OrderFilter { StatusName = "Pa-|-startsWith" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));
@@ -416,13 +416,13 @@ public class FilterRuleHelperTests
 
     private sealed class EnumerableOrderFilter
     {
-        [IncludedMapping("Lines_Sku")]
+        [NestedPathMapping("Lines_Sku")]
         public string? LineSku { get; set; }
     }
 
     private sealed class MissingNestedFilter
     {
-        [IncludedMapping("Lines_Missing")]
+        [NestedPathMapping("Lines_Missing")]
         public string? LineSku { get; set; }
     }
 
@@ -433,7 +433,7 @@ public class FilterRuleHelperTests
 
     private sealed class NameLengthFilter
     {
-        [IncludedMapping("Name_Length")]
+        [NestedPathMapping("Name_Length")]
         public string? NameLength { get; set; }
     }
 
@@ -459,7 +459,7 @@ public class FilterRuleHelperTests
 
     private sealed class WeirdOrderFilter
     {
-        [IncludedMapping("Lines_Sku")]
+        [NestedPathMapping("Lines_Sku")]
         public string? LineSku { get; set; }
     }
 
@@ -470,7 +470,7 @@ public class FilterRuleHelperTests
 
     private sealed class OrderFilter
     {
-        [IncludedMapping("Statuses_Name_To_StatusId")]
+        [NestedPathMapping("Statuses_Name_To_StatusId")]
         public string StatusName { get; set; }
     }
 }
