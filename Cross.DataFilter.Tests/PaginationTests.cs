@@ -131,6 +131,87 @@ public class PaginationTests
     }
 
     [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenSecondPage_WhenApplyPagingOnEnumerable_ThenSkipsFirstPage()
+    {
+        // Arrange
+        var rows = CreatePagingRows();
+
+        // Act
+        var page = rows.ApplyPaging(page: 2, pageSize: 2).ToList();
+
+        // Assert
+        Assert.That(page.Select(x => x.Id), Is.EqualTo(new[] { 3, 4 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenOverflowingPageOffset_WhenApplyPagingOnEnumerable_ThenReturnsEmpty()
+    {
+        // Arrange
+        var rows = CreatePagingRows();
+
+        // Act
+        var page = rows.ApplyPaging(page: 65537, pageSize: 65536).ToList();
+
+        // Assert
+        Assert.That(page, Is.Empty);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenMaxPageSizeOnLaterPage_WhenApplyPagingOnEnumerable_ThenReturnsEmpty()
+    {
+        // Arrange
+        var rows = CreatePagingRows();
+
+        // Act
+        var page = rows.ApplyPaging(page: 3, pageSize: int.MaxValue).ToList();
+
+        // Assert
+        Assert.That(page, Is.Empty);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenOverflowingPageOffset_WhenApplyPagingOnQueryable_ThenReturnsEmpty()
+    {
+        // Arrange
+        var rows = CreatePagingRows().AsQueryable().OrderBy(x => x.Id);
+
+        // Act
+        var page = rows.ApplyPaging(page: 65537, pageSize: 65536).ToList();
+
+        // Assert
+        Assert.That(page, Is.Empty);
+    }
+
+    [Test]
+    [Category(TestCategory.INTEGRATION)]
+    public async Task GivenOverflowingPageOffset_WhenHandle_ThenReturnsEmptyPageWithTotalCount()
+    {
+        // Arrange
+        var query = new TestEntityPaginationQuery(
+            65537,
+            65536,
+            new[]
+            {
+                new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Asc }
+            },
+            null);
+
+        var handler = new TestEntityPaginationQueryHandler(logger, _dbContext);
+
+        // Act
+        var result = await handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.Data, Is.Empty);
+        Assert.That(result.Count, Is.EqualTo(5));
+    }
+
+    [Test]
     [Category(TestCategory.INTEGRATION)]
     public async Task GivenDescendingSort_WhenHandle_ThenReturnsSortedPage()
     {
@@ -179,4 +260,14 @@ public class PaginationTests
         Assert.That(result.Data.First().Name, Is.EqualTo("Test 5"));
         Assert.That(result.Data.Last().Name, Is.EqualTo("Test 4"));
     }
+
+    private static TestEntity[] CreatePagingRows()
+        => new[]
+        {
+            new TestEntity { Id = 1, Name = "Test 1" },
+            new TestEntity { Id = 2, Name = "Test 2" },
+            new TestEntity { Id = 3, Name = "Test 3" },
+            new TestEntity { Id = 4, Name = "Test 4" },
+            new TestEntity { Id = 5, Name = "Test 5" }
+        };
 }

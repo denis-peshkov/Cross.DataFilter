@@ -13,7 +13,7 @@
 
 ## Apply paging — `ApplyPaging` / `PaginateAsync`
 
-`page` starts at **1**. `ApplyPaging` skips and takes only when **both** `page` and `pageSize` are set. Otherwise the source is unchanged.
+`page` starts at **1**. `ApplyPaging` skips and takes only when **both** `page` and `pageSize` are set. Otherwise the source is unchanged. The skip offset is `(page - 1) * pageSize` computed in `long`. If that offset is greater than `int.MaxValue`, the page is empty (`Skip` accepts `int` only).
 
 ```csharp
 var page = source
@@ -76,7 +76,7 @@ Host handler derives from `AutoCompleteQueryHandler<TQuery, TFilter>` and implem
 
 1. Builds `IQueryable<NamedDto>` from the host query.
 2. Orders by `Name` when `OrderByName` is true (default).
-3. If both `page` and `pageSize` are set, takes `pageSize + 1` rows.
+3. If both `page` and `pageSize` are set, skips `(page - 1) * pageSize` (same `long` offset rule as `ApplyPaging`) and takes `pageSize + 1` rows.
 4. Sets `HasMore` when the extra row exists, then trims to `pageSize`.
 
 ```csharp

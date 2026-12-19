@@ -360,6 +360,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | `page: 2`, `pageSize: 20` | Skip 20, take 20 **after** filter and sort. |
 | Only `page` or only `pageSize` | No Skip/Take (`ApplyPaging` requires both). Query validator rejects that pair. |
 | `page: 0` | Validator rejects; raw `ApplyPaging` would `Skip` negative. |
+| `(page - 1) * pageSize` > `int.MaxValue` | Empty page; offset is computed in `long`. |
 | Sort `Name` vs filter `name` | Sort is ignore-case; filter reflection is case-sensitive on **CLR** names. |
 | Filter reduces to 0 rows | `data: []`, `count: 0` — not an error. |
 

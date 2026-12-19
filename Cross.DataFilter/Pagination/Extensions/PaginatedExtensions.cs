@@ -9,7 +9,12 @@ public static class PaginatedExtensions
 
         if (page.HasValue && pageSize.HasValue)
         {
-            return source.Skip((page.Value - 1) * pageSize.Value).Take(pageSize.Value);
+            if (!PagingHelper.TryGetSkipCount(page.Value, pageSize.Value, out var skipCount))
+            {
+                return source.Take(0);
+            }
+
+            return source.Skip(skipCount).Take(pageSize.Value);
         }
 
         return source;
@@ -22,7 +27,12 @@ public static class PaginatedExtensions
 
         if (page.HasValue && pageSize.HasValue)
         {
-            return source.Skip((page.Value - 1) * pageSize.Value).Take(pageSize.Value);
+            if (!PagingHelper.TryGetSkipCount(page.Value, pageSize.Value, out var skipCount))
+            {
+                return source.Take(0);
+            }
+
+            return source.Skip(skipCount).Take(pageSize.Value);
         }
 
         return source;

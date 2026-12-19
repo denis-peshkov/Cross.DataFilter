@@ -23,7 +23,14 @@ public abstract class AutoCompleteQueryHandler<T, TFilter> : QueryHandler<T, Aut
 
         if (query is { PageSize: not null, Page: not null })
         {
-            dbQuery = dbQuery.Skip((query.Page.Value - 1) * query.PageSize.Value).Take(query.PageSize.Value + 1);
+            if (!PagingHelper.TryGetSkipCount(query.Page.Value, query.PageSize.Value, out var skipCount))
+            {
+                dbQuery = dbQuery.Take(0);
+            }
+            else
+            {
+                dbQuery = dbQuery.Skip(skipCount).Take(query.PageSize.Value + 1);
+            }
         }
         var result = new AutoCompleteResult
         {

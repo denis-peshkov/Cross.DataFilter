@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M1 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M1 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open C/H/M/L пустые.
 
 **PR:** —
 
@@ -26,10 +26,6 @@
 ---
 
 ## Средний (противоречия / баги контрактов)
-
-### M5. Pagination offset считается в `int`
-
-⬜ `ApplyPaging` и `AutoCompleteQueryHandler` делают `(page - 1) * pageSize` в `int`. Большие page/pageSize дают overflow вместо пустой страницы.
 
 ---
 
@@ -81,6 +77,7 @@
 | ✅ #M4 Include filter on arrays | элемент `T[]` берётся через `GetElementType()`; `List<T>` / `ICollection<T>` без регрессии |
 | ✅ #M6 SortBy unknown segment | неизвестный сегмент сразу бросает; нет silent sort по следующему найденному свойству |
 | ✅ #M7 TO-DO open format | dismissed: bullet-пункты M1/M2/L1/L2 уже сняты при закрытии; open-секции пустые `---` |
+| ✅ #M5 Pagination offset overflow | сдвиг `(page - 1) * pageSize` в `long`; offset > `int.MaxValue` даёт пустую страницу |
 
 ---
 
@@ -93,7 +90,5 @@
 ---
 
 ## Приоритет фиксов
-
-1. **M5** — overflow offset.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

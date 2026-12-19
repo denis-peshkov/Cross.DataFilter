@@ -21,6 +21,7 @@ global using Cross.DataFilter.Filters.Rule.Extensions;
 global using Cross.DataFilter.Filters.Rule.Helpers;
 global using Cross.DataFilter.Pagination.Dtos;
 global using Cross.DataFilter.Pagination.Extensions;
+global using Cross.DataFilter.Pagination.Helpers;
 global using Cross.DataFilter.Sorting;
 global using Cross.DataFilter.Sorting.Attributes;
 global using Cross.DataFilter.Sorting.Dtos;
