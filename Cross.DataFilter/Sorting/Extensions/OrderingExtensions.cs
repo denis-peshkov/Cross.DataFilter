@@ -169,7 +169,11 @@ public static class OrderingExtensions
                 var toLower = prop.PropertyType.GetMethod(nameof(string.ToLower), Array.Empty<Type>());
                 if (toLower != null)
                 {
-                    exp = Expression.Call(exp, toLower);
+                    // Keep null keys null so ToLower is not invoked on a missing string.
+                    exp = Expression.Condition(
+                        Expression.Equal(exp, Expression.Constant(null, typeof(string))),
+                        Expression.Constant(null, typeof(string)),
+                        Expression.Call(exp, toLower));
                 }
             }
 

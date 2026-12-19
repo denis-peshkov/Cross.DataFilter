@@ -13,6 +13,7 @@ global using Cross.DataFilter.Pagination.Dtos;
 global using Cross.DataFilter.Pagination.Extensions;
 global using Cross.DataFilter.Sorting.Dtos;
 global using Cross.DataFilter.Sorting.Enums;
+global using Cross.DataFilter.Sorting.Extensions;
 global using Cross.DataFilter.Pagination.Handlers;
 global using Cross.DataFilter.Tests.Common;
 global using Microsoft.EntityFrameworkCore;

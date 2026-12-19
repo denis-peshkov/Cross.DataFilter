@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H3 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H2 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H3 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H2 M5 L0.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H8. Sort по string вызывает `ToLower()` без null-guard
-
-⬜ `OrderingExtensions.SortBy` для `string` строит `Expression.Call(exp, ToLower)`. Для nullable string ключа runtime/EF падает на `null`.
 
 ### H9. Nested sort name не резолвится по сегментам
 
@@ -102,6 +98,7 @@
 | ✅ #H4 GetLambdaExpression dotted path | `Address.City` резолвится по сегментам; нет свойства → exception |
 | ✅ #H5 remap no match | пустой remap lookup даёт `Where(_ => false)`, не все строки |
 | ✅ #H6 remap EQUALS OR | несколько destination id склеиваются через `OrElse` |
+| ✅ #H8 Sort string ToLower null-guard | null ключ остаётся null; non-null по-прежнему `ToLower` в общем `SortBy` |
 
 ---
 
@@ -116,7 +113,7 @@
 ## Приоритет фиксов
 
 1. **M3** — operand filter: `IsEmpty`.
-2. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
+2. **H9 / H10 / M6** — sorting: nested names, RequiredSort, path errors.
 3. **M4 / M5** — include на массивах; overflow offset.
 4. **M7** — tooling: формат TO-DO.
 
