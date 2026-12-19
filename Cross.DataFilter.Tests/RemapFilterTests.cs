@@ -20,6 +20,21 @@ public class RemapFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
+    public void GivenMultipleMatchingRemapLabels_WhenApplyFilter_ThenReturnsAllMatchingIds()
+    {
+        // Arrange
+        var orders = CreateOrders().AsQueryable();
+        var filter = new OrderFilter { StatusName = "d-|-endsWith" };
+
+        // Act
+        var filtered = orders.ApplyFilter(filter, includeFilter: true, CreateRemapFields());
+
+        // Assert
+        Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1, 3 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
     public void GivenUnmatchedRemapLabel_WhenApplyFilter_ThenReturnsNoRows()
     {
         // Arrange

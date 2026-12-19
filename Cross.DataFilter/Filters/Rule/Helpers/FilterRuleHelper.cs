@@ -90,7 +90,11 @@ public static class FilterRuleHelper
         else if (methodName.Contains(FilterOperators.EQUALS))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
-            expression = Expression.Equal(left, rightValue);
+            var equalExpression = Expression.Equal(left, rightValue);
+            // Remap folds several destination ids; keep the previous predicate instead of replacing it.
+            expression = expression == null
+                ? equalExpression
+                : Expression.OrElse(expression, equalExpression);
         }
         else if (methodName.Contains(FilterOperators.NOT_EQUAL))
         {

@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H4 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H3 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H4 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H3 M5 L0.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H6. Remap EQUALS не склеивает несколько destination через OR
-
-⬜ В `FilterRuleHelper.BuildExpression` ветка `EQUALS` всегда делает `expression = Expression.Equal(...)` и игнорирует накопленный предикат. При нескольких remap-совпадениях остаётся последнее равенство, а не OR. `Filters/Rule/README.md` обещает OR.
 
 ### H8. Sort по string вызывает `ToLower()` без null-guard
 
@@ -105,6 +101,7 @@
 | ✅ #H3 breaking-gate merge-base on shallow fetch | fetch без `--depth=1`; нет merge-base → fail, не silent pass |
 | ✅ #H4 GetLambdaExpression dotted path | `Address.City` резолвится по сегментам; нет свойства → exception |
 | ✅ #H5 remap no match | пустой remap lookup даёт `Where(_ => false)`, не все строки |
+| ✅ #H6 remap EQUALS OR | несколько destination id склеиваются через `OrElse` |
 
 ---
 
@@ -118,10 +115,9 @@
 
 ## Приоритет фиксов
 
-1. **H6** — remap: OR для EQUALS.
-2. **M3** — operand filter: `IsEmpty`.
-3. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
-4. **M4 / M5** — include на массивах; overflow offset.
-5. **M7** — tooling: формат TO-DO.
+1. **M3** — operand filter: `IsEmpty`.
+2. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
+3. **M4 / M5** — include на массивах; overflow offset.
+4. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).
