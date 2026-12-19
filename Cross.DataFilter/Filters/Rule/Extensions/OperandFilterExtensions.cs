@@ -126,6 +126,13 @@ public static class OperandFilterExtensions
     {
         Expression expression;
         var left = ResolveMember(parameterExpression, propertyName);
+
+        // IsEmpty ignores the operand value, including null, and must not convert it.
+        if (operandOperator == OperatorEnum.IsEmpty)
+        {
+            return BuildIsEmptyExpression(left);
+        }
+
         var right = Expression.Constant(propertyValue, propertyValue.GetType());
 
         var methodName = Enum.GetName(operandOperator);
@@ -144,6 +151,24 @@ public static class OperandFilterExtensions
 
         // Возвращаем запрос.
         return expression;
+    }
+
+    private static Expression BuildIsEmptyExpression(Expression left)
+    {
+        if (left.Type == typeof(string))
+        {
+            var isNull = Expression.Equal(left, Expression.Constant(null, typeof(string)));
+            var isEmpty = Expression.Equal(left, Expression.Constant(string.Empty));
+            return Expression.OrElse(isNull, isEmpty);
+        }
+
+        // Reference types and Nullable<T> are empty when null. Non-nullable values never match.
+        if (!left.Type.IsValueType || Nullable.GetUnderlyingType(left.Type) != null)
+        {
+            return Expression.Equal(left, Expression.Constant(null, left.Type));
+        }
+
+        return Expression.Constant(false);
     }
 
     private static Expression ResolveMember(Expression parameterExpression, string propertyName)

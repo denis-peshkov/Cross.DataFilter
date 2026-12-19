@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M4 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M4 L0.
 
 **PR:** —
 
@@ -26,10 +26,6 @@
 ---
 
 ## Средний (противоречия / баги контрактов)
-
-### M3. `OperatorEnum.IsEmpty` нет в `ExpressionHelper.Operators`
-
-⬜ `BuildExpression` для не-Contains операторов индексирует словарь. `IsEmpty` объявлен в enum, в словаре его нет → `KeyNotFoundException`.
 
 ### M4. Nested collection filter ломается на массивах
 
@@ -93,6 +89,7 @@
 | ✅ #H8 Sort string ToLower null-guard | null ключ остаётся null; non-null по-прежнему `ToLower` в общем `SortBy` |
 | ✅ #H9 Nested sort path by segments | `Customer.Name` / `customer.name` резолвятся по сегментам; `AddOrder` получает полный CLR path |
 | ✅ #H10 RequiredSort always appended | `[RequiredSort]` всегда идёт после client/`[Sort]`; пустой sorting больше не глотает required key |
+| ✅ #M3 GetLambdaExpression IsEmpty | `IsEmpty` не конвертирует value: `string` = null/`""`, reference/`Nullable<>` = null |
 
 ---
 
@@ -106,9 +103,8 @@
 
 ## Приоритет фиксов
 
-1. **M3** — operand filter: `IsEmpty`.
-2. **M6** — sorting: path errors.
-3. **M4 / M5** — include на массивах; overflow offset.
-4. **M7** — tooling: формат TO-DO.
+1. **M6** — sorting: path errors.
+2. **M4 / M5** — include на массивах; overflow offset.
+3. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

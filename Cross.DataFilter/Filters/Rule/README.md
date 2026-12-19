@@ -383,6 +383,8 @@ Options:
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 
+`GetLambdaExpression` `IsEmpty` ignores the operand value. A `string` matches `null` or `""`. Other reference types and `Nullable<>` match `null`. Non-nullable value types never match.
+
 ## Direct helpers
 
 One rule, no DTO:
