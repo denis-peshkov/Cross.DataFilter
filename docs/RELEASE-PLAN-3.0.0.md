@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M2 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M1 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M2 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M1 L0.
 
 **PR:** —
 
@@ -30,10 +30,6 @@
 ### M5. Pagination offset считается в `int`
 
 ⬜ `ApplyPaging` и `AutoCompleteQueryHandler` делают `(page - 1) * pageSize` в `int`. Большие page/pageSize дают overflow вместо пустой страницы.
-
-### M7. `docs/TO-DO.md` open items не в формате `### Id. Title`
-
-⬜ Канон skill: open C/H/M/L как `### M13. Title` + описание без `⬜`. Сейчас пункты M1/M2/L1/L2 — markdown bullets `- \`M1\` — …`.
 
 ---
 
@@ -84,6 +80,7 @@
 | ✅ #M3 GetLambdaExpression IsEmpty | `IsEmpty` не конвертирует value: `string` = null/`""`, reference/`Nullable<>` = null |
 | ✅ #M4 Include filter on arrays | элемент `T[]` берётся через `GetElementType()`; `List<T>` / `ICollection<T>` без регрессии |
 | ✅ #M6 SortBy unknown segment | неизвестный сегмент сразу бросает; нет silent sort по следующему найденному свойству |
+| ✅ #M7 TO-DO open format | dismissed: bullet-пункты M1/M2/L1/L2 уже сняты при закрытии; open-секции пустые `---` |
 
 ---
 
@@ -98,6 +95,5 @@
 ## Приоритет фиксов
 
 1. **M5** — overflow offset.
-2. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).
