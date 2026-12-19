@@ -137,7 +137,7 @@ Frontend-friendly object form of one cell. **`ApplyFilter` does not read this ty
 
 | Field | Meaning | Example |
 |---|---|---|
-| `name` | Entity property | `Name` |
+| `name` | Entity property, or nested reference path with `.` | `Name`, `Address.City` |
 | `operator` | Token or `OperatorEnum` name — depends on which API the host calls | `contains` vs `Contains` |
 | `value` | Raw value, **without** `-|-` | `Widget` |
 | `logicalOperator` | `And` / `Or` (only `GetLambdaExpression`) | `And` |
@@ -378,6 +378,8 @@ Options:
 ```
 
 `OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `FilterOperators` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
+
+`GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFilter(..., includeFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 

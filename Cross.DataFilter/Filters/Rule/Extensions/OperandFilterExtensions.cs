@@ -20,13 +20,13 @@ public static class OperandFilterExtensions
             {
                 case LogicalOperatorEnum.And:
                     valueExpressionAnd = valueExpressionAnd == null
-                        ? BuildExpression<TEntity>(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
-                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionAnd, BuildExpression<TEntity>(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
+                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
+                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionAnd, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
                     break;
                 case LogicalOperatorEnum.Or:
                     valueExpressionOr = valueExpressionOr == null
-                        ? BuildExpression<TEntity>(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
-                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionOr, BuildExpression<TEntity>(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
+                        ? BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator)
+                        : ExpressionHelper.LogicalOperators[item.LogicalOperator](valueExpressionOr, BuildExpression(parameterExpression, item.PropertyName, item.PropertyValue, item.OperandOperator));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -122,16 +122,10 @@ public static class OperandFilterExtensions
         return containsMethodExp;
     }
 
-    private static Expression BuildExpression<TEntity>(ParameterExpression parameterExpression, string propertyName, string propertyValue, OperatorEnum operandOperator)
+    private static Expression BuildExpression(ParameterExpression parameterExpression, string propertyName, string propertyValue, OperatorEnum operandOperator)
     {
         Expression expression;
-        var propertyInfo = typeof(TEntity).GetProperty(propertyName);
-        if (propertyInfo is null)
-        {
-            return null;
-        }
-
-        var left = Expression.MakeMemberAccess(parameterExpression, propertyInfo);
+        var left = ResolveMember(parameterExpression, propertyName);
         var right = Expression.Constant(propertyValue, propertyValue.GetType());
 
         var methodName = Enum.GetName(operandOperator);
@@ -150,5 +144,35 @@ public static class OperandFilterExtensions
 
         // Возвращаем запрос.
         return expression;
+    }
+
+    private static Expression ResolveMember(Expression parameterExpression, string propertyName)
+    {
+        if (string.IsNullOrWhiteSpace(propertyName))
+        {
+            throw new InvalidOperationException("Filter property name is required.");
+        }
+
+        // AddFilterField emits Entity.Property; walk each dotted segment instead of a root-only lookup.
+        Expression member = parameterExpression;
+        var currentType = parameterExpression.Type;
+        foreach (var segment in propertyName.Split('.'))
+        {
+            if (string.IsNullOrEmpty(segment))
+            {
+                throw new InvalidOperationException($"Filter property path '{propertyName}' contains an empty segment.");
+            }
+
+            var propertyInfo = currentType.GetProperty(segment);
+            if (propertyInfo is null)
+            {
+                throw new InvalidOperationException($"Property '{segment}' was not found on '{currentType.Name}' while resolving filter path '{propertyName}'.");
+            }
+
+            member = Expression.MakeMemberAccess(member, propertyInfo);
+            currentType = propertyInfo.PropertyType;
+        }
+
+        return member;
     }
 }
