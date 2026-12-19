@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H7 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H6 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H7 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H6 M5 L0.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H3. Breaking-gate не видит `docs/BREAKING.md` на depth-1 fetch
-
-⬜ `check-breaking-gate.sh` делает `git fetch --depth=1` и затем `git diff BASE...HEAD`. Без merge-base трёхточечный diff может не увидеть изменение BREAKING (особенно fork PR). Title `BREAKING:` при этом всё ещё срабатывает.
 
 ### H4. Advanced filter не ходит по dotted field
 
@@ -114,6 +110,7 @@
 | ✅ Remove empty AddCrossDataFilter | Пустой DI-метод и упоминания в README / CONTRIBUTING сняты |
 | ✅ Rename Rule filter types | `FilterExtensions`, `OperandFilterExtensions`, `FilterOperandDto` |
 | ✅ #H2 resolve-target-version no stable tag | `grep` no-match больше не роняет скрипт; без `vX.Y.Z` → `from_version=0.0.0` |
+| ✅ #H3 breaking-gate merge-base on shallow fetch | fetch без `--depth=1`; нет merge-base → fail, не silent pass |
 
 ---
 
@@ -131,7 +128,6 @@
 2. **H4 / M3** — advanced filter: dotted path и `IsEmpty`.
 3. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
 4. **M4 / M5** — include на массивах; overflow offset.
-5. **H3** — breaking-gate merge-base на shallow fetch.
-6. **M7** — tooling: формат TO-DO.
+5. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).
