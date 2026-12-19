@@ -49,17 +49,25 @@ public static class FilterRuleHelper
 
             var propertiesValues = BuildRemapExpression(collectionRemap, condition, propertyValue).Select(x => x.DestinationFieldValue.ToString()).ToArray();
 
-            Expression expression = null;
-            foreach (var propertyValueItem in propertiesValues)
+            // No matching labels means the column filter matched nothing; do not skip Where.
+            if (propertiesValues.Length == 0)
             {
-                var right = Expression.Constant(propertyValueItem, propertyValueItem.GetType());
-                expression = BuildExpression(FilterOperators.EQUALS, propertyValueItem, left, right, expression);
+                queryResult = query.Where(_ => false);
             }
-
-            if (expression != null)
+            else
             {
-                var lambda = Expression.Lambda<Func<TEntity, bool>>(expression, parameterExpression);
-                queryResult = query.Where(lambda);
+                Expression expression = null;
+                foreach (var propertyValueItem in propertiesValues)
+                {
+                    var right = Expression.Constant(propertyValueItem, propertyValueItem.GetType());
+                    expression = BuildExpression(FilterOperators.EQUALS, propertyValueItem, left, right, expression);
+                }
+
+                if (expression != null)
+                {
+                    var lambda = Expression.Lambda<Func<TEntity, bool>>(expression, parameterExpression);
+                    queryResult = query.Where(lambda);
+                }
             }
         }
 

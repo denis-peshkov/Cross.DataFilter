@@ -348,8 +348,8 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Collection path | `Any(...)` — “at least one child”. No `All`, no `Count`. |
 | Two rules on one collection | Two `Any` — **not** the same child. |
 | Null navigation (in-memory) | May throw; EF usually translates to SQL NULL checks. |
-| Remap, no label matches | Id list empty → **no `Where` added** → all rows pass. Treat as “no match” on the host if the UI expects zero rows. |
-| Remap `MappedPath` typo | Empty lookup → same as no match → filter silently dropped. |
+| Remap, no label matches | Id list empty → `Where(_ => false)` → **0 rows**. |
+| Remap `MappedPath` typo | Empty lookup → same as no match → **0 rows**. |
 | Remap + `greaterThan` | Lookup matching only implements string rules (`contains`…`endsWith`). Numeric tokens do not filter the lookup list as numbers. |
 | Remap `notContains` | Same prefix bug as flat rules (`contains` wins). |
 

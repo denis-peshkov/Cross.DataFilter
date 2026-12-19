@@ -5,6 +5,8 @@ global using System.Text.Json.Serialization;
 global using System.Threading;
 global using System.Threading.Tasks;
 global using Cross.CQRS.Queries;
+global using Cross.DataFilter.Filters.Rule.Attributes;
+global using Cross.DataFilter.Filters.Rule.Dtos;
 global using Cross.DataFilter.Filters.Rule.Enums;
 global using Cross.DataFilter.Filters.Rule.Extensions;
 global using Cross.DataFilter.Pagination.Dtos;
