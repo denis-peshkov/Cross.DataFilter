@@ -243,6 +243,58 @@ public class OrderingExtensionsTests
         Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2, 3 }));
     }
 
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenSortByUnknownLeafSegment_WhenApplyOrdering_ThenThrowsMissingSegment()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortByUnknownLeafRow
+            {
+                Id = 1,
+                Name = "Zed",
+                Customer = new NestedCustomer { Name = "Ann" }
+            }
+        };
+
+        // Act
+        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+
+        // Assert
+        Assert.That(exception!.Message, Does.Contain("Missing"));
+        Assert.That(exception.Message, Does.Contain("Customer.Missing"));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenSortByUnknownRootSegment_WhenApplyOrdering_ThenThrowsAndDoesNotSortByLaterSegment()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortByUnknownRootRow
+            {
+                Id = 1,
+                Name = "Zed",
+                Customer = new NestedCustomer { Name = "Ann" }
+            },
+            new SortByUnknownRootRow
+            {
+                Id = 2,
+                Name = "Ann",
+                Customer = new NestedCustomer { Name = "Zed" }
+            }
+        };
+
+        // Act
+        var exception = Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+
+        // Assert
+        Assert.That(exception!.Message, Does.Contain("Missing"));
+        Assert.That(exception.Message, Does.Contain("Missing.Name"));
+    }
+
     private static RequiredSortRow[] CreateRequiredSortRows()
         => new[]
         {
@@ -296,6 +348,28 @@ public class OrderingExtensionsTests
         public int Id { get; set; }
 
         public string? Name { get; set; }
+    }
+
+    private sealed class SortByUnknownLeafRow
+    {
+        [Sort]
+        [SortBy("Customer.Missing")]
+        public int Id { get; set; }
+
+        public string? Name { get; set; }
+
+        public NestedCustomer? Customer { get; set; }
+    }
+
+    private sealed class SortByUnknownRootRow
+    {
+        [Sort]
+        [SortBy("Missing.Name")]
+        public int Id { get; set; }
+
+        public string? Name { get; set; }
+
+        public NestedCustomer? Customer { get; set; }
     }
 
     private sealed class SortRowDbContext : DbContext

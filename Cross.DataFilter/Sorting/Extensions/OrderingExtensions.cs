@@ -172,10 +172,12 @@ public static class OrderingExtensions
         foreach (var name in props)
         {
             prop = exp.Type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            if (prop != null)
+            if (prop == null)
             {
-                exp = Expression.Property(exp, prop);
+                throw new NotSupportedException($"Sorting not possible by {propName}: property '{name}' was not found on '{exp.Type.Name}'.");
             }
+
+            exp = Expression.Property(exp, prop);
         }
 
         if (prop != null)
