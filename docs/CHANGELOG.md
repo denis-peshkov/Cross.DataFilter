@@ -10,7 +10,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
 - Renamed `OrderingExtension` / `ApplyOrdering` to `SortingExtensions` / `ApplySorting`, matching the `Sorting` namespace and `SortingDto`.
-- Renamed `[Sort]` to `[DefaultSort]`, `SortingDto.SortColumnName` to `SortPropertyName`, and `[SortBy].Names` to `Paths`.
+- Renamed `[Sort]` to `[DefaultSort]`, `SortingDto.SortColumnName` to `SortPropertyName`, and `[SortBy].Names` to `PropertyNames`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Added rule-based filtering under `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` extension, operators, remaps). Nested paths use `nestedFilter: true` and `[NestedPathMapping]`.
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.

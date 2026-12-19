@@ -117,7 +117,7 @@ public static class SortingExtensions
 
     private static IOrderedQueryable<T> AddOrder<T>(this IQueryable<T> query, PropertyInfo sortProperty, SortDirectionEnum sortDirectionEnum = SortDirectionEnum.Asc, string? sortPath = null)
     {
-        var names = sortProperty.GetCustomAttribute<SortByAttribute>()?.Paths.ToList();
+        var names = sortProperty.GetCustomAttribute<SortByAttribute>()?.PropertyNames.ToList();
         if (names != null)
         {
             foreach (var singlName in names)

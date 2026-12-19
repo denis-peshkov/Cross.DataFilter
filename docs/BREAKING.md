@@ -54,9 +54,9 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Sort entry point | `ApplyOrdering` (`OrderingExtension` / `OrderingExtensions`) | `ApplySorting` (`SortingExtensions`) |
 | Default sort attribute | `[Sort]` | `[DefaultSort]` |
 | `SortingDto` property | `SortColumnName` | `SortPropertyName` |
-| `[SortBy]` paths | `Names` | `Paths` |
+| `[SortBy]` property names | `Names` | `PropertyNames` |
 
-**Action:** replace `ApplyOrdering` with `ApplySorting`. Rename `[Sort]` to `[DefaultSort]`. Send `sortPropertyName` instead of `sortColumnName`. `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay; `[SortBy]` now exposes `Paths`.
+**Action:** replace `ApplyOrdering` with `ApplySorting`. Rename `[Sort]` to `[DefaultSort]`. Send `sortPropertyName` instead of `sortColumnName`. `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay; `[SortBy]` now exposes `PropertyNames`.
 
 ### EF Core package
 

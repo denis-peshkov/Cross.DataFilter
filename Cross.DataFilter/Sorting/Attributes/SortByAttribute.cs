@@ -3,10 +3,10 @@
 [AttributeUsage(AttributeTargets.Property)]
 public class SortByAttribute : Attribute
 {
-    public string[] Paths { get; }
+    public string[] PropertyNames { get; }
 
-    public SortByAttribute(params string[] paths)
+    public SortByAttribute(params string[] propertyNames)
     {
-        Paths = paths;
+        PropertyNames = propertyNames;
     }
 }
