@@ -231,13 +231,13 @@ public static class FilterRuleHelper
         {
             // Построение пути.
             parameter = Expression.Property(parameter, properties[0]);
-            var isCollection = typeof(IEnumerable).IsAssignableFrom(parameter.Type);
+            var isCollection = IsCollectionType(parameter.Type);
 
             // Если это коллекция, нам позже нужно будет использовать предикат в вызове выражения метода (MethodExpressionCall).
             Expression childParameter;
             if (isCollection)
             {
-                childType = parameter.Type.GetGenericArguments()[0];
+                childType = GetCollectionElementType(parameter.Type);
                 childParameter = Expression.Parameter(childType, childType.Name);
             }
             else
@@ -274,6 +274,36 @@ public static class FilterRuleHelper
         }
 
         return resultExpression;
+    }
+
+    private static bool IsCollectionType(Type type)
+        => type != typeof(string) && typeof(IEnumerable).IsAssignableFrom(type);
+
+    private static Type GetCollectionElementType(Type collectionType)
+    {
+        // Arrays implement IEnumerable but have no generic arguments.
+        if (collectionType.IsArray)
+        {
+            return collectionType.GetElementType()
+                ?? throw new InvalidOperationException($"Array type '{collectionType.Name}' has no element type.");
+        }
+
+        if (collectionType.IsGenericType
+            && collectionType.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+        {
+            return collectionType.GetGenericArguments()[0];
+        }
+
+        var enumerableInterface = collectionType
+            .GetInterfaces()
+            .FirstOrDefault(candidate => candidate.IsGenericType
+                && candidate.GetGenericTypeDefinition() == typeof(IEnumerable<>));
+        if (enumerableInterface != null)
+        {
+            return enumerableInterface.GetGenericArguments()[0];
+        }
+
+        throw new InvalidOperationException($"Collection type '{collectionType.Name}' has no element type.");
     }
 
     private static Expression MakeLambda(Expression parameter, Expression predicate)

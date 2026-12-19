@@ -345,7 +345,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | Case | Behavior |
 |---|---|
 | `includeFilter: false` with `[IncludedMapping]` | Attribute ignored; engine looks up the **DTO property name** on the root entity. |
-| Collection path | `Any(...)` — “at least one child”. No `All`, no `Count`. |
+| Collection path | `Any(...)` — “at least one child”. Works for arrays and generic collections (`T[]`, `List<T>`, `ICollection<T>`). No `All`, no `Count`. |
 | Two rules on one collection | Two `Any` — **not** the same child. |
 | Null navigation (in-memory) | May throw; EF usually translates to SQL NULL checks. |
 | Remap, no label matches | Id list empty → `Where(_ => false)` → **0 rows**. |

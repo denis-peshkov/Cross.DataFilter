@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M4 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H0 M3 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M4 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M3 L0.
 
 **PR:** —
 
@@ -26,10 +26,6 @@
 ---
 
 ## Средний (противоречия / баги контрактов)
-
-### M4. Nested collection filter ломается на массивах
-
-⬜ `RuleIncludeProcessing`: `isCollection` true для массива, затем `GetGenericArguments()[0]` — у `T[]` generic arguments пустые.
 
 ### M5. Pagination offset считается в `int`
 
@@ -90,6 +86,7 @@
 | ✅ #H9 Nested sort path by segments | `Customer.Name` / `customer.name` резолвятся по сегментам; `AddOrder` получает полный CLR path |
 | ✅ #H10 RequiredSort always appended | `[RequiredSort]` всегда идёт после client/`[Sort]`; пустой sorting больше не глотает required key |
 | ✅ #M3 GetLambdaExpression IsEmpty | `IsEmpty` не конвертирует value: `string` = null/`""`, reference/`Nullable<>` = null |
+| ✅ #M4 Include filter on arrays | элемент `T[]` берётся через `GetElementType()`; `List<T>` / `ICollection<T>` без регрессии |
 
 ---
 
@@ -104,7 +101,7 @@
 ## Приоритет фиксов
 
 1. **M6** — sorting: path errors.
-2. **M4 / M5** — include на массивах; overflow offset.
+2. **M5** — overflow offset.
 3. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

@@ -1,0 +1,123 @@
+﻿namespace Cross.DataFilter.Tests;
+
+[TestFixture]
+public class IncludeFilterTests
+{
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenListCollectionPath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    {
+        // Arrange
+        var orders = CreateListOrders().AsQueryable();
+        var filter = new ListOrderFilter { LineSku = "SKU-1-|-equals" };
+
+        // Act
+        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+
+        // Assert
+        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenArrayCollectionPath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    {
+        // Arrange
+        var orders = CreateArrayOrders().AsQueryable();
+        var filter = new ArrayOrderFilter { LineSku = "SKU-1-|-equals" };
+
+        // Act
+        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+
+        // Assert
+        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenReferencePath_WhenApplyIncludeFilter_ThenReturnsMatchingOrders()
+    {
+        // Arrange
+        var orders = CreateListOrders().AsQueryable();
+        var filter = new ListOrderFilter { CustomerName = "Ann-|-equals" };
+
+        // Act
+        var filtered = orders.ApplyFilter(filter, includeFilter: true);
+
+        // Assert
+        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
+    }
+
+    private static ListOrder[] CreateListOrders()
+        => new[]
+        {
+            new ListOrder
+            {
+                Id = 1,
+                Customer = new Customer { Name = "Ann" },
+                Lines = new List<Line> { new() { Sku = "SKU-1" } }
+            },
+            new ListOrder
+            {
+                Id = 2,
+                Customer = new Customer { Name = "Bob" },
+                Lines = new List<Line> { new() { Sku = "SKU-2" } }
+            }
+        };
+
+    private static ArrayOrder[] CreateArrayOrders()
+        => new[]
+        {
+            new ArrayOrder
+            {
+                Id = 1,
+                Lines = new[] { new Line { Sku = "SKU-1" } }
+            },
+            new ArrayOrder
+            {
+                Id = 2,
+                Lines = new[] { new Line { Sku = "SKU-2" } }
+            }
+        };
+
+    private sealed class Line
+    {
+        public string? Sku { get; set; }
+    }
+
+    private sealed class Customer
+    {
+        public string? Name { get; set; }
+    }
+
+    private sealed class ListOrder
+    {
+        public int Id { get; set; }
+
+        public Customer? Customer { get; set; }
+
+        public List<Line>? Lines { get; set; }
+    }
+
+    private sealed class ArrayOrder
+    {
+        public int Id { get; set; }
+
+        public Line[]? Lines { get; set; }
+    }
+
+    private sealed class ListOrderFilter
+    {
+        [IncludedMapping("Customer_Name")]
+        public string? CustomerName { get; set; }
+
+        [IncludedMapping("Lines_Sku")]
+        public string? LineSku { get; set; }
+    }
+
+    private sealed class ArrayOrderFilter
+    {
+        [IncludedMapping("Lines_Sku")]
+        public string? LineSku { get; set; }
+    }
+}
