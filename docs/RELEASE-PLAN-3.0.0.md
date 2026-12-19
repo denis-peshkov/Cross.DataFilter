@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H8 M5 L0.
+> Дельта: `origin/master...HEAD` — **11** коммитов · **93** файла · **+2397 / −732**. Open: C0 H7 M5 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H8 M5 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H7 M5 L0.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H2. `resolve-target-version.sh` падает без stable tag
-
-⬜ `latest_published` гоняет `grep` в pipeline при `set -euo pipefail`. Если нет `vX.Y.Z`, `grep` даёт exit 1 и скрипт не доходит до fallback `from_version=0.0.0`.
 
 ### H3. Breaking-gate не видит `docs/BREAKING.md` на depth-1 fetch
 
@@ -117,6 +113,7 @@
 | ✅ Rule filter extensions | `IDataFilterService` / `DataFilterService` сняты; `GetFiltered` / `GetIncludeFilter` — расширения `IQueryable` |
 | ✅ Remove empty AddCrossDataFilter | Пустой DI-метод и упоминания в README / CONTRIBUTING сняты |
 | ✅ Rename Rule filter types | `FilterExtensions`, `OperandFilterExtensions`, `FilterOperandDto` |
+| ✅ #H2 resolve-target-version no stable tag | `grep` no-match больше не роняет скрипт; без `vX.Y.Z` → `from_version=0.0.0` |
 
 ---
 
@@ -135,6 +132,6 @@
 3. **H8 / H9 / H10 / M6** — sorting: null `ToLower`, nested names, RequiredSort, path errors.
 4. **M4 / M5** — include на массивах; overflow offset.
 5. **H3** — breaking-gate merge-base на shallow fetch.
-6. **H2 / M7** — tooling: `from_version=0.0.0`; формат TO-DO.
+6. **M7** — tooling: формат TO-DO.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

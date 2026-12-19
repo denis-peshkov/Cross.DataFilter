@@ -75,9 +75,10 @@ BRANCH="$(git branch --show-current 2>/dev/null || echo DETACHED)"
 REPOSITORY_LINK="$(repository_link "$(git remote get-url origin 2>/dev/null || true)")"
 
 latest_published() {
+  # grep exits 1 on no match; with pipefail that would abort before the 0.0.0 fallback.
   git tag -l 'v*' 2>/dev/null \
     | sed 's/^v//' \
-    | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+    | { grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; } \
     | sort -t. -k1,1n -k2,2n -k3,3n \
     | tail -1
 }
