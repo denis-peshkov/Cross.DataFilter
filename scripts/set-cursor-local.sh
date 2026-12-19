@@ -14,7 +14,7 @@ if [ "$#" -ne 1 ]; then
   exit 1
 fi
 
-source_dir="$PWD/.cursor"
+source_dir="$(dirname "$PWD")/.cursor"
 target_dir="$1"
 
 # Validate source directory
