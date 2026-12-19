@@ -295,6 +295,148 @@ public class OrderingExtensionsTests
         Assert.That(exception.Message, Does.Contain("Missing.Name"));
     }
 
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNullSorting_WhenApplyOrdering_ThenUsesIdFallback()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortRow { Id = 2, Name = "Beta" },
+            new SortRow { Id = 1, Name = "Alpha" }
+        };
+
+        // Act
+        var ordered = rows.AsQueryable().ApplyOrdering(null).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNoSortAttributesAndId_WhenSortingIsEmpty_ThenSortsByIdAscending()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortRow { Id = 3, Name = "C" },
+            new SortRow { Id = 1, Name = "A" },
+            new SortRow { Id = 2, Name = "B" }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Id), Is.EqualTo(new[] { 1, 2, 3 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNoIdProperty_WhenSortingIsEmpty_ThenKeepsOriginalOrder()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new NoIdRow { Name = "Zed" },
+            new NoIdRow { Name = "Ann" }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(Array.Empty<SortingDto>()).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => x.Name), Is.EqualTo(new[] { "Zed", "Ann" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNoSortProperty_WhenApplyOrdering_ThenThrows()
+    {
+        // Arrange
+        var rows = new[] { new NoSortRow { Id = 1, Secret = "x" } };
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Secret", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var exception = Assert.Throws<ArgumentException>(() => rows.ApplyOrdering(sorting).ToList());
+
+        // Assert
+        Assert.That(exception!.Message, Does.Contain("Secret"));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenEmptySortColumnName_WhenApplyOrdering_ThenThrows()
+    {
+        // Arrange
+        var rows = new[] { new SortRow { Id = 1, Name = "Ann" } };
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act / Assert
+        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering(sorting).ToList());
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenTwoDescendingSorts_WhenApplyOrdering_ThenUsesThenByDescending()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortRow { Id = 1, Name = "Ann" },
+            new SortRow { Id = 2, Name = "Ann" },
+            new SortRow { Id = 3, Name = "Bob" }
+        };
+        var sorting = new[]
+        {
+            new SortingDto { SortColumnName = "Name", SortDirection = SortDirectionEnum.Desc },
+            new SortingDto { SortColumnName = "Id", SortDirection = SortDirectionEnum.Desc }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Bob:3", "Ann:2", "Ann:1" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenSortByMultipleNames_WhenApplyOrdering_ThenSortsByEachName()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortByMultiRow { Id = 2, Name = "Ann" },
+            new SortByMultiRow { Id = 1, Name = "Ann" },
+            new SortByMultiRow { Id = 3, Name = "Bob" }
+        };
+
+        // Act
+        var ordered = rows.ApplyOrdering().ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:1", "Ann:2", "Bob:3" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenSortByEmptyName_WhenApplyOrdering_ThenThrows()
+    {
+        // Arrange
+        var rows = new[] { new SortByEmptyRow { Id = 1 } };
+
+        // Act / Assert
+        Assert.Throws<NotSupportedException>(() => rows.ApplyOrdering().ToList());
+    }
+
     private static RequiredSortRow[] CreateRequiredSortRows()
         => new[]
         {
@@ -359,6 +501,35 @@ public class OrderingExtensionsTests
         public string? Name { get; set; }
 
         public NestedCustomer? Customer { get; set; }
+    }
+
+    private sealed class NoIdRow
+    {
+        public string? Name { get; set; }
+    }
+
+    private sealed class NoSortRow
+    {
+        public int Id { get; set; }
+
+        [NoSort]
+        public string Secret { get; set; }
+    }
+
+    private sealed class SortByMultiRow
+    {
+        [Sort]
+        [SortBy("Name", "Id")]
+        public int Id { get; set; }
+
+        public string? Name { get; set; }
+    }
+
+    private sealed class SortByEmptyRow
+    {
+        [Sort]
+        [SortBy("")]
+        public int Id { get; set; }
     }
 
     private sealed class SortByUnknownRootRow
