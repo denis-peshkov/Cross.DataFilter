@@ -1,6 +1,6 @@
 ﻿# Rule filter
 
-`Filtering/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `ApplyFilter` reflects over the DTO and builds LINQ `Where`.
+`Filtering/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `ApplyFiltering` reflects over the DTO and builds LINQ `Where`.
 
 The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and paging (`page` from 1) still apply after the filter.
 
@@ -18,7 +18,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 Grid filter panel
   → JSON body / query string
   → PaginatedItemsQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
-  → handler: source.ApplyFilter(...) then PaginateAsync(...)
+  → handler: source.ApplyFiltering(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
 ```
 
@@ -82,7 +82,7 @@ public sealed class ProductFilter
 }
 ```
 
-`filter: null` is not guarded: `ApplyFilter` calls `filter.GetType()` and throws. Send `{}` or an empty DTO instance.
+`filter: null` is not guarded: `ApplyFiltering` calls `filter.GetType()` and throws. Send `{}` or an empty DTO instance.
 
 ### Sorting — `SortingDto`
 
@@ -133,7 +133,7 @@ foreach (var field in fields)
 
 ### Structured condition — `FilterConditionDto`
 
-Frontend-friendly object form of one cell. **`ApplyFilter` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
+Frontend-friendly object form of one cell. **`ApplyFiltering` does not read this type.** The host maps it either to a protocol string on `TFilter`, or to `GetLambdaExpression` tuples.
 
 | Field | Meaning | Example |
 |---|---|---|
@@ -142,7 +142,7 @@ Frontend-friendly object form of one cell. **`ApplyFilter` does not read this ty
 | `value` | Raw value, **without** `-|-` | `Widget` |
 | `logicalOperator` | `And` / `Or` (only `GetLambdaExpression`) | `And` |
 
-Map to the string protocol used by `ApplyFilter`:
+Map to the string protocol used by `ApplyFiltering`:
 
 ```csharp
 static string ToRuleCell(FilterConditionDto condition)
@@ -193,7 +193,7 @@ A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is 
 
 `inRange` value is `from_to` (underscore). Both ends are inclusive (`>=` and `<=`).
 
-Several filled filter properties combine with **AND**. `ApplyFilter` has **no OR** between columns. OR / mixed logic needs `ConditionFilterExtensions.GetLambdaExpression` or host `Where`.
+Several filled filter properties combine with **AND**. `ApplyFiltering` has **no OR** between columns. OR / mixed logic needs `ConditionFilterExtensions.GetLambdaExpression` or host `Where`.
 
 ### Value encoding by CLR type
 
@@ -216,7 +216,7 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
 {
     var source = _db.Products.AsNoTracking();
-    var filtered = source.ApplyFilter(query.Filter ?? new ProductFilter());
+    var filtered = source.ApplyFiltering(query.Filter ?? new ProductFilter());
 
     return await filtered.PaginateAsync(
         query.Page,
@@ -228,9 +228,9 @@ public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, Cance
 
 | Call | Returns | Use |
 |---|---|---|
-| `ApplyFilter(filter)` | `IQueryable<T>` | Flat Rule filter on root entity properties |
-| `ApplyFilter(filter, nestedFilter: true)` | `IQueryable<T>` | Nested `_` paths |
-| `ApplyFilter(filter, nestedFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
+| `ApplyFiltering(filter)` | `IQueryable<T>` | Flat Rule filter on root entity properties |
+| `ApplyFiltering(filter, nestedFilter: true)` | `IQueryable<T>` | Nested `_` paths |
+| `ApplyFiltering(filter, nestedFilter: true, remapFields)` | `IQueryable<T>` | Nested paths and label→id remap |
 
 Sort and page after the filter with shared `ApplySorting` / `PaginateAsync`. `nestedFilter` and `remapFields` are off by default. Nested UI columns require `nestedFilter: true`.
 
@@ -248,7 +248,7 @@ public sealed class OrderFilter
     public string? LineSku { get; set; }
 }
 
-var filtered = source.ApplyFilter(query.Filter ?? new OrderFilter(), nestedFilter: true);
+var filtered = source.ApplyFiltering(query.Filter ?? new OrderFilter(), nestedFilter: true);
 ```
 
 | Path | Expression |
@@ -291,7 +291,7 @@ IReadOnlyCollection<RemapFieldDto> remapFields =
     new() { MappedPath = "Statuses_Name_To_StatusId", SourceFieldValue = "Void", DestinationFieldValue = 3 },
 ];
 
-var filtered = source.ApplyFilter(filter, nestedFilter: true, remapFields);
+var filtered = source.ApplyFiltering(filter, nestedFilter: true, remapFields);
 ```
 
 Several matching labels become **OR** of `equals` on the id property. Remap runs only when `nestedFilter: true`.
@@ -302,7 +302,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 
 | Frontend / DTO input | Engine behavior |
 |---|---|
-| `filter` omitted / `null` | `NullReferenceException` in `ApplyFilter`. Coalesce to `new TFilter()`. |
+| `filter` omitted / `null` | `NullReferenceException` in `ApplyFiltering`. Coalesce to `new TFilter()`. |
 | `filter: {}` | No rules; sort + page only. |
 | Property `null` or `""` | Skipped. |
 | `"Widget"` (no `-|-`) | Skipped — **not** equals. |
@@ -380,7 +380,7 @@ Options:
 
 `OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `FilterOperators` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
 
-`GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFilter(..., nestedFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
+`GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFiltering(..., nestedFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
 
 `GetLambdaExpression` `Contains` / `NotContains` call `string.Contains` on the member — the property must be `string`. The string-protocol helper can `ToString()` non-strings.
 
@@ -418,7 +418,7 @@ var q = db.Products.Where(inList);
 
 - Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equals` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
 - Unknown flat property: skip. Unknown nested leaf: `InvalidOperationException`.
-- `ApplyFilter` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
+- `ApplyFiltering` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 
 ## See also
 

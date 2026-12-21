@@ -98,12 +98,12 @@ IReadOnlyCollection<SortingDto>? sorting =
     new() { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc },
     new() { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Asc },
 ];
-var filtered = db.Entities.ApplyFilter(filter);
+var filtered = db.Entities.ApplyFiltering(filter);
 // paging: page starts at 1; null page/pageSize = no paging
 var page = await filtered.PaginateAsync(page: 1, pageSize: 20, sorting, cancellationToken);
 ```
 
-Call `ApplyFilter` on the query. Details and examples: [`Filtering/Rule/README.md`](Cross.DataFilter/Filtering/Rule/README.md).
+Call `ApplyFiltering` on the query. Details and examples: [`Filtering/Rule/README.md`](Cross.DataFilter/Filtering/Rule/README.md).
 
 ## Issues and Pull Request
 

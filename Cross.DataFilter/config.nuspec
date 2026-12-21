@@ -34,7 +34,7 @@
 
       - **Filtering**
         - Explicit: host Where on query.Filter
-        - Rule: ApplyFilter with the value-|-rule protocol
+        - Rule: ApplyFiltering with the value-|-rule protocol
         - Nested paths, label-to-id remap, and GetLambdaExpression conditions
 
       - **AutoComplete**

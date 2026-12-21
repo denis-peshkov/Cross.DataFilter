@@ -5,14 +5,14 @@ public class RemapFilterTests
 {
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenMatchingRemapLabel_WhenApplyFilter_ThenReturnsMatchingIdsOnly()
+    public void GivenMatchingRemapLabel_WhenApplyFiltering_ThenReturnsMatchingIdsOnly()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "Paid-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));
@@ -20,14 +20,14 @@ public class RemapFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenMultipleMatchingRemapLabels_WhenApplyFilter_ThenReturnsAllMatchingIds()
+    public void GivenMultipleMatchingRemapLabels_WhenApplyFiltering_ThenReturnsAllMatchingIds()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "d-|-endsWith" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1, 3 }));
@@ -35,14 +35,14 @@ public class RemapFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenUnmatchedRemapLabel_WhenApplyFilter_ThenReturnsNoRows()
+    public void GivenUnmatchedRemapLabel_WhenApplyFiltering_ThenReturnsNoRows()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "Archived-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered, Is.Empty);
@@ -50,7 +50,7 @@ public class RemapFilterTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenUnknownMappedPath_WhenApplyFilter_ThenReturnsNoRows()
+    public void GivenUnknownMappedPath_WhenApplyFiltering_ThenReturnsNoRows()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
@@ -66,7 +66,7 @@ public class RemapFilterTests
         };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, remapFields);
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, remapFields);
 
         // Assert
         Assert.That(filtered, Is.Empty);

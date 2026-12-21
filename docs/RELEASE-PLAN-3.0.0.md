@@ -60,7 +60,7 @@
 | # | Суть |
 |---|---|
 | ✅ Namespace split | `Dtos`/`Handlers` → `Pagination.*`, sort types → `Sorting.*` |
-| ✅ Rule filter API | `Filtering.Rule` + `ApplyFilter` / nested / remap + Rule README |
+| ✅ Rule filter API | `Filtering.Rule` + `ApplyFiltering` / nested / remap + Rule README |
 | ✅ #M1 `_REMOVE_Pagination` | Каталог удалён из product tree (leftover 2.0.0) |
 | ✅ #L1 LICENSE badge | README badge ведёт на `LICENSE.md` (leftover 2.0.0) |
 | ✅ #H7 CollectionName full path | dismissed: контракт — полный path `_To_`, код и Rule README совпадают |
@@ -69,7 +69,7 @@
 | ✅ #H1 nuspec EF Core | per-TFM EF Core в `config.nuspec` совпадает с csproj |
 | ✅ #L1 grouped DTOs | dismissed: `GroupedAutoCompleteResult` нужен как публичный контракт |
 | ✅ #L2 Id Asc fallback | dismissed: пустой sorting → `[DefaultSort]`, иначе `Id` Asc |
-| ✅ #M1 IDataFilterService filter-only | Сервис снят; host зовёт `ApplyFilter` затем `PaginateAsync` |
+| ✅ #M1 IDataFilterService filter-only | Сервис снят; host зовёт `ApplyFiltering` затем `PaginateAsync` |
 | ✅ #M2 Rule docs | README / Rule / Pagination описывают query extensions + общий Pagination |
 | ✅ Rule filter extensions | `IDataFilterService` / `DataFilterService` сняты |
 | ✅ Remove empty AddCrossDataFilter | Пустой DI-метод и упоминания сняты |

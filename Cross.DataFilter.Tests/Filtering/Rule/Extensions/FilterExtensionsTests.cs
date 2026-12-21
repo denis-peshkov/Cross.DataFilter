@@ -29,13 +29,13 @@ public class FilterExtensionsTests
 
     [Test]
     [Category(TestCategory.INTEGRATION)]
-    public void GivenContainsRule_WhenApplyFilter_ThenReturnsMatchingRowsOnly()
+    public void GivenContainsRule_WhenApplyFiltering_ThenReturnsMatchingRowsOnly()
     {
         // Arrange
         var filter = new TestEntityFilter { Name = "Al-|-contains" };
 
         // Act
-        var filtered = _dbContext.TestEntities.AsNoTracking().ApplyFilter(filter);
+        var filtered = _dbContext.TestEntities.AsNoTracking().ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Alpha", "Alphabet" }));
@@ -53,7 +53,7 @@ public class FilterExtensionsTests
         };
 
         // Act
-        var filtered = _dbContext.TestEntities.AsNoTracking().ApplyFilter(filter);
+        var filtered = _dbContext.TestEntities.AsNoTracking().ApplyFiltering(filter);
         var result = await filtered.PaginateAsync(1, 1, sorting, CancellationToken.None);
 
         // Assert

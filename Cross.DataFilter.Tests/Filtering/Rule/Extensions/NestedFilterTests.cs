@@ -12,7 +12,7 @@ public class NestedFilterTests
         var filter = new ListOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -27,7 +27,7 @@ public class NestedFilterTests
         var filter = new ArrayOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -42,7 +42,7 @@ public class NestedFilterTests
         var filter = new ListOrderFilter { CustomerName = "Ann-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));

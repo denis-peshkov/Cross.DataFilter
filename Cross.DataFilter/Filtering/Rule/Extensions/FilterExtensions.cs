@@ -17,7 +17,7 @@ public static class FilterExtensions
     /// <param name="nestedFilter">When true, walk nested <c>_</c> paths and optional remap.</param>
     /// <param name="remapFields">Label-to-id rows used when <paramref name="nestedFilter"/> is true.</param>
     /// <returns>Filtered query without sorting or paging.</returns>
-    public static IQueryable<TEntity> ApplyFilter<TEntity, TFilter>(
+    public static IQueryable<TEntity> ApplyFiltering<TEntity, TFilter>(
         this IQueryable<TEntity> entities,
         TFilter filter,
         bool nestedFilter = false,

@@ -5,14 +5,14 @@ public class FilterRuleHelperTests
 {
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNotContainsRule_WhenApplyFilter_ThenExcludesMatchingNames()
+    public void GivenNotContainsRule_WhenApplyFiltering_ThenExcludesMatchingNames()
     {
         // Arrange
         var rows = CreateNameRows().AsQueryable();
         var filter = new NameFilter { Name = "Al-|-notContains" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Beta" }));
@@ -20,14 +20,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNotEqualRule_WhenApplyFilter_ThenExcludesMatchingName()
+    public void GivenNotEqualRule_WhenApplyFiltering_ThenExcludesMatchingName()
     {
         // Arrange
         var rows = CreateNameRows().AsQueryable();
         var filter = new NameFilter { Name = "Alpha-|-notEqual" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Beta", "Alphabet" }));
@@ -35,14 +35,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenStartsWithRule_WhenApplyFilter_ThenReturnsMatchingNames()
+    public void GivenStartsWithRule_WhenApplyFiltering_ThenReturnsMatchingNames()
     {
         // Arrange
         var rows = CreateNameRows().AsQueryable();
         var filter = new NameFilter { Name = "Al-|-startsWith" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Alpha", "Alphabet" }));
@@ -50,14 +50,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenEndsWithRule_WhenApplyFilter_ThenReturnsMatchingNames()
+    public void GivenEndsWithRule_WhenApplyFiltering_ThenReturnsMatchingNames()
     {
         // Arrange
         var rows = CreateNameRows().AsQueryable();
         var filter = new NameFilter { Name = "a-|-endsWith" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Alpha", "Beta" }));
@@ -65,14 +65,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenContainsOnNonString_WhenApplyFilter_ThenConvertsToString()
+    public void GivenContainsOnNonString_WhenApplyFiltering_ThenConvertsToString()
     {
         // Arrange
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "1-|-contains" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 10 }));
@@ -80,14 +80,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenGreaterThanRule_WhenApplyFilter_ThenReturnsGreaterIds()
+    public void GivenGreaterThanRule_WhenApplyFiltering_ThenReturnsGreaterIds()
     {
         // Arrange
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "2-|-greaterThan" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 3, 10 }));
@@ -95,14 +95,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenLessThanRule_WhenApplyFilter_ThenReturnsSmallerIds()
+    public void GivenLessThanRule_WhenApplyFiltering_ThenReturnsSmallerIds()
     {
         // Arrange
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "2-|-lessThan" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -110,14 +110,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenInRangeRule_WhenApplyFilter_ThenReturnsIdsInsideRange()
+    public void GivenInRangeRule_WhenApplyFiltering_ThenReturnsIdsInsideRange()
     {
         // Arrange
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "1_3-|-inRange" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 2, 3 }));
@@ -125,19 +125,19 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenEmptyInRangeValue_WhenApplyFilter_ThenThrows()
+    public void GivenEmptyInRangeValue_WhenApplyFiltering_ThenThrows()
     {
         // Arrange
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "-|-inRange" };
 
         // Act / Assert
-        Assert.Throws<ArgumentNullException>(() => rows.ApplyFilter(filter).ToList());
+        Assert.Throws<ArgumentNullException>(() => rows.ApplyFiltering(filter).ToList());
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenUnconvertiblePropertyType_WhenApplyFilter_ThenThrows()
+    public void GivenUnconvertiblePropertyType_WhenApplyFiltering_ThenThrows()
     {
         // Arrange
         var row = new CustomValueRow { Value = new CustomValue() };
@@ -146,12 +146,12 @@ public class FilterRuleHelperTests
 
         // Act / Assert
         Assert.That(row.Value.Code, Is.EqualTo("x"));
-        Assert.Throws<NotSupportedException>(() => rows.ApplyFilter(filter).ToList());
+        Assert.Throws<NotSupportedException>(() => rows.ApplyFiltering(filter).ToList());
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenGreaterThanOrEqualRule_WhenApplyFilter_ThenUsesGreaterThanBranch()
+    public void GivenGreaterThanOrEqualRule_WhenApplyFiltering_ThenUsesGreaterThanBranch()
     {
         // Arrange
         // "greaterThanOrEqual" contains "greaterThan", so the helper currently takes GreaterThan.
@@ -159,7 +159,7 @@ public class FilterRuleHelperTests
         var filter = new IdFilter { Id = "2-|-greaterThanOrEqual" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 3, 10 }));
@@ -167,7 +167,7 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenLessThanOrEqualRule_WhenApplyFilter_ThenUsesLessThanBranch()
+    public void GivenLessThanOrEqualRule_WhenApplyFiltering_ThenUsesLessThanBranch()
     {
         // Arrange
         // "lessThanOrEqual" contains "lessThan", so the helper currently takes LessThan.
@@ -175,7 +175,7 @@ public class FilterRuleHelperTests
         var filter = new IdFilter { Id = "2-|-lessThanOrEqual" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter);
+        var filtered = rows.ApplyFiltering(filter);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -190,7 +190,7 @@ public class FilterRuleHelperTests
         var filter = new EnumerableOrderFilter { LineSku = "SKU-1-|-equals" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true);
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
@@ -206,7 +206,7 @@ public class FilterRuleHelperTests
 
         // Act / Assert
         Assert.Throws<InvalidOperationException>(
-            () => orders.ApplyFilter(missingFilter, nestedFilter: true).ToList());
+            () => orders.ApplyFiltering(missingFilter, nestedFilter: true).ToList());
     }
 
     [Test]
@@ -222,7 +222,7 @@ public class FilterRuleHelperTests
         var filter = new NameLengthFilter { NameLength = "3-|-equals" };
 
         // Act
-        var filtered = rows.ApplyFilter(filter, nestedFilter: true);
+        var filtered = rows.ApplyFiltering(filter, nestedFilter: true);
 
         // Assert
         Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "Ann", "Bob" }));
@@ -241,7 +241,7 @@ public class FilterRuleHelperTests
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
-            () => orders.ApplyFilter(filter, nestedFilter: true).ToList());
+            () => orders.ApplyFiltering(filter, nestedFilter: true).ToList());
 
         // Assert
         Assert.That(exception!.Message, Does.Contain("no element type"));
@@ -249,14 +249,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenContainsRemap_WhenApplyFilter_ThenReturnsMatchingIds()
+    public void GivenContainsRemap_WhenApplyFiltering_ThenReturnsMatchingIds()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "ai-|-contains" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));
@@ -264,14 +264,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNotContainsRemap_WhenApplyFilter_ThenReturnsNonMatchingIds()
+    public void GivenNotContainsRemap_WhenApplyFiltering_ThenReturnsNonMatchingIds()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "ai-|-notContains" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 2, 3 }));
@@ -279,14 +279,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenNotEqualRemap_WhenApplyFilter_ThenReturnsNonMatchingIds()
+    public void GivenNotEqualRemap_WhenApplyFiltering_ThenReturnsNonMatchingIds()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "Paid-|-notEqual" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 2, 3 }));
@@ -294,14 +294,14 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenStartsWithRemap_WhenApplyFilter_ThenReturnsMatchingIds()
+    public void GivenStartsWithRemap_WhenApplyFiltering_ThenReturnsMatchingIds()
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
         var filter = new OrderFilter { StatusName = "Pa-|-startsWith" };
 
         // Act
-        var filtered = orders.ApplyFilter(filter, nestedFilter: true, CreateRemapFields());
+        var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
 
         // Assert
         Assert.That(filtered.Select(x => x.StatusId), Is.EquivalentTo(new[] { 1 }));

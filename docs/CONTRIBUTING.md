@@ -26,7 +26,7 @@ Thank you for your interest in the project.
 - paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
-- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFilter`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
+- **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFiltering`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
 
 Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filtering.Rule.*`. Shared sorting/pagination stay outside the filter engines.
 
@@ -52,7 +52,7 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 
 ### Public surface is a contract
 
-`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `ApplyFilter` extension, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
+`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `ApplyFiltering` extension, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
 
 ### Minimal diff
 
