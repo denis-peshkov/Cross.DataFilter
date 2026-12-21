@@ -1,6 +1,6 @@
 ﻿Ниже — **проблемы внутри библиотеки**, по уровню критичности. Аудит по дельте ветки относительно базовой ветки (обычно `master`).
 
-> **Версия:** `3.0.0` · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-21`
+> **Версия:** `3.0.0` (closed) · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-21`
 >
 > **Релиз (если есть):** https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0
 >
@@ -8,7 +8,7 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **67** коммита · **133** файла · **+6900 / −1228**. Open C/H/M/L пустые.
+> Дельта: `origin/master...HEAD` — **68** коммита · **133** файла · **+6931 / −1228**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
 - `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open C/H/M/L пустые.
@@ -105,4 +105,4 @@
 
 ## Приоритет фиксов
 
-Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).
+_(пусто — план `3.0.0` закрыт; открытый backlog → [`TO-DO.md`](TO-DO.md).)_
