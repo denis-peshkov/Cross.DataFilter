@@ -13,6 +13,8 @@
 ![Activity](https://img.shields.io/github/commit-activity/m/denis-peshkov/Cross.DataFilter)
 ![Activity](https://img.shields.io/github/commit-activity/y/denis-peshkov/Cross.DataFilter)
 
+![TFM](https://img.shields.io/badge/TFM-net6.0%20%7C%20net7.0%20%7C%20net8.0%20%7C%20net9.0%20%7C%20net10.0%20%7C%20net11.0-512BD4)
+
 # Cross.DataFilter
 
 A lightweight .NET library designed to simplify data filtering, sorting, and pagination in Entity Framework Core applications. The library provides a robust set of tools for handling common data access patterns with a focus on performance and extensibility.
