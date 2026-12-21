@@ -8,10 +8,11 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **58** коммитов · **120** файлов · **+6316 / −1286**. Open: C0 H0 M0 L2.
+> Дельта: `origin/master...HEAD` — **64** коммита · **122** файла · **+6401 / −1332**. Open: C0 H3 M0 L2.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M0 L2.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H3 M0 L2.
+- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H3 M0 L2.
 
 **PR:** [#4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4) (`BREAKING:` split public namespaces and add rule-based filtering).
 
@@ -22,6 +23,18 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
+
+### H11. Rule operator matches the whole protocol cell
+
+⬜ `FilterRuleHelper.BuildExpression` / `BuildRemapExpression` вызывают `Contains` по всей строке `value-|-rule`. Слово оператора в **value** (`contains-me-|-equal`) выбирает чужой оператор. Нужно брать token после `FILTER_SEPARATOR` и сравнивать точно. README уже фиксирует ловушку.
+
+### H12. Inclusive compare tokens never match
+
+⬜ `greaterThanOrEqual` содержит `greaterThan`, `lessThanOrEqual` содержит `lessThan` — inclusive ветки недостижимы (`>` / `<` вместо `>=` / `<=`). То же для `notContains` ⊂ `contains`. Тесты `GivenGreaterThanOrEqualRule_*` / `GivenLessThanOrEqualRule_*` закрепляют текущее (неверное) поведение. README: known prefix trap.
+
+### H13. Nested sort path dereferences null intermediate
+
+⬜ `SortingExtensions.SortBy` для `Customer.Name` строит `Customer.Name` через `Expression.Property` без null-guard на промежуточном reference. Null `Customer` даёт NRE / provider error; leaf-null check есть только для string leaf.
 
 ---
 
@@ -106,7 +119,10 @@
 
 ## Приоритет фиксов
 
-1. **L3** — после ship/finalize синхронизировать TO-DO «Принято» с фактическим набором CI workflows.
-2. **L4** — дописать `docs/CHANGELOG.md` секции `v2.0.1`–`v2.0.4`.
+1. **H12** — exact operator token: inclusive `*OrEqual` и `notContains`.
+2. **H11** — парсить rule после `FILTER_SEPARATOR`, не `Contains` по всей ячейке.
+3. **H13** — null-safe nested sort path.
+4. **L3** — после ship/finalize синхронизировать TO-DO «Принято» с фактическим набором CI workflows.
+5. **L4** — дописать `docs/CHANGELOG.md` секции `v2.0.1`–`v2.0.4`.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

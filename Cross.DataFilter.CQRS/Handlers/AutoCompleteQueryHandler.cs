@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Pagination.Handlers;
+﻿namespace Cross.DataFilter.CQRS.Handlers;
 
 public abstract class AutoCompleteQueryHandler<T, TFilter> : QueryHandler<T, AutoCompleteResult>
     where T : AutoCompleteQuery<TFilter>

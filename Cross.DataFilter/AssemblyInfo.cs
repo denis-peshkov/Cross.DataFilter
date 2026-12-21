@@ -1,1 +1,2 @@
-﻿[assembly: InternalsVisibleTo("Cross.DataFilter.Tests")]
+﻿[assembly: InternalsVisibleTo("Cross.DataFilter.CQRS")]
+[assembly: InternalsVisibleTo("Cross.DataFilter.Tests")]

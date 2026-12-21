@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
 public class TestEntityAutoCompleteQueryHandler : AutoCompleteQueryHandler<TestEntityAutoCompleteQuery, TestEntityFilter>
 {

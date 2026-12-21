@@ -109,8 +109,8 @@ jobs:
             -Dsonar.projectKey=Cross.DataFilter
             -Dsonar.projectName=Cross.DataFilter
             -Dsonar.cs.opencover.reportsPaths=TestResults/**/coverage.opencover.xml
-            -Dsonar.sources=Cross.DataFilter/
-            -Dsonar.tests=Cross.DataFilter.Tests/
+            -Dsonar.sources=Cross.DataFilter/,Cross.DataFilter.CQRS/
+            -Dsonar.tests=Cross.DataFilter.Tests/,Cross.DataFilter.CQRS.Tests/
             -Dsonar.qualitygate.wait=${{ env.QUALITY_GATE_WAIT }}
             -Dsonar.verbose=true
         env:
@@ -119,8 +119,74 @@ jobs:
       - name: Update nuspec dependencies
         uses: denis-peshkov/update-nuspec-action@v3
 
+      # update-nuspec syncs PackageReference only; ProjectReference Cross.DataFilter
+      # must be restored with the same GitVersion as this build.
+      - name: Stamp Cross.DataFilter.CQRS dependency on Cross.DataFilter
+        env:
+          PACKAGE_VERSION: ${{ env.semVer }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          ns = "http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"
+          ET.register_namespace("", ns)
+          path = Path("Cross.DataFilter.CQRS/config.nuspec")
+          tree = ET.parse(path)
+          root = tree.getroot()
+          version = os.environ["PACKAGE_VERSION"]
+
+          def q(tag):
+              return f"{{{ns}}}{tag}"
+
+          dependencies = root.find(f".//{q('dependencies')}")
+          if dependencies is None:
+              raise SystemExit("Cross.DataFilter.CQRS/config.nuspec has no dependencies element")
+
+          groups = dependencies.findall(q("group"))
+          if not groups:
+              raise SystemExit("Cross.DataFilter.CQRS/config.nuspec has no dependency groups")
+
+          for group in groups:
+              found = None
+              insert_at = 0
+              for index, child in enumerate(list(group)):
+                  if child.tag != q("dependency"):
+                      continue
+                  if child.get("id") == "Cross.DataFilter":
+                      found = child
+                      break
+                  if child.get("id") == "Cross.CQRS":
+                      insert_at = index + 1
+              if found is None:
+                  found = ET.Element(q("dependency"))
+                  found.set("id", "Cross.DataFilter")
+                  group.insert(insert_at, found)
+              found.set("version", version)
+
+          def indent(element, level=0):
+              spacer = "\n" + ("  " * level)
+              last_child = None
+              if len(element):
+                  if not element.text or not element.text.strip():
+                      element.text = spacer + "  "
+                  for child in element:
+                      indent(child, level + 1)
+                      last_child = child
+                  if last_child is not None and (not last_child.tail or not last_child.tail.strip()):
+                      last_child.tail = spacer
+              if level and (not element.tail or not element.tail.strip()):
+                  element.tail = spacer
+
+          indent(root)
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
+
       - name: Nuget Pack
-        run: nuget pack Cross.DataFilter/config.nuspec -Symbols -Version ${{ env.semVer }}
+        run: |
+          nuget pack Cross.DataFilter/config.nuspec -Symbols -Version ${{ env.semVer }}
+          nuget pack Cross.DataFilter.CQRS/config.nuspec -Symbols -Version ${{ env.semVer }}
 
       # Git tags: only stable SemVer on master (release/hotfix without auto v* tag).
       # Idempotent on rerun: accept existing tag only when it points at this commit; never overwrite.
@@ -180,4 +246,6 @@ jobs:
           startsWith(github.ref, 'refs/heads/release/') ||
           startsWith(github.ref, 'refs/heads/hotfix/') ||
           github.ref == 'refs/heads/dev'
-        run: nuget push **/Cross.DataFilter.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate
+        run: |
+          nuget push **/Cross.DataFilter.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate
+          nuget push **/Cross.DataFilter.CQRS.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate

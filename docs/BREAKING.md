@@ -21,7 +21,7 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
 | DTOs | `Cross.DataFilter.Dtos` | `Cross.DataFilter.Pagination.Dtos` (`SortingDto` → `Cross.DataFilter.Sorting.Dtos`) |
-| Query handlers | `Cross.DataFilter.Handlers` | `Cross.DataFilter.Pagination.Handlers` |
+| Query handlers / query bases / validators | `Cross.DataFilter.Handlers` | `Cross.DataFilter.CQRS` (package `Cross.DataFilter.CQRS`) |
 | Pagination extensions | `Cross.DataFilter.Extensions` (`PaginatedExtensions`) | `Cross.DataFilter.Pagination.Extensions` |
 | Sort attributes / enums / sorting | `Cross.DataFilter.Attributes` / `.Enums` / `.Extensions` (`OrderingExtension`, `ApplyOrdering`) | `Cross.DataFilter.Sorting.Attributes` / `.Enums` / `.Extensions` (`SortingExtensions`, `ApplySorting`) |
 | Host setup | README `services.AddCrossDataFilter()` | query extensions (`ApplyFiltering`, `PaginateAsync`, `ApplySorting`) |
@@ -67,7 +67,17 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | Grid query base | `PaginatedItemsQuery<TResult>` / `PaginatedItemsQuery<TFilter, TResult>` | `PaginatedQuery<TResult>` / `PaginatedQuery<TFilter, TResult>` |
 | Paging validator | `PaginatedItemsQueryValidator` | `PaginatedQueryValidator` |
 
-**Action:** inherit host grid queries from `PaginatedQuery<TFilter, TResult>` (or `PaginatedQuery<TResult>`). Register `PaginatedQueryValidator` where the old validator type was used.
+**Action:** inherit host grid queries from `PaginatedQuery<TFilter, TResult>` (or `PaginatedQuery<TResult>`) in `Cross.DataFilter.CQRS`. Register `PaginatedQueryValidator` where the old validator type was used.
+
+### Cross.CQRS package split
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| `Cross.DataFilter` NuGet dependency | `Cross.CQRS` **10.1.3** / **12.0.0** | none; EF Core per TFM only |
+| Query bases, validators, `AutoCompleteQueryHandler` | same `Cross.DataFilter` package | NuGet `Cross.DataFilter.CQRS` |
+| Host Cross.CQRS version | via `Cross.DataFilter` | via `Cross.DataFilter.CQRS` (**12.0.0**) |
+
+**Action:** Cross.CQRS hosts install `Cross.DataFilter.CQRS` together with `Cross.DataFilter`. Hosts that only call `ApplyFiltering` / `ApplySorting` / `PaginateAsync` keep `Cross.DataFilter` and do not need Cross.CQRS.
 
 ### EF Core package
 

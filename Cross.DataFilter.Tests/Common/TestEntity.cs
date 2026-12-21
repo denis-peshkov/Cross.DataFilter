@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.Tests.Common;
 
 public class TestEntity
 {

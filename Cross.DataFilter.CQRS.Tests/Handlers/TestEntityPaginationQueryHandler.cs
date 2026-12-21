@@ -1,7 +1,4 @@
-﻿using Cross.DataFilter.Pagination.Dtos;
-using Cross.DataFilter.Pagination.Extensions;
-
-namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
 public class TestEntityPaginationQueryHandler : QueryHandler<TestEntityPaginationQuery, PaginatedResult<TestEntity>>
 {
@@ -20,12 +17,12 @@ public class TestEntityPaginationQueryHandler : QueryHandler<TestEntityPaginatio
 
         if (query.Filter?.Id != null)
         {
-            testEntities = testEntities.Where(x => x.Id == query.Filter.Id);
+            testEntities = Queryable.Where(testEntities, x => x.Id == query.Filter.Id);
         }
 
         if (query.Filter?.Name != null)
         {
-            testEntities = testEntities.Where(x => x.Name == query.Filter.Name);
+            testEntities = Queryable.Where(testEntities, x => x.Name == query.Filter.Name);
         }
 
         var roleItemDtos = await testEntities

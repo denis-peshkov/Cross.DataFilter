@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Pagination.Handlers;
+﻿namespace Cross.DataFilter.CQRS.Handlers;
 
 public abstract record PaginatedQuery<TResult> : Query<PaginatedResult<TResult>>, IHasPaging
     where TResult : class

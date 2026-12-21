@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
 [TestFixture]
 public class PaginationValidatorTests

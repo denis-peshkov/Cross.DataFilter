@@ -19,6 +19,8 @@
 
 A lightweight .NET library designed to simplify data filtering, sorting, and pagination in Entity Framework Core applications. The library provides a robust set of tools for handling common data access patterns with a focus on performance and extensibility.
 
+Cross.CQRS query bases, validators, and the autocomplete handler ship in [`Cross.DataFilter.CQRS`](Cross.DataFilter.CQRS/README.md).
+
 Main Features:
 
 - **Advanced Pagination**
@@ -33,15 +35,13 @@ Main Features:
     - Support for complex object sorting
 
 - **AutoComplete Support**
-    - Ready-to-use autocomplete query handlers
+    - Autocomplete result contracts and grouped DTOs
     - Built-in pagination for large datasets
-    - Configurable ordering
-    - Support for grouped results
+    - Query bases and the default handler live in Cross.DataFilter.CQRS
 
 - **Flexible Architecture**
-    - CQRS-friendly design
-    - Integration with MediatR
-    - Extensible query handlers
+    - Query extensions on IQueryable
+    - Cross.CQRS / MediatR hosts use Cross.DataFilter.CQRS
     - Support for custom filtering logic
 
 The library is particularly useful for building modern web applications that require efficient data handling with minimal boilerplate code.
@@ -50,16 +50,19 @@ The library is particularly useful for building modern web applications that req
 
 https://www.nuget.org/packages/Cross.DataFilter
 
+https://www.nuget.org/packages/Cross.DataFilter.CQRS
+
 ## Installation
 
 Clone repository or Install Nuget Package
 ```
 Install-Package Cross.DataFilter
+Install-Package Cross.DataFilter.CQRS
 ```
 
 ## Filtering models
 
-Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `PaginatedQuery`) live outside the filter engines.
+Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `IHasPaging`) live outside the filter engines. Cross.CQRS query envelopes (`PaginatedQuery`) live in Cross.DataFilter.CQRS.
 
 | Model | Location | Who applies filter |
 |---|---|---|
@@ -78,7 +81,7 @@ public sealed record MyPaginatedQuery : PaginatedQuery<MyFilter, MyEntity>
 }
 ```
 
-In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filtering/Explicit/README.md`](Cross.DataFilter/Filtering/Explicit/README.md)).
+`PaginatedQuery` is in Cross.DataFilter.CQRS. In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filtering/Explicit/README.md`](Cross.DataFilter/Filtering/Explicit/README.md)).
 
 ### AutoComplete Implementation
 
@@ -90,7 +93,7 @@ public sealed record MyAutoCompleteQuery : AutoCompleteQuery<MyFilter>
 }
 ```
 
-Paging, `IHasPaging`, and the autocomplete handler: [`Pagination/README.md`](Cross.DataFilter/Pagination/README.md).
+Paging and `IHasPaging`: [`Pagination/README.md`](Cross.DataFilter/Pagination/README.md). Query bases and the autocomplete handler: [`Cross.DataFilter.CQRS/README.md`](Cross.DataFilter.CQRS/README.md).
 
 ### Rule filter (optional)
 

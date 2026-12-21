@@ -9,6 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
+- Moved query bases, validators, and `AutoCompleteQueryHandler` to NuGet `Cross.DataFilter.CQRS` (`Cross.DataFilter.CQRS` namespace). `Cross.DataFilter` no longer depends on Cross.CQRS.
 - Renamed `OrderingExtension` / `ApplyOrdering` to `SortingExtensions` / `ApplySorting`.
 - Renamed `[Sort]` to `[DefaultSort]`, `SortingDto.SortColumnName` to `SortPropertyName`, and `[SortBy].Names` to `PropertyNames`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
@@ -39,13 +40,13 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ### Tests
 
-- Tests now mirror library folders (`Filtering`, `Pagination`, `Sorting`) and target the same TFMs as the library.
+- Tests now live in `Cross.DataFilter.Tests` and `Cross.DataFilter.CQRS.Tests`, mirror library folders, and target the same TFMs as the libraries.
 - Added coverage for rule operators, collection/field helpers, condition filters, nested paths, remaps, sorting fallbacks, paging overflow, and independent page/pageSize validation.
 
 ### Documentation
 
 - README and consumer docs: Apache-2.0 license, CONTRIBUTING moved to `docs/`.
-- Added Rule / Explicit / Pagination guides and `docs/BREAKING.md` section for the namespace split, sorting names, TFMs, and license.
+- Added Rule / Explicit / Pagination / Cross.DataFilter.CQRS guides and `docs/BREAKING.md` section for the namespace split, CQRS package, sorting names, TFMs, and license.
 
 ### Repository tooling
 

@@ -25,7 +25,7 @@ Closes: #0000
 
 - [ ] New or updated tests cover the changed behavior
 - [ ] `dotnet build Cross.DataFilter.slnx` — green locally
-- [ ] `dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj` — green locally
+- [ ] `dotnet test Cross.DataFilter.slnx` — green locally
 
 ---
 

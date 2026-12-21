@@ -14,6 +14,7 @@ Thank you for your interest in the project.
 - Breaking changes: [`docs/BREAKING.md`](BREAKING.md)
 - Open backlog: [`docs/TO-DO.md`](TO-DO.md)
 - Sibling core library: [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS)
+- CQRS query package: [`Cross.DataFilter.CQRS`](../Cross.DataFilter.CQRS/README.md)
 - Filter guides: [`Filtering/Explicit`](../Cross.DataFilter/Filtering/Explicit/README.md), [`Filtering/Rule`](../Cross.DataFilter/Filtering/Rule/README.md)
 - Pagination / autocomplete: [`Pagination`](../Cross.DataFilter/Pagination/README.md)
 
@@ -21,16 +22,16 @@ Thank you for your interest in the project.
 
 ## What is Cross.DataFilter?
 
-**Cross.DataFilter** is a NuGet library for [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS) + EF Core hosts:
+**Cross.DataFilter** is a NuGet library for EF Core hosts. **Cross.DataFilter.CQRS** adds [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS) query bases:
 
-- paginated queries (`PaginatedQuery*`, `PaginatedResult`) and `PaginateAsync`;
-- autocomplete queries (`AutoCompleteQuery*`, result DTOs);
+- paginated queries (`PaginatedQuery*` in Cross.DataFilter.CQRS, `PaginatedResult`) and `PaginateAsync`;
+- autocomplete queries (`AutoCompleteQuery*` in Cross.DataFilter.CQRS, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
 - **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFiltering`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
 
-Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filtering.Rule.*`. Shared sorting/pagination stay outside the filter engines.
+Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filtering.Rule.*`, `Cross.DataFilter.CQRS`. Shared sorting/pagination stay outside the filter engines.
 
-Supported TFMs: **net6.0**, **net7.0**, **net8.0**, **net9.0**, **net10.0**, **net11.0**. Package dependencies include Cross.CQRS **12.0.0** and EF Core matching the TFM major (**6.0.36** / **7.0.20** / **8.0.31** / **9.0.23** / **10.0.16** / **11.0.1**).
+Supported TFMs: **net6.0**, **net7.0**, **net8.0**, **net9.0**, **net10.0**, **net11.0**. `Cross.DataFilter` depends on EF Core matching the TFM major (**6.0.36** / **7.0.20** / **8.0.31** / **9.0.23** / **10.0.16** / **11.0.1**). `Cross.DataFilter.CQRS` also depends on Cross.CQRS **12.0.0** and the same `Cross.DataFilter` version.
 
 Consumers send queries through MediatR (`IMediator` / `ISender`) after registering Cross.CQRS in the host.
 
@@ -73,8 +74,10 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 ### In scope
 
 - `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filtering/Explicit`, `Filtering/Rule`);
-- `Cross.DataFilter.Tests/` — unit / integration tests;
-- `README.md`, filter READMEs, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`;
+- `Cross.DataFilter.CQRS/` — Cross.CQRS query bases, validators, autocomplete handler;
+- `Cross.DataFilter.Tests/` — unit / integration tests for `Cross.DataFilter`;
+- `Cross.DataFilter.CQRS.Tests/` — unit / integration tests for `Cross.DataFilter.CQRS`;
+- `README.md`, filter READMEs, CQRS README, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`, `Cross.DataFilter.CQRS/config.nuspec`;
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
 
 ### Out of scope (without maintainer discussion)
@@ -213,13 +216,13 @@ After approval — merge into `dev`. Release to `master` and NuGet publish is a 
 
 ```bash
 dotnet build Cross.DataFilter.slnx
-dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj
+dotnet test Cross.DataFilter.slnx
 ```
 
 With coverage (OpenCover), as in CI:
 
 ```bash
-dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
+dotnet test Cross.DataFilter.slnx \
   --collect:"XPlat Code Coverage" \
   --results-directory ./TestResults \
   -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
@@ -230,7 +233,7 @@ dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
 - [ ] Tests added/updated for changed behavior (`Given[X]_When[Y]_Then[Z]`; no `Async` suffix on the test name)
 - [ ] `dotnet build` / `dotnet test` — green locally
 - [ ] No secrets in code or test data
-- [ ] README / filter READMEs / `docs/BREAKING.md` / `Cross.DataFilter/config.nuspec` updated when the public surface or packaging changes
+- [ ] README / filter READMEs / CQRS README / `docs/BREAKING.md` / package `config.nuspec` files updated when the public surface or packaging changes
 
 ---
 
@@ -241,7 +244,7 @@ dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
 | Public API / host usage | `README.md`; Explicit / Rule guides under `Cross.DataFilter/Filtering/` |
 | Breaking change for consumers | `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` = link, no duplicate list) |
 | Released behavior | **`docs/CHANGELOG.md` (maintainers, on release work)** and short `config.nuspec` `releaseNotes` (+ link to BREAKING) |
-| Packaging / dependencies | `Cross.DataFilter/config.nuspec` |
+| Packaging / dependencies | `Cross.DataFilter/config.nuspec`, `Cross.DataFilter.CQRS/config.nuspec` |
 | Release readiness | `docs/RELEASE-PLAN-*.md` |
 | Deferred findings | `docs/TO-DO.md` |
 

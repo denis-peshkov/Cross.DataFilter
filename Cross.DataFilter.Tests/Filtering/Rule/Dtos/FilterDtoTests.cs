@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.Tests.Filtering.Rule.Dtos;
 
 [TestFixture]
 public class FilterDtoTests

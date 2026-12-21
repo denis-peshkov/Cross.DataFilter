@@ -17,7 +17,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 ```text
 Grid filter panel
   → JSON body / query string
-  → PaginatedQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
+  → PaginatedQuery<TFilter, TResult>  (page, pageSize, sorting, filter; Cross.DataFilter.CQRS)
   → handler: source.ApplyFiltering(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
 ```
@@ -55,7 +55,7 @@ Response shape:
 
 ## DTOs
 
-### Query envelope — `PaginatedQuery<TFilter, TResult>`
+### Query envelope — `PaginatedQuery<TFilter, TResult>` (Cross.DataFilter.CQRS)
 
 | Field | Type | Role |
 |---|---|---|

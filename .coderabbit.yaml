@@ -50,9 +50,11 @@ reviews:
       instructions: |
         Prefer findings on TargetFrameworks (this library is net6.0–net11.0):
         TargetFrameworks / lib groups / dependency groups must stay aligned
-        between Cross.DataFilter.csproj and config.nuspec (Cross.CQRS,
-        Entity Framework Core per TFM). Flag missing LICENSE.md
-        or stale releaseNotes links to CHANGELOG / BREAKING.
+        between Cross.DataFilter.csproj / Cross.DataFilter.CQRS.csproj
+        and the matching config.nuspec (Cross.CQRS on the CQRS package,
+        Cross.DataFilter on Cross.DataFilter.CQRS, Entity Framework Core
+        per TFM). Flag missing LICENSE.md or stale releaseNotes links
+        to CHANGELOG / BREAKING.
     - path: "**/*Tests*/**"
       instructions: |
         Do not require docstrings or XML documentation on tests. Prefer

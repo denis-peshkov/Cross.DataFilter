@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.Tests.Sorting.Extensions;
 
 [TestFixture]
 public class SortingExtensionsTests

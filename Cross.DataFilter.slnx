@@ -9,6 +9,8 @@
     <File Path="LICENSE.md" />
     <File Path="README.md" />
   </Folder>
+  <Project Path="Cross.DataFilter.CQRS.Tests/Cross.DataFilter.CQRS.Tests.csproj" />
+  <Project Path="Cross.DataFilter.CQRS/Cross.DataFilter.CQRS.csproj" />
   <Project Path="Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj" />
   <Project Path="Cross.DataFilter/Cross.DataFilter.csproj" />
 </Solution>

@@ -1,7 +1,4 @@
-﻿using Cross.DataFilter.Pagination.Handlers;
-using Cross.DataFilter.Sorting.Dtos;
-
-namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
 public sealed record TestEntityPaginationQuery : PaginatedQuery<TestEntityFilter, TestEntity>
 {

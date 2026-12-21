@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
 public sealed record TestEntityAutoCompleteQuery : AutoCompleteQuery<TestEntityFilter>
 {
@@ -41,7 +41,7 @@ public class AutoCompleteQueryTests
         var result = await handler.Handle(query, CancellationToken.None);
 
         // Assert
-        Assert.That(result.Data.Select(x => x.Name), Is.EqualTo(new[] { "Test 1", "Test 2" }));
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Test 1", "Test 2" }));
         Assert.That(result.HasMore, Is.True);
     }
 
@@ -79,7 +79,7 @@ public class AutoCompleteQueryTests
         var result = await handler.Handle(query, CancellationToken.None);
 
         // Assert
-        Assert.That(result.Data.Select(x => x.Name), Is.EqualTo(new[] { "Test 1", "Test 2", "Test 3", "Test 4", "Test 5" }));
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Test 1", "Test 2", "Test 3", "Test 4", "Test 5" }));
         Assert.That(result.HasMore, Is.False);
     }
 
@@ -117,7 +117,7 @@ public class AutoCompleteQueryTests
         var result = await handler.Handle(query, CancellationToken.None);
 
         // Assert
-        Assert.That(result.Data.Select(x => x.Name), Is.EqualTo(new[] { "Test 3", "Test 4" }));
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Test 3", "Test 4" }));
         Assert.That(result.HasMore, Is.True);
     }
 
@@ -136,7 +136,7 @@ public class AutoCompleteQueryTests
         var result = await handler.Handle(query, CancellationToken.None);
 
         // Assert
-        Assert.That(result.Data.Select(x => x.Name), Is.EqualTo(new[] { "Test 5" }));
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Test 5" }));
         Assert.That(result.HasMore, Is.False);
     }
 
@@ -177,7 +177,7 @@ public class AutoCompleteQueryTests
         var result = await handler.Handle(query, CancellationToken.None);
 
         // Assert
-        Assert.That(result.Data.Select(x => x.Name), Is.EqualTo(new[] { "Zed", "Ann", "Mia" }));
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Zed", "Ann", "Mia" }));
         Assert.That(result.HasMore, Is.False);
     }
 

@@ -1,5 +1,5 @@
 ﻿name: Bug report
-description: Reproducible defect in Cross.DataFilter (filtering, pagination, sorting, autocomplete, validators).
+description: Reproducible defect in Cross.DataFilter or Cross.DataFilter.CQRS (filtering, pagination, sorting, autocomplete, validators).
 labels:
   - bug
 body:
@@ -130,6 +130,6 @@ body:
         - DTOs / result shapes
         - Packaging / nuspec / multi-targeting
         - Documentation
-        - Cross.CQRS dependency / MediatR host
+        - Cross.DataFilter.CQRS / Cross.CQRS / MediatR host
     validations:
       required: true

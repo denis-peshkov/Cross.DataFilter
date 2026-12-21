@@ -17,12 +17,12 @@
       Breaking: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/BREAKING.md
     </releaseNotes>
     <description>
-      Cross.DataFilter is a NuGet library for Cross.CQRS and Entity Framework Core hosts. It adds pagination, attribute-driven sorting, autocomplete, and two filter models on IQueryable.
+      Cross.DataFilter is a NuGet library for Entity Framework Core hosts. It adds pagination, attribute-driven sorting, autocomplete result contracts, and two filter models on IQueryable.
 
       Main Features:
 
       - **Pagination**
-        - PaginatedQuery / PaginatedResult and PaginateAsync
+        - IHasPaging / PaginatedResult and PaginateAsync
         - IQueryable and IEnumerable sources
         - Page starts at 1; page size and total count
 
@@ -38,38 +38,33 @@
         - Nested paths, label-to-id remap, and GetLambdaExpression conditions
 
       - **AutoComplete**
-        - AutoCompleteQuery handlers with shared paging
+        - AutoCompleteResult and NamedDto
         - Grouped autocomplete result DTOs
 
       - **Architecture**
-        - Cross.CQRS / MediatR query handlers
+        - Query extensions on IQueryable
         - Filter, then sort and page with shared query extensions
+        - Cross.CQRS query bases ship in Cross.DataFilter.CQRS
         - Target frameworks: net6.0, net7.0, net8.0, net9.0, net10.0, net11.0
     </description>
-    <tags>autocomplete filtering sorting pagination csharp netcore net6.0 net7.0 net8.0 net9.0 net10.0 net11.0 ef-core cqrs mediatr applyfilter multi-sort nested-path</tags>
+    <tags>autocomplete filtering sorting pagination csharp netcore net6.0 net7.0 net8.0 net9.0 net10.0 net11.0 ef-core applyfilter multi-sort nested-path</tags>
     <dependencies>
       <group targetFramework="net6.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="6.0.36" />
       </group>
       <group targetFramework="net7.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="7.0.20" />
       </group>
       <group targetFramework="net8.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="8.0.31" />
       </group>
       <group targetFramework="net9.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="9.0.23" />
       </group>
       <group targetFramework="net10.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="10.0.16" />
       </group>
       <group targetFramework="net11.0">
-        <dependency id="Cross.CQRS" version="12.0.0" />
         <dependency id="Microsoft.EntityFrameworkCore" version="11.0.1" />
       </group>
     </dependencies>

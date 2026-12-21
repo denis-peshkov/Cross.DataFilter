@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Pagination.Handlers;
+﻿namespace Cross.DataFilter.CQRS.Handlers;
 
 public class AutoCompleteQueryValidator : AbstractValidator<IHasPaging>
 {

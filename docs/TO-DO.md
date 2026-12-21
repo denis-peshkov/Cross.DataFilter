@@ -33,8 +33,8 @@
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI в этом репозитории сейчас — только `.github/workflows/dotnet.yml` (branch-policy / back-merge workflows пока нет).
 - Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).
-- Query base types — `abstract record` (`PaginatedQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records.
-- Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) — осознанный breaking; миграция в `docs/BREAKING.md`.
+- Query base types — `abstract record` (`PaginatedQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records; they ship in `Cross.DataFilter.CQRS`.
+- Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) и пакет `Cross.DataFilter.CQRS` — осознанный breaking; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
 - Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.

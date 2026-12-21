@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Tests;
+﻿namespace Cross.DataFilter.Tests.Pagination.Helpers;
 
 [TestFixture]
 public class PagingHelperTests
