@@ -171,13 +171,18 @@ public static class SortingExtensions
         Expression exp = par;
         foreach (var name in props)
         {
-            prop = exp.Type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            var parent = exp;
+            prop = parent.Type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (prop == null)
             {
-                throw new NotSupportedException($"Sorting not possible by {propName}: property '{name}' was not found on '{exp.Type.Name}'.");
+                throw new NotSupportedException($"Sorting not possible by {propName}: property '{name}' was not found on '{parent.Type.Name}'.");
             }
 
-            exp = Expression.Property(exp, prop);
+            var member = Expression.Property(parent, prop);
+            // Skip the root entity; a missing navigation must not dereference the next segment.
+            exp = parent != par && CanBeNull(parent.Type)
+                ? MakeNullSafeMemberAccess(parent, member)
+                : member;
         }
 
         if (prop != null)
@@ -195,11 +200,11 @@ public static class SortingExtensions
                 }
             }
 
-            var l = Expression.Lambda(Expression.GetFuncType(type, prop.PropertyType), exp, par);
+            var l = Expression.Lambda(Expression.GetFuncType(type, exp.Type), exp, par);
             var meth = typeof(Queryable).GetMethods()
                 .Where(m => m.Name == operationName)
                 .First();
-            if (meth.MakeGenericMethod(type, prop.PropertyType)
+            if (meth.MakeGenericMethod(type, exp.Type)
                     .Invoke(null, new object[] { source, l }) is IOrderedQueryable<TSource> res)
             {
                 return res;
@@ -207,5 +212,25 @@ public static class SortingExtensions
         }
 
         throw new NotSupportedException($"Sorting not possible by {propName}");
+    }
+
+    private static bool CanBeNull(Type type)
+        => !type.IsValueType || Nullable.GetUnderlyingType(type) != null;
+
+    private static Expression MakeNullSafeMemberAccess(Expression parent, Expression member)
+    {
+        var memberType = member.Type;
+        var memberValue = member;
+        // Value-type leaves cannot carry a missing navigation unless lifted to Nullable<T>.
+        if (memberType.IsValueType && Nullable.GetUnderlyingType(memberType) == null)
+        {
+            memberType = typeof(Nullable<>).MakeGenericType(memberType);
+            memberValue = Expression.Convert(member, memberType);
+        }
+
+        return Expression.Condition(
+            Expression.Equal(parent, Expression.Constant(null, parent.Type)),
+            Expression.Constant(null, memberType),
+            memberValue);
     }
 }

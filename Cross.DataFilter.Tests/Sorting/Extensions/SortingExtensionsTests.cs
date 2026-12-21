@@ -144,6 +144,111 @@ public class SortingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
+    public void GivenNullNestedNavigation_WhenApplySorting_ThenDoesNotThrowAndKeepsAllRows()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new NestedSortRow
+            {
+                Id = 1,
+                Customer = new NestedCustomer { Name = "Zed" }
+            },
+            new NestedSortRow
+            {
+                Id = 2,
+                Customer = null
+            },
+            new NestedSortRow
+            {
+                Id = 3,
+                Customer = new NestedCustomer { Name = "Ann" }
+            }
+        };
+        var sorting = new[]
+        {
+            new SortingDto { SortPropertyName = "Customer.Name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplySorting(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered, Has.Count.EqualTo(3));
+        Assert.That(ordered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 2, 3 }));
+        Assert.That(
+            ordered.Where(x => x.Customer != null).Select(x => x.Customer!.Name),
+            Is.EqualTo(new[] { "Ann", "Zed" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNullNestedNavigation_WhenSortingNestedClass_ThenDoesNotThrowAndKeepsAllRows()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new NestedSortRow
+            {
+                Id = 1,
+                Customer = new NestedCustomer { Name = "Zed" }
+            },
+            new NestedSortRow
+            {
+                Id = 2,
+                Customer = null
+            },
+            new NestedSortRow
+            {
+                Id = 3,
+                Customer = new NestedCustomer { Name = "Ann" }
+            }
+        };
+        var sorting = new[]
+        {
+            new SortingDto { SortPropertyName = "Customer", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplySorting(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered, Has.Count.EqualTo(3));
+        Assert.That(ordered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 2, 3 }));
+        Assert.That(
+            ordered.Where(x => x.Customer != null).Select(x => x.Customer!.Name),
+            Is.EqualTo(new[] { "Ann", "Zed" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNullNestedNavigation_WhenSortingValueTypeLeaf_ThenDoesNotThrowAndKeepsAllRows()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new NestedScoreRow { Id = 1, Customer = new NestedScoreCustomer { Score = 30 } },
+            new NestedScoreRow { Id = 2, Customer = null },
+            new NestedScoreRow { Id = 3, Customer = new NestedScoreCustomer { Score = 10 } }
+        };
+        var sorting = new[]
+        {
+            new SortingDto { SortPropertyName = "Customer.Score", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplySorting(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered, Has.Count.EqualTo(3));
+        Assert.That(ordered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 2, 3 }));
+        Assert.That(
+            ordered.Where(x => x.Customer != null).Select(x => x.Customer!.Score),
+            Is.EqualTo(new[] { 10, 30 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
     public void GivenUnknownNestedSortSegment_WhenApplySorting_ThenThrows()
     {
         // Arrange
@@ -482,6 +587,18 @@ public class SortingExtensionsTests
         [DefaultSort]
         [JsonPropertyName("fullName")]
         public string? Name { get; set; }
+    }
+
+    private sealed class NestedScoreRow
+    {
+        public int Id { get; set; }
+
+        public NestedScoreCustomer? Customer { get; set; }
+    }
+
+    private sealed class NestedScoreCustomer
+    {
+        public int Score { get; set; }
     }
 
     private sealed class RequiredSortRow

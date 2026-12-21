@@ -30,6 +30,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Removed commented `_REMOVE_Pagination` placeholders from the library tree.
 - `AutoCompleteQuery` implements `IHasPaging`, matching `PaginatedQuery`.
 - String sort keys stay null instead of calling `ToLower` on a missing value.
+- Nested sort paths treat a null intermediate navigation as a null key instead of throwing.
 - Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
 - `[RequiredSort]` is always appended after client/`[DefaultSort]` columns.
 - Condition `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null comparison value.

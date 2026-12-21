@@ -8,11 +8,11 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **65** коммита · **133** файла · **+6720 / −1228**. Open: C0 H1 M0 L2.
+> Дельта: `origin/master...HEAD` — **66** коммита · **133** файла · **+6761 / −1228**. Open: C0 H0 M0 L2.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H1 M0 L2.
-- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H1 M0 L2.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M0 L2.
+- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H0 M0 L2.
 
 **PR:** [#4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4) (`BREAKING:` split public namespaces and add rule-based filtering).
 
@@ -23,10 +23,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H13. Nested sort path dereferences null intermediate
-
-⬜ `SortingExtensions.SortBy` для `Customer.Name` строит `Customer.Name` через `Expression.Property` без null-guard на промежуточном reference. Null `Customer` даёт NRE / provider error; leaf-null check есть только для string leaf.
 
 ---
 
@@ -99,6 +95,7 @@
 | ✅ Tests 6 TFM | `dotnet test` Cross.DataFilter.Tests — 142 passed на каждом TFM |
 | ✅ #H11 Rule operator exact token | token после `-|-`; value не выбирает оператор |
 | ✅ #H12 Inclusive compare tokens | `greaterThanOrEqual` / `lessThanOrEqual` → `>=` / `<=` |
+| ✅ #H13 Nested sort null intermediate | null навигация → null-ключ, без NRE |
 
 ---
 
@@ -113,8 +110,7 @@
 
 ## Приоритет фиксов
 
-1. **H13** — null-safe nested sort path.
-2. **L3** — после ship/finalize синхронизировать TO-DO «Принято» с фактическим набором CI workflows.
-3. **L4** — дописать `docs/CHANGELOG.md` секции `v2.0.1`–`v2.0.4`.
+1. **L3** — после ship/finalize синхронизировать TO-DO «Принято» с фактическим набором CI workflows.
+2. **L4** — дописать `docs/CHANGELOG.md` секции `v2.0.1`–`v2.0.4`.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).
