@@ -138,7 +138,7 @@ Frontend-friendly object form of one cell. **`ApplyFiltering` does not read this
 | Field | Meaning | Example |
 |---|---|---|
 | `name` | Entity property, or nested reference path with `.` | `Name`, `Address.City` |
-| `operator` | Token or `OperatorEnum` name — depends on which API the host calls | `contains` vs `Contains` |
+| `operator` | Protocol token for `ApplyFiltering`; `OperatorEnum` name for `GetLambdaExpression`. Same operator words: `equal` / `Equal`, `contains` / `Contains`. | `contains` |
 | `value` | Raw value, **without** `-|-` | `Widget` |
 | `logicalOperator` | `And` / `Or` (only `GetLambdaExpression`) | `And` |
 
@@ -171,9 +171,9 @@ Separator: `FilterProtocol.FILTER_SEPARATOR` = `-|-`.
 | Part | Meaning | Example |
 |---|---|---|
 | `value` | Text before the **first** `-|-` | `Widget`, `10_100` |
-| `rule` | Operator token | `contains`, `equals`, `inRange` |
+| `rule` | Operator token | `contains`, `equal`, `inRange` |
 
-A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is ignored (not treated as equals).
+A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is ignored (not treated as `equal`).
 
 ### UI operator → `FilterOperators`
 
@@ -181,7 +181,7 @@ A property is applied **only** if `ToString()` contains `-|-`. Bare `Widget` is 
 |---|---|---|
 | contains | `contains` | `Acme-|-contains` |
 | notContains | `notContains` | `test-|-notContains` |
-| equals | `equals` | `42-|-equals` |
+| equal | `equal` | `42-|-equal` |
 | notEqual | `notEqual` | `0-|-notEqual` |
 | startsWith | `startsWith` | `Wid-|-startsWith` |
 | endsWith | `endsWith` | `Ltd-|-endsWith` |
@@ -207,7 +207,7 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 | `Guid` | `D` format | `3fa85f64-5717-4562-b3fc-2c963f66afa6` |
 | `DateTime` | ISO-like | `2024-01-15` or `2024-01-15T00:00:00`. Avoid `_` inside `inRange` bounds. |
 | `enum` | name or number | Converter accepts both if the type converter allows. |
-| `int?` / other `Nullable<T>` | same as `T` | Flat `equals` converts to `Nullable<T>`. |
+| `int?` / other `Nullable<T>` | same as `T` | Flat `equal` converts to `Nullable<T>`. |
 | non-string + `contains` | uses `ToString()` | `Price` `contains` `10` matches `110.00` after stringify — usually wrong; use comparison rules for numbers. |
 
 ## Handler
@@ -262,7 +262,7 @@ Without `[NestedPathMapping]`, the **filter property name** is the path (`Custom
 Two nested rules on the **same** collection are two separate `Any` calls (AND of “exists a line with …”):
 
 ```text
-Lines_Sku      = SKU-1-|-equals
+Lines_Sku      = SKU-1-|-equal
 Lines_Quantity = 5-|-greaterThan
 ```
 
@@ -294,7 +294,7 @@ IReadOnlyCollection<RemapFieldDto> remapFields =
 var filtered = source.ApplyFiltering(filter, nestedFilter: true, remapFields);
 ```
 
-Several matching labels become **OR** of `equals` on the id property. Remap runs only when `nestedFilter: true`.
+Several matching labels become **OR** of `equal` on the id property. Remap runs only when `nestedFilter: true`.
 
 ## Corner cases and tricky queries
 
@@ -305,7 +305,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | `filter` omitted / `null` | `NullReferenceException` in `ApplyFiltering`. Coalesce to `new TFilter()`. |
 | `filter: {}` | No rules; sort + page only. |
 | Property `null` or `""` | Skipped. |
-| `"Widget"` (no `-|-`) | Skipped — **not** equals. |
+| `"Widget"` (no `-|-`) | Skipped — **not** `equal`. |
 | Extra JSON fields | Ignored by the serializer / unused DTO properties. |
 | DTO property `Name` vs entity `Title` | Rule skipped (flat mode). Rename DTO property or use nested path + `[NestedPathMapping]`. |
 | Typed DTO field `int Id` with JSON `42` | `ToString()` is `"42"`, no `-|-`, skipped. Rule filters need protocol strings. |
@@ -320,7 +320,7 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 | `foo-|-unknown` | Unknown rule → throw. |
 | `-|-contains` | Empty value; `string.Contains("")` is true for every non-null string. |
 | `a-|-b-|-contains` | Value = `a`, remainder `b-|-contains` still contains `contains`. |
-| Value contains an operator word | Match runs on the **full** cell. `contains-me-|-equals` hits `contains` first, so it becomes substring search, not equals. Keep values free of `contains`, `equals`, `greaterThan`, … |
+| Value contains an operator word | Match runs on the **full** cell. `contains-me-|-equal` hits `contains` first, so it becomes substring search, not `equal`. Keep values free of `contains`, `equal`, `greaterThan`, … |
 | `10_100-|-inRange` | `>= 10 && <= 100` |
 | `10-|-inRange` | `Split('_')` has one part → `IndexOutOfRangeException`. |
 | `10_20_30-|-inRange` | Uses `[0]` and `[1]` only (`10` and `20`). |
@@ -333,11 +333,11 @@ Several matching labels become **OR** of `equals` on the id property. Remap runs
 
 | Case | Behavior |
 |---|---|
-| `equals` on `int` with `"abc"` | Converter throws. |
-| `equals` on `string` | Ordinal equality, case-sensitive. |
-| Nullable column `equals` `""` | Conversion / match depends on type; empty protocol value with a rule is still applied. |
+| `equal` on `int` with `"abc"` | Converter throws. |
+| `equal` on `string` | Ordinal equality, case-sensitive. |
+| Nullable column `equal` `""` | Conversion / match depends on type; empty protocol value with a rule is still applied. |
 | `contains` on `null` string column | EF/SQL vs in-memory differ; in-memory `NullReferenceException`. |
-| Enum `equals` `Active` | Works if the enum converter accepts the name. |
+| Enum `equal` `Active` | Works if the enum converter accepts the name. |
 | `notEqual` | `!=` after conversion. |
 
 ### Nested and remap
@@ -378,7 +378,7 @@ Options:
 // GetLambdaExpression groups: AND-set OR OR-set
 ```
 
-`OperatorEnum` names (`Equal`, `Contains`, `GreaterThan`, …) belong to `GetLambdaExpression`. `FilterOperators` tokens (`equals`, `contains`, …) belong to the string protocol. Do not mix them in one cell.
+`GetLambdaExpression` takes `OperatorEnum` (`Equal`, `Contains`, `GreaterThan`, …). The string protocol takes `FilterOperators` tokens (`equal`, `contains`, …). The words match; only casing differs. Do not put an enum name into a `-|-` cell.
 
 `GetLambdaExpression` walks dotted **reference** paths (`Address.City`). Collection paths (`Lines.Sku`) stay on `ApplyFiltering(..., nestedFilter: true)` with `_`. A missing segment throws; the filter is not skipped.
 
@@ -416,7 +416,7 @@ var q = db.Products.Where(inList);
 
 ## Implementation notes (for host authors)
 
-- Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equals` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
+- Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equal` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
 - Unknown flat property: skip. Unknown nested leaf: `InvalidOperationException`.
 - `ApplyFiltering` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 

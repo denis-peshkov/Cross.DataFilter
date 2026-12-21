@@ -9,7 +9,7 @@ public class RemapFilterTests
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
-        var filter = new OrderFilter { StatusName = "Paid-|-equals" };
+        var filter = new OrderFilter { StatusName = "Paid-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
@@ -39,7 +39,7 @@ public class RemapFilterTests
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
-        var filter = new OrderFilter { StatusName = "Archived-|-equals" };
+        var filter = new OrderFilter { StatusName = "Archived-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true, CreateRemapFields());
@@ -54,7 +54,7 @@ public class RemapFilterTests
     {
         // Arrange
         var orders = CreateOrders().AsQueryable();
-        var filter = new OrderFilter { StatusName = "Paid-|-equals" };
+        var filter = new OrderFilter { StatusName = "Paid-|-equal" };
         var remapFields = new[]
         {
             new RemapFieldDto

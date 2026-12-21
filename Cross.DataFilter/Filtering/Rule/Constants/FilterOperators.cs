@@ -6,7 +6,7 @@ public static class FilterOperators
 
     public static string NOT_CONTAINS => "notContains";
 
-    public static string EQUALS => "equals";
+    public static string EQUAL => "equal";
 
     public static string NOT_EQUAL => "notEqual";
 

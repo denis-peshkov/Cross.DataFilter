@@ -32,14 +32,14 @@ public class FilterDtoTests
         {
             LogicalOperator = "And",
             Name = "Name",
-            Operator = "equals",
+            Operator = "equal",
             Value = "Ann",
         };
 
         // Act / Assert
         Assert.That(dto.LogicalOperator, Is.EqualTo("And"));
         Assert.That(dto.Name, Is.EqualTo("Name"));
-        Assert.That(dto.Operator, Is.EqualTo("equals"));
+        Assert.That(dto.Operator, Is.EqualTo("equal"));
         Assert.That(dto.Value, Is.EqualTo("Ann"));
     }
 }

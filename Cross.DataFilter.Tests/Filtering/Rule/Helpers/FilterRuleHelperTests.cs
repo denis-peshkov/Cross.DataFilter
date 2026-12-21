@@ -142,7 +142,7 @@ public class FilterRuleHelperTests
         // Arrange
         var row = new CustomValueRow { Value = new CustomValue() };
         var rows = new[] { row }.AsQueryable();
-        var filter = new CustomValueFilter { Value = "x-|-equals" };
+        var filter = new CustomValueFilter { Value = "x-|-equal" };
 
         // Act / Assert
         Assert.That(row.Value.Code, Is.EqualTo("x"));
@@ -187,7 +187,7 @@ public class FilterRuleHelperTests
     {
         // Arrange
         var orders = CreateEnumerableOrders().AsQueryable();
-        var filter = new EnumerableOrderFilter { LineSku = "SKU-1-|-equals" };
+        var filter = new EnumerableOrderFilter { LineSku = "SKU-1-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
@@ -202,7 +202,7 @@ public class FilterRuleHelperTests
     {
         // Arrange
         var orders = CreateEnumerableOrders().AsQueryable();
-        var missingFilter = new MissingNestedFilter { LineSku = "x-|-equals" };
+        var missingFilter = new MissingNestedFilter { LineSku = "x-|-equal" };
 
         // Act / Assert
         Assert.Throws<InvalidOperationException>(
@@ -219,7 +219,7 @@ public class FilterRuleHelperTests
             new NameLengthRow { Name = "Ann" },
             new NameLengthRow { Name = "Bob" },
         }.AsQueryable();
-        var filter = new NameLengthFilter { NameLength = "3-|-equals" };
+        var filter = new NameLengthFilter { NameLength = "3-|-equal" };
 
         // Act
         var filtered = rows.ApplyFiltering(filter, nestedFilter: true);
@@ -237,7 +237,7 @@ public class FilterRuleHelperTests
         {
             new WeirdOrder { Id = 1, Lines = new WeirdBag(new Line { Sku = "SKU-1" }) },
         }.AsQueryable();
-        var filter = new WeirdOrderFilter { LineSku = "SKU-1-|-equals" };
+        var filter = new WeirdOrderFilter { LineSku = "SKU-1-|-equal" };
 
         // Act
         var exception = Assert.Throws<InvalidOperationException>(
@@ -312,6 +312,8 @@ public class FilterRuleHelperTests
     public void GivenFilterOperators_WhenReadComparisonValues_ThenReturnProtocolTokens()
     {
         // Act / Assert
+        Assert.That(FilterOperators.EQUAL, Is.EqualTo("equal"));
+        Assert.That(FilterOperators.NOT_EQUAL, Is.EqualTo("notEqual"));
         Assert.That(FilterOperators.GREATER_THAN, Is.EqualTo("greaterThan"));
         Assert.That(FilterOperators.GREATER_THAN_OR_EQUAL, Is.EqualTo("greaterThanOrEqual"));
         Assert.That(FilterOperators.LESS_THAN, Is.EqualTo("lessThan"));

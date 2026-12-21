@@ -9,7 +9,7 @@ public class NestedFilterTests
     {
         // Arrange
         var orders = CreateListOrders().AsQueryable();
-        var filter = new ListOrderFilter { LineSku = "SKU-1-|-equals" };
+        var filter = new ListOrderFilter { LineSku = "SKU-1-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
@@ -24,7 +24,7 @@ public class NestedFilterTests
     {
         // Arrange
         var orders = CreateArrayOrders().AsQueryable();
-        var filter = new ArrayOrderFilter { LineSku = "SKU-1-|-equals" };
+        var filter = new ArrayOrderFilter { LineSku = "SKU-1-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true);
@@ -39,7 +39,7 @@ public class NestedFilterTests
     {
         // Arrange
         var orders = CreateListOrders().AsQueryable();
-        var filter = new ListOrderFilter { CustomerName = "Ann-|-equals" };
+        var filter = new ListOrderFilter { CustomerName = "Ann-|-equal" };
 
         // Act
         var filtered = orders.ApplyFiltering(filter, nestedFilter: true);

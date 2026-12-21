@@ -81,7 +81,7 @@
 | ✅ #H3 breaking-gate merge-base on shallow fetch | нет merge-base → fail |
 | ✅ #H4 GetLambdaExpression dotted path | `Address.City` по сегментам |
 | ✅ #H5 remap no match | пустой remap → `Where(_ => false)` |
-| ✅ #H6 remap EQUALS OR | несколько destination id через `OrElse` |
+| ✅ #H6 remap EQUAL OR | несколько destination id через `OrElse` |
 | ✅ #H8 Sort string ToLower null-guard | null ключ остаётся null |
 | ✅ #H9 Nested sort path by segments | полный CLR path |
 | ✅ #H10 RequiredSort always appended | `[RequiredSort]` после client/`[DefaultSort]` |

@@ -60,7 +60,7 @@ public static class FilterRuleHelper
                 foreach (var propertyValueItem in propertiesValues)
                 {
                     var right = Expression.Constant(propertyValueItem, propertyValueItem.GetType());
-                    expression = BuildExpression(FilterOperators.EQUALS, propertyValueItem, left, right, expression);
+                    expression = BuildExpression(FilterOperators.EQUAL, propertyValueItem, left, right, expression);
                 }
 
                 if (expression != null)
@@ -87,7 +87,7 @@ public static class FilterRuleHelper
         {
             expression = Expression.Not(ConvertToPropertyValueType(right, left, left.Type, "Contains"));
         }
-        else if (methodName.Contains(FilterOperators.EQUALS))
+        else if (methodName.Contains(FilterOperators.EQUAL))
         {
             var rightValue = ConvertToPropertyInfoType(left.Type, value as string);
             var equalExpression = Expression.Equal(left, rightValue);
@@ -161,7 +161,7 @@ public static class FilterRuleHelper
         {
             collectionRemap = collectionRemap.Where(x => !x.SourceFieldValue.Contains(value));
         }
-        else if (condition.Contains(FilterOperators.EQUALS))
+        else if (condition.Contains(FilterOperators.EQUAL))
         {
             collectionRemap = collectionRemap.Where(x => x.SourceFieldValue.Equals(value));
         }

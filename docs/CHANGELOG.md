@@ -14,7 +14,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
 - Renamed `PaginatedItemsQuery*` to `PaginatedQuery*` and `PaginatedItemsQueryValidator` to `PaginatedQueryValidator`.
 - Added rule-based filtering under `Cross.DataFilter.Filtering.Rule.*` (`ApplyFiltering`, operators, remaps). Nested paths use `nestedFilter: true` and `[NestedPathMapping]`.
-- Structured conditions: `FilterConditionDto` and `ConditionFilterExtensions`.
+- Structured conditions: `FilterConditionDto` and `ConditionFilterExtensions`. Equality uses `equal` / `OperatorEnum.Equal`, matching `Expression.Equal`.
 - Rule filtering is query extensions only: sort and page with shared `PaginateAsync`.
 - Removed README `AddCrossDataFilter()` setup. Hosts call query extensions directly.
 - Dropped `[BindProperty]` sort aliases and the ASP.NET Core dependency (`Microsoft.AspNetCore.Mvc.Core`). Sort columns match the CLR property name and `[JsonPropertyName]`.
