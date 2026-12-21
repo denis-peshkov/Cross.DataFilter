@@ -14,7 +14,7 @@ Breaking-change details live **only** in this file. [`Cross.DataFilter/config.nu
 
 ## From 2.0.4 to 3.0.0
 
-Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0).
+Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0) ([PR #4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4)).
 
 ### Public namespaces
 
@@ -76,6 +76,15 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | ASP.NET Core dependency | NuGet `Microsoft.AspNetCore.Mvc.Core` **2.3.0** | none |
 
 **Action:** send `sortPropertyName` as the entity property name or its `[JsonPropertyName]`. If a host sorted by a `[BindProperty(Name = "...")]` alias, switch that alias to `[JsonPropertyName]` or the property name. The package no longer pulls ASP.NET Core.
+
+### License
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| `LICENSE.md` | MIT | Apache-2.0 |
+| `config.nuspec` `license` | `MIT` | `Apache-2.0` |
+
+**Action:** review Apache-2.0 terms before restoring this package. `LICENSE.md` and the published nuspec `license` expression now match.
 
 ---
 
