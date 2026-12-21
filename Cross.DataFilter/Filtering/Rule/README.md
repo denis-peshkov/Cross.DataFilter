@@ -315,18 +315,18 @@ Several matching labels become **OR** of `equal` on the id property. Remap runs 
 | Cell | Behavior |
 |---|---|
 | `Acme-|-contains` | `Name.Contains("Acme")` |
-| `Acme-|-Contains` | Token match is substring `Contains` on the **whole** cell; `FilterOperators` tokens are lowercase. `Contains` does **not** match `contains` → expression stays null → `Where` throws. Always send lowercase tokens. |
+| `Acme-|-Contains` | Operator token is compared **exactly** after `-|-`. `FilterOperators` tokens are lowercase. `Contains` does **not** match `contains` → expression stays null → `Where` throws. Always send lowercase tokens. |
 | `foo-|-` | Separator found, rule empty → null expression → throw. |
 | `foo-|-unknown` | Unknown rule → throw. |
 | `-|-contains` | Empty value; `string.Contains("")` is true for every non-null string. |
-| `a-|-b-|-contains` | Value = `a`, remainder `b-|-contains` still contains `contains`. |
-| Value contains an operator word | Match runs on the **full** cell. `contains-me-|-equal` hits `contains` first, so it becomes substring search, not `equal`. Keep values free of `contains`, `equal`, `greaterThan`, … |
+| `a-|-b-|-contains` | Value = `a` (text before the **first** `-|-`); rule token = `b-|-contains` → unknown → throw. |
+| Value contains an operator word | Only the token after `-|-` selects the operator. `contains-|-equal` is exact equality, not substring search. |
 | `10_100-|-inRange` | `>= 10 && <= 100` |
 | `10-|-inRange` | `Split('_')` has one part → `IndexOutOfRangeException`. |
 | `10_20_30-|-inRange` | Uses `[0]` and `[1]` only (`10` and `20`). |
 | Dates in range | Prefer `2024-01-01_2024-01-31-|-inRange`. Underscores inside a bound break the split. |
-| `greaterThanOrEqual` | Shorter token `greaterThan` is checked first and is a prefix → currently behaves as `>`. Same for `lessThanOrEqual` vs `lessThan`. |
-| `notContains` | `notContains` contains the substring `contains` → currently behaves as `contains`. |
+| `greaterThanOrEqual` | Inclusive `>=`. Same for `lessThanOrEqual` → `<=`. |
+| `notContains` | Excludes matching values. |
 | Nested vs flat separator | Nested mode finds `-|-` ignore-case; flat mode is ordinal. Same cell can theoretically differ; send the literal `-|-`. |
 
 ### Types and nulls
@@ -351,7 +351,7 @@ Several matching labels become **OR** of `equal` on the id property. Remap runs 
 | Remap, no label matches | Id list empty → `Where(_ => false)` → **0 rows**. |
 | Remap `MappedPath` typo | Empty lookup → same as no match → **0 rows**. |
 | Remap + `greaterThan` | Lookup matching only implements string rules (`contains`…`endsWith`). Numeric tokens do not filter the lookup list as numbers. |
-| Remap `notContains` | Same prefix bug as flat rules (`contains` wins). |
+| Remap `notContains` | Excludes lookup labels that contain the value. |
 
 ### Sorting + paging with filters
 
@@ -416,7 +416,7 @@ var q = db.Products.Where(inList);
 
 ## Implementation notes (for host authors)
 
-- Rules are chosen with `condition.Contains(token)` in a fixed order (`contains` → `notContains` → `equal` → … → `inRange`). Prefix / substring overlap is why `notContains` and `*OrEqual` currently collapse to the shorter token, and why values must not contain operator words.
+- Rules are chosen by the **exact** operator token after the first `-|-` (`contains`, `notContains`, `equal`, …, `inRange`). Remap equality may pass a bare `equal` token without a separator. Values may contain operator words.
 - Unknown flat property: skip. Unknown nested leaf: `InvalidOperationException`.
 - `ApplyFiltering` enumerates **public instance** properties of `TFilter` (`GetProperties()` default).
 

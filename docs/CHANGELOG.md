@@ -35,6 +35,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Condition `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null comparison value.
 - Nested path filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.
+- Rule operators use the exact token after `-|-`. Inclusive `greaterThanOrEqual` / `lessThanOrEqual` apply `>=` / `<=`; the value part of the cell does not select the operator.
 - `PaginatedQueryValidator` validates `page` and `pageSize` independently.
 - Package authors/copyright metadata updated.
 

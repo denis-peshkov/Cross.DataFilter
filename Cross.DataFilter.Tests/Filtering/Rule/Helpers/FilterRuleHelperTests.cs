@@ -151,10 +151,9 @@ public class FilterRuleHelperTests
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenGreaterThanOrEqualRule_WhenApplyFiltering_ThenUsesGreaterThanBranch()
+    public void GivenGreaterThanOrEqualRule_WhenApplyFiltering_ThenReturnsGreaterOrEqualIds()
     {
         // Arrange
-        // "greaterThanOrEqual" contains "greaterThan", so the helper currently takes GreaterThan.
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "2-|-greaterThanOrEqual" };
 
@@ -162,15 +161,14 @@ public class FilterRuleHelperTests
         var filtered = rows.ApplyFiltering(filter);
 
         // Assert
-        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 3, 10 }));
+        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 2, 3, 10 }));
     }
 
     [Test]
     [Category(TestCategory.UNIT)]
-    public void GivenLessThanOrEqualRule_WhenApplyFiltering_ThenUsesLessThanBranch()
+    public void GivenLessThanOrEqualRule_WhenApplyFiltering_ThenReturnsLessOrEqualIds()
     {
         // Arrange
-        // "lessThanOrEqual" contains "lessThan", so the helper currently takes LessThan.
         var rows = CreateIdRows().AsQueryable();
         var filter = new IdFilter { Id = "2-|-lessThanOrEqual" };
 
@@ -178,7 +176,43 @@ public class FilterRuleHelperTests
         var filtered = rows.ApplyFiltering(filter);
 
         // Assert
-        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1 }));
+        Assert.That(filtered.Select(x => x.Id), Is.EquivalentTo(new[] { 1, 2 }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenOperatorWordInValue_WhenApplyFiltering_ThenUsesRuleToken()
+    {
+        // Arrange
+        // The value contains "contains"; the rule token after FILTER_SEPARATOR is equal.
+        var rows = CreateNameRows().AsQueryable();
+        var filter = new NameFilter { Name = "contains-|-equal" };
+
+        // Act
+        var filtered = rows.ApplyFiltering(filter);
+
+        // Assert
+        Assert.That(filtered.Select(x => x.Name), Is.Empty);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenContainsNamedRow_WhenApplyEqualRule_ThenMatchesExactName()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new NameRow { Name = "contains" },
+            new NameRow { Name = "contains-me" },
+            new NameRow { Name = "Alpha" },
+        }.AsQueryable();
+        var filter = new NameFilter { Name = "contains-|-equal" };
+
+        // Act
+        var filtered = rows.ApplyFiltering(filter);
+
+        // Assert
+        Assert.That(filtered.Select(x => x.Name), Is.EquivalentTo(new[] { "contains" }));
     }
 
     [Test]
