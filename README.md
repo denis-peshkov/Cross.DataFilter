@@ -61,8 +61,8 @@ Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateA
 
 | Model | Location | Who applies filter |
 |---|---|---|
-| **Explicit** | [`Filters/Explicit`](Cross.DataFilter/Filters/Explicit/README.md) | Host handler (`Where` on `query.Filter`) |
-| **Rule** | [`Filters/Rule`](Cross.DataFilter/Filters/Rule/README.md) | Library (`value-|-rule` string protocol) |
+| **Explicit** | [`Filtering/Explicit`](Cross.DataFilter/Filtering/Explicit/README.md) | Host handler (`Where` on `query.Filter`) |
+| **Rule** | [`Filtering/Rule`](Cross.DataFilter/Filtering/Rule/README.md) | Library (`value-|-rule` string protocol) |
 
 ## Quick Start
 
@@ -76,7 +76,7 @@ public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
 }
 ```
 
-In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filters/Explicit/README.md`](Cross.DataFilter/Filters/Explicit/README.md)).
+In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filtering/Explicit/README.md`](Cross.DataFilter/Filtering/Explicit/README.md)).
 
 ### AutoComplete Implementation
 
@@ -103,7 +103,7 @@ var filtered = db.Entities.ApplyFilter(filter);
 var page = await filtered.PaginateAsync(page: 1, pageSize: 20, sorting, cancellationToken);
 ```
 
-Call `ApplyFilter` on the query. Details and examples: [`Filters/Rule/README.md`](Cross.DataFilter/Filters/Rule/README.md).
+Call `ApplyFilter` on the query. Details and examples: [`Filtering/Rule/README.md`](Cross.DataFilter/Filtering/Rule/README.md).
 
 ## Issues and Pull Request
 

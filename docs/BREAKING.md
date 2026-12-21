@@ -41,7 +41,7 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 | Area | Was (2.0.4) | Now (3.0.0) |
 |---|---|---|
-| Rule filtering | not in the package | `Cross.DataFilter.Filters.Rule.*` (`ApplyFilter` on `IQueryable`, operators, remaps) |
+| Rule filtering | not in the package | `Cross.DataFilter.Filtering.Rule.*` (`ApplyFilter` on `IQueryable`, operators, remaps) |
 | Rule filter call | n/a (new) | `query.ApplyFilter(filter)` then shared `PaginateAsync`. Nested / remap: `ApplyFilter(filter, nestedFilter: true, remapFields)`. |
 | Structured condition | n/a (new) | `FilterConditionDto`, `ConditionFilterExtensions.AddFilterCondition` / `GetLambdaExpression`; tuple operator field `ComparisonOperator`. |
 | Nested path mapping | n/a (new) | `[NestedPathMapping("Customer_Name")]`; path separator `FilterProtocol.NESTED_PATH_SEPARATOR` (`_`). |

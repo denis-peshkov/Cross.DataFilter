@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Constants;
+﻿namespace Cross.DataFilter.Filtering.Rule.Constants;
 
 public static class FilterProtocol
 {

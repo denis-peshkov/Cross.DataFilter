@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Helpers;
+﻿namespace Cross.DataFilter.Filtering.Rule.Helpers;
 
 public static class ExpressionHelper
 {

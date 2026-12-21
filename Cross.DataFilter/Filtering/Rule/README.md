@@ -1,6 +1,6 @@
 ﻿# Rule filter
 
-`Filters/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `ApplyFilter` reflects over the DTO and builds LINQ `Where`.
+`Filtering/Rule` is the **frontend-driven** filter engine. The grid (or form) sends operator + value per column; the host puts those into a filter DTO; `ApplyFilter` reflects over the DTO and builds LINQ `Where`.
 
 The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and paging (`page` from 1) still apply after the filter.
 

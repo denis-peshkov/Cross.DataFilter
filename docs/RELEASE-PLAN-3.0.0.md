@@ -47,8 +47,8 @@
 - Maintainer kit (`.cursor` rules/skills/triage, CONTRIBUTING) — часть репозитория, не NuGet.
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
 - TFM библиотеки и тестов: `net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`.
-- Публичные namespace split (`Pagination` / `Sorting` / `Filters.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
-- Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filters/Rule/README.md` и `FilterExtensions`).
+- Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
+- Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
 - Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 - Лицензия пакета и исходников — Apache-2.0 (`LICENSE.md` + nuspec).
@@ -60,7 +60,7 @@
 | # | Суть |
 |---|---|
 | ✅ Namespace split | `Dtos`/`Handlers` → `Pagination.*`, sort types → `Sorting.*` |
-| ✅ Rule filter API | `Filters.Rule` + `ApplyFilter` / nested / remap + Rule README |
+| ✅ Rule filter API | `Filtering.Rule` + `ApplyFilter` / nested / remap + Rule README |
 | ✅ #M1 `_REMOVE_Pagination` | Каталог удалён из product tree (leftover 2.0.0) |
 | ✅ #L1 LICENSE badge | README badge ведёт на `LICENSE.md` (leftover 2.0.0) |
 | ✅ #H7 CollectionName full path | dismissed: контракт — полный path `_To_`, код и Rule README совпадают |
@@ -98,7 +98,7 @@
 ## Что в библиотеке уже нормально
 
 - Pagination / autocomplete handlers остаются CQRS query entry-point’ами.
-- Явный filter path описан в `Filters/Explicit/README.md`; Rule — в `Filters/Rule/README.md`.
+- Явный filter path описан в `Filtering/Explicit/README.md`; Rule — в `Filtering/Rule/README.md`.
 - Pack: `Cross.DataFilter/config.nuspec` с группами net6–net11 + CI.
 - Публичные имена сортировки и rule filter совпадают с README / BREAKING.
 

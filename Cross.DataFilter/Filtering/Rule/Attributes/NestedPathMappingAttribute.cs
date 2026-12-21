@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Attributes;
+﻿namespace Cross.DataFilter.Filtering.Rule.Attributes;
 
 public class NestedPathMappingAttribute : Attribute
 {

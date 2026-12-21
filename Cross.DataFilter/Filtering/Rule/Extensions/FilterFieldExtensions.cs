@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Extensions;
+﻿namespace Cross.DataFilter.Filtering.Rule.Extensions;
 
 public static class FilterFieldExtensions
 {

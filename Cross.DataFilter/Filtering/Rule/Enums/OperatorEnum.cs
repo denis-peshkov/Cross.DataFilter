@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Enums;
+﻿namespace Cross.DataFilter.Filtering.Rule.Enums;
 
 public enum OperatorEnum
 {

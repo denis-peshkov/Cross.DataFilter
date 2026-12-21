@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Dtos;
+﻿namespace Cross.DataFilter.Filtering.Rule.Dtos;
 
 public class FilterFieldDto
 {

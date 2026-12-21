@@ -14,7 +14,7 @@ Thank you for your interest in the project.
 - Breaking changes: [`docs/BREAKING.md`](BREAKING.md)
 - Open backlog: [`docs/TO-DO.md`](TO-DO.md)
 - Sibling core library: [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS)
-- Filter guides: [`Filters/Explicit`](../Cross.DataFilter/Filters/Explicit/README.md), [`Filters/Rule`](../Cross.DataFilter/Filters/Rule/README.md)
+- Filter guides: [`Filtering/Explicit`](../Cross.DataFilter/Filtering/Explicit/README.md), [`Filtering/Rule`](../Cross.DataFilter/Filtering/Rule/README.md)
 - Pagination / autocomplete: [`Pagination`](../Cross.DataFilter/Pagination/README.md)
 
 ---
@@ -28,7 +28,7 @@ Thank you for your interest in the project.
 - attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
 - **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFilter`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
 
-Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filters.Rule.*`. Shared sorting/pagination stay outside the filter engines.
+Public namespaces after the folder split: `Cross.DataFilter.Pagination.*`, `Cross.DataFilter.Sorting.*`, `Cross.DataFilter.Filtering.Rule.*`. Shared sorting/pagination stay outside the filter engines.
 
 Supported TFMs: **net6.0**, **net7.0**, **net8.0**, **net9.0**, **net10.0**, **net11.0**. Package dependencies include Cross.CQRS **12.0.0** and EF Core matching the TFM major (**6.0.36** / **7.0.20** / **8.0.31** / **9.0.23** / **10.0.16** / **11.0.1**).
 
@@ -72,7 +72,7 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 
 ### In scope
 
-- `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filters/Explicit`, `Filters/Rule`);
+- `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filtering/Explicit`, `Filtering/Rule`);
 - `Cross.DataFilter.Tests/` — unit / integration tests;
 - `README.md`, filter READMEs, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`;
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
@@ -173,7 +173,7 @@ git checkout -b feature/short-description
 
 ### 2. Changes
 
-- Follow existing folder layout (`Pagination/`, `Sorting/`, `Filters/Explicit|Rule`, `Extensions/`, …).
+- Follow existing folder layout (`Pagination/`, `Sorting/`, `Filtering/Explicit|Rule`, `Extensions/`, …).
 - Do not touch unrelated files.
 - Breaking change → `docs/BREAKING.md` only (nuspec keeps a link, not a duplicate list).
 
@@ -238,7 +238,7 @@ dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj \
 
 | What changed | Update |
 |---|---|
-| Public API / host usage | `README.md`; Explicit / Rule guides under `Cross.DataFilter/Filters/` |
+| Public API / host usage | `README.md`; Explicit / Rule guides under `Cross.DataFilter/Filtering/` |
 | Breaking change for consumers | `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` = link, no duplicate list) |
 | Released behavior | **`docs/CHANGELOG.md` (maintainers, on release work)** and short `config.nuspec` `releaseNotes` (+ link to BREAKING) |
 | Packaging / dependencies | `Cross.DataFilter/config.nuspec` |

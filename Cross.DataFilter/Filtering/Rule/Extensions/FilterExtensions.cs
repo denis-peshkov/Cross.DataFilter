@@ -1,4 +1,4 @@
-﻿namespace Cross.DataFilter.Filters.Rule.Extensions;
+﻿namespace Cross.DataFilter.Filtering.Rule.Extensions;
 
 /// <summary>
 /// Rule-filter engine. Sorting and paging stay on shared Pagination / Sorting helpers.
