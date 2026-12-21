@@ -8,11 +8,11 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **66** коммита · **133** файла · **+6761 / −1228**. Open: C0 H0 M0 L2.
+> Дельта: `origin/master...HEAD` — **67** коммита · **133** файла · **+6900 / −1228**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M0 L2.
-- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H0 M0 L2.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open C/H/M/L пустые.
+- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open C/H/M/L пустые.
 
 **PR:** [#4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4) (`BREAKING:` split public namespaces and add rule-based filtering).
 
@@ -32,14 +32,6 @@
 
 ## Низкий (техдолг / несогласованности)
 
-### L3. TO-DO Принято устарело про CI
-
-⬜ `docs/TO-DO.md` «Принято» всё ещё пишет, что CI — только `.github/workflows/dotnet.yml`. В дереве уже есть `branch-policy.yml`, `breaking-gate.yml`, `backmerge-master-to-dev.yml`, `triage.yml`. Правка «Принято» в TO-DO — на finalize; до тех пор держать пункт здесь.
-
-### L4. CHANGELOG без секций v2.0.1–v2.0.4
-
-⬜ Опубликованы `v2.0.1`–`v2.0.4`, в `docs/CHANGELOG.md` после `v3.0.0` сразу идёт `v2.0.0`. Нужны dated-секции по GitHub Releases.
-
 ---
 
 ## Принято (осознанный trade-off)
@@ -53,6 +45,7 @@
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
 - Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 - Лицензия пакета и исходников — Apache-2.0 (`LICENSE.md` + nuspec).
+- CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
 
 ---
 
@@ -96,6 +89,8 @@
 | ✅ #H11 Rule operator exact token | token после `-|-`; value не выбирает оператор |
 | ✅ #H12 Inclusive compare tokens | `greaterThanOrEqual` / `lessThanOrEqual` → `>=` / `<=` |
 | ✅ #H13 Nested sort null intermediate | null навигация → null-ключ, без NRE |
+| ✅ #L3 TO-DO Принято CI | dismissed: TO-DO «Принято» не трогать mid-release; список CI — в «Принято» этого плана, sync на finalize |
+| ✅ #L4 CHANGELOG v2.0.1–v2.0.4 | dated-секции по GitHub Releases между `v3.0.0` и `v2.0.0` |
 
 ---
 
@@ -109,8 +104,5 @@
 ---
 
 ## Приоритет фиксов
-
-1. **L3** — после ship/finalize синхронизировать TO-DO «Принято» с фактическим набором CI workflows.
-2. **L4** — дописать `docs/CHANGELOG.md` секции `v2.0.1`–`v2.0.4`.
 
 Открытый backlog вне дельты → [`TO-DO.md`](TO-DO.md).

@@ -61,6 +61,45 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 
 ---
 
+## v2.0.4 — 28 Sep 2026
+
+### Documentation
+
+- README license badge uses `cacheSeconds=3600`.
+- CONTRIBUTING, the pull request template, and `docs/BREAKING.md` describe the MIT license. RPL and commercial-license references are removed.
+
+### Repository tooling
+
+- Removed the commercial-license contact link from the issue template.
+- `docs/TO-DO.md` records MIT as the source license.
+
+---
+
+## v2.0.3 — 28 Sep 2026
+
+### Documentation
+
+- README license badge links to `LICENSE.md`.
+
+---
+
+## v2.0.2 — 28 Sep 2026
+
+### License
+
+- `LICENSE.md` is the MIT License (was RPL 1.5 with a commercial option).
+
+---
+
+## v2.0.1 — 28 Sep 2026
+
+### Repository tooling
+
+- Added `.github/workflows/breaking-gate.yml`: a consumer-breaking PR (`BREAKING:` title and/or a `docs/BREAKING.md` diff) gets the `breaking-changes` label and stays blocked until the repository owner adds `breaking-approved`.
+- Added `breaking-changes` / `breaking-approved` labels and CONTRIBUTING notes for the gate.
+
+---
+
 ## v2.0.0 — 19 Sep 2026
 
 ### Dependencies
