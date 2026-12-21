@@ -17,7 +17,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 ```text
 Grid filter panel
   → JSON body / query string
-  → PaginatedItemsQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
+  → PaginatedQuery<TFilter, TResult>  (page, pageSize, sorting, filter)
   → handler: source.ApplyFiltering(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
 ```
@@ -55,7 +55,7 @@ Response shape:
 
 ## DTOs
 
-### Query envelope — `PaginatedItemsQuery<TFilter, TResult>`
+### Query envelope — `PaginatedQuery<TFilter, TResult>`
 
 | Field | Type | Role |
 |---|---|---|
@@ -67,7 +67,7 @@ Response shape:
 `TFilter` is **host-defined**. The library does not ship a universal filter class. Every filter property that should participate must be a **string** (or `ToString()` that yields the protocol). `int` / `DateTime` / `bool` properties stringify without `-|-` and are **silently skipped**.
 
 ```csharp
-public sealed record GetProductsQuery : PaginatedItemsQuery<ProductFilter, Product>
+public sealed record GetProductsQuery : PaginatedQuery<ProductFilter, Product>
 {
     public GetProductsQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting, ProductFilter? filter)
         : base(page, pageSize, sorting, filter) { }

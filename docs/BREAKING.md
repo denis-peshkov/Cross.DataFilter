@@ -59,6 +59,15 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 
 **Action:** replace `ApplyOrdering` with `ApplySorting`. Rename `[Sort]` to `[DefaultSort]`. Send `sortPropertyName` instead of `sortColumnName`. `[SortBy]`, `[RequiredSort]`, and `[NoSort]` stay; `[SortBy]` now exposes `PropertyNames`.
 
+### Pagination query names
+
+| Area | Was (2.0.4) | Now (3.0.0) |
+|---|---|---|
+| Grid query base | `PaginatedItemsQuery<TResult>` / `PaginatedItemsQuery<TFilter, TResult>` | `PaginatedQuery<TResult>` / `PaginatedQuery<TFilter, TResult>` |
+| Paging validator | `PaginatedItemsQueryValidator` | `PaginatedQueryValidator` |
+
+**Action:** inherit host grid queries from `PaginatedQuery<TFilter, TResult>` (or `PaginatedQuery<TResult>`). Register `PaginatedQueryValidator` where the old validator type was used.
+
 ### EF Core package
 
 | Area | Was (2.0.4) | Now (3.0.0) |

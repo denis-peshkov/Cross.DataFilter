@@ -9,7 +9,7 @@
 | `Page` | `int?` | 1-based page. |
 | `PageSize` | `int?` | Page length. |
 
-`PaginatedItemsQuery*` and `AutoCompleteQuery*` implement `IHasPaging`.
+`PaginatedQuery*` and `AutoCompleteQuery*` implement `IHasPaging`.
 
 ## Apply paging — `ApplyPaging` / `PaginateAsync`
 
@@ -33,7 +33,7 @@ return await source.PaginateAsync(
 
 Overload with `Select` projects first, then paginates the projection.
 
-## Grid query — `PaginatedItemsQuery<TFilter, TResult>`
+## Grid query — `PaginatedQuery<TFilter, TResult>`
 
 | Field | Type | Role |
 |---|---|---|
@@ -43,14 +43,14 @@ Overload with `Select` projects first, then paginates the projection.
 | `filter` | `TFilter?` | Host filter DTO. |
 
 ```csharp
-public sealed record GetProductsQuery : PaginatedItemsQuery<ProductFilter, Product>
+public sealed record GetProductsQuery : PaginatedQuery<ProductFilter, Product>
 {
     public GetProductsQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting, ProductFilter? filter)
         : base(page, pageSize, sorting, filter) { }
 }
 ```
 
-`PaginatedItemsQueryValidator` requires `page` and `pageSize` together, each in `1..int.MaxValue` when set.
+`PaginatedQueryValidator` requires `page` and `pageSize` together, each in `1..int.MaxValue` when set.
 
 Result — `PaginatedResult<T>`:
 

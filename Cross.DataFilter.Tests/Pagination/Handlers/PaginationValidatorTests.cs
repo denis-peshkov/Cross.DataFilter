@@ -8,7 +8,7 @@ public class PaginationValidatorTests
     public void GivenNullPageAndPageSize_WhenValidatePaginatedQuery_ThenSucceeds()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(null, null, null, null);
 
         // Act
@@ -23,7 +23,7 @@ public class PaginationValidatorTests
     public void GivenPageWithoutPageSize_WhenValidatePaginatedQuery_ThenFails()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(1, null, null, null);
 
         // Act
@@ -38,7 +38,7 @@ public class PaginationValidatorTests
     public void GivenPageSizeWithoutPage_WhenValidatePaginatedQuery_ThenFails()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(null, 20, null, null);
 
         // Act
@@ -53,7 +53,7 @@ public class PaginationValidatorTests
     public void GivenZeroPage_WhenValidatePaginatedQuery_ThenFails()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(0, 20, null, null);
 
         // Act
@@ -68,7 +68,7 @@ public class PaginationValidatorTests
     public void GivenZeroPageSize_WhenValidatePaginatedQuery_ThenFails()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(1, 0, null, null);
 
         // Act
@@ -83,7 +83,7 @@ public class PaginationValidatorTests
     public void GivenValidPageAndPageSize_WhenValidatePaginatedQuery_ThenSucceeds()
     {
         // Arrange
-        var validator = new PaginatedItemsQueryValidator();
+        var validator = new PaginatedQueryValidator();
         var query = new TestEntityPaginationQuery(1, 20, null, null);
 
         // Act

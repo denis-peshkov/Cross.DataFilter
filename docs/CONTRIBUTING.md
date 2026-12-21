@@ -23,7 +23,7 @@ Thank you for your interest in the project.
 
 **Cross.DataFilter** is a NuGet library for [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS) + EF Core hosts:
 
-- paginated queries (`PaginatedItemsQuery*`, `PaginatedResult`) and `PaginateAsync`;
+- paginated queries (`PaginatedQuery*`, `PaginatedResult`) and `PaginateAsync`;
 - autocomplete queries (`AutoCompleteQuery*`, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
 - **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFiltering`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
@@ -52,7 +52,7 @@ Consumers send queries through MediatR (`IMediator` / `ISender`) after registeri
 
 ### Public surface is a contract
 
-`PaginatedItemsQuery*`, `AutoCompleteQuery*`, Rule `ApplyFiltering` extension, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
+`PaginatedQuery*`, `AutoCompleteQuery*`, Rule `ApplyFiltering` extension, public DTOs / attributes / extensions, and documented host usage are contracts for NuGet consumers. Breaking changes require an entry in `docs/BREAKING.md` only (`config.nuspec` `releaseNotes` links there and must not duplicate the list).
 
 ### Minimal diff
 
@@ -151,7 +151,7 @@ Use **clear English** messages in imperative/descriptive style:
 
 ```
 Add nested property sorting tests
-Fix PaginatedItemsQuery validator for empty page size
+Fix PaginatedQuery validator for empty page size
 Update README Quick Start for sealed record queries
 ```
 

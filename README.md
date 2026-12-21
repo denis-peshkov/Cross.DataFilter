@@ -57,7 +57,7 @@ Install-Package Cross.DataFilter
 
 ## Filtering models
 
-Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `PaginatedItemsQuery`) live outside the filter engines.
+Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateAsync`, `PaginatedQuery`) live outside the filter engines.
 
 | Model | Location | Who applies filter |
 |---|---|---|
@@ -69,7 +69,7 @@ Shared **sorting** (`SortingDto`, `ApplySorting`) and **pagination** (`PaginateA
 ### Explicit filter + pagination query
 
 ```csharp
-public sealed record MyPaginatedQuery : PaginatedItemsQuery<MyFilter, MyEntity>
+public sealed record MyPaginatedQuery : PaginatedQuery<MyFilter, MyEntity>
 {
     public MyPaginatedQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting, MyFilter? filter)
         : base(page, pageSize, sorting, filter) { }

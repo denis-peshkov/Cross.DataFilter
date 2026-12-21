@@ -1,8 +1,8 @@
 ﻿namespace Cross.DataFilter.Pagination.Handlers;
 
-public class PaginatedItemsQueryValidator : AbstractValidator<IHasPaging>
+public class PaginatedQueryValidator : AbstractValidator<IHasPaging>
 {
-    public PaginatedItemsQueryValidator()
+    public PaginatedQueryValidator()
     {
         // Apply When only to the current rule so a later When cannot skip the pair NotNull check.
         RuleFor(x => x.Page)
