@@ -24,8 +24,8 @@ Thank you for your interest in the project.
 
 **Cross.DataFilter** is a NuGet library for EF Core hosts. **Cross.DataFilter.CQRS** adds [Cross.CQRS](https://github.com/denis-peshkov/Cross.CQRS) query bases:
 
-- paginated queries (`PaginatedQuery*` in Cross.DataFilter.CQRS, `PaginatedResult`) and `PaginateAsync`;
-- autocomplete queries (`AutoCompleteQuery*` in Cross.DataFilter.CQRS, result DTOs);
+- paginated queries (`PaginatedQuery*` / `PaginatedQueryWithTotals*` in Cross.DataFilter.CQRS, `PaginatedResult` / `PaginatedResultWithTotals`) and `PaginateAsync`;
+- autocomplete queries (`AutoCompleteQuery*` / `GroupedAutoCompleteQuery*` in Cross.DataFilter.CQRS, result DTOs);
 - attribute-driven sorting (`SortingDto`, `[DefaultSort]` / `[RequiredSort]` / `[SortBy]` / `[NoSort]`, `ApplySorting`): ordered multi-sort, each field with its own `Asc` / `Desc`; nested reference paths such as `User.Profile.LastName`; `SortingDto` is turned into `IQueryable` expressions so EF Core can translate `ORDER BY`;
 - **Explicit** filtering (host `Where` on `query.Filter`) and **Rule** filtering (`ApplyFiltering`, `value-|-rule` protocol, optional remap / nested paths): nested references such as `User.Address.City` and collection paths such as `Order.Items[].Product.Category`.
 

@@ -13,3 +13,8 @@ public class TestEntityFilter
     public int Id { get; set; }
     public string Name { get; set; }
 }
+
+public class TestTotals
+{
+    public int Sum { get; set; }
+}

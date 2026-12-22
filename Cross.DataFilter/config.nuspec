@@ -22,7 +22,7 @@
       Main Features:
 
       - **Pagination**
-        - IHasPaging / PaginatedResult and PaginateAsync
+        - IHasPaging / PaginatedResult / PaginatedResultWithTotals and PaginateAsync
         - IQueryable and IEnumerable sources
         - Page starts at 1; page size and total count
 

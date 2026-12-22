@@ -81,7 +81,7 @@ public sealed record MyPaginatedQuery : PaginatedQuery<MyFilter, MyEntity>
 }
 ```
 
-`PaginatedQuery` is in Cross.DataFilter.CQRS. In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filtering/Explicit/README.md`](Cross.DataFilter/Filtering/Explicit/README.md)).
+`PaginatedQuery` is in Cross.DataFilter.CQRS. HTTP hosts bind `SortingDto[]` (or `IReadOnlyCollection<SortingDto>`) and pass that collection into the query. Reports that also return totals inherit `PaginatedQueryWithTotals<TFilter, TResult, TTotals>`. In the handler, apply `query.Filter` with explicit LINQ, then call `PaginateAsync` (see [`Filtering/Explicit/README.md`](Cross.DataFilter/Filtering/Explicit/README.md)).
 
 ### AutoComplete Implementation
 

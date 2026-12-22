@@ -41,6 +41,10 @@ Result — `PaginatedResult<T>`:
 | `count` | Rows after filter (before Skip/Take) |
 | `page` / `pageSize` | Echo of the request |
 
+`PaginatedResultWithTotals<TDto, TTotals>` adds `totals` for the filtered set. The host computes totals; the library only carries the value.
+
+HTTP hosts bind `SortingDto[]` (or `IReadOnlyCollection<SortingDto>`). A missing collection, or an empty one, means no client sort.
+
 ## Autocomplete results
 
 `AutoCompleteResult` is `data` (`NamedDto`: `id`, `name`) and `hasMore`.
@@ -59,3 +63,5 @@ Hosts that return grouped autocomplete rows use `GroupedItemDto<TKey, TValue>` a
 | `value` | Display value (`TValue`) |
 
 `GroupedAutoCompleteResult<TKey, TValue>` is `AutoCompleteResult<GroupedItemDto<TKey, TValue>>` (`data` + `hasMore`).
+
+Cross.CQRS hosts can inherit `GroupedAutoCompleteQuery<TFilter, TKey, TValue>` from [`Cross.DataFilter.CQRS`](../../Cross.DataFilter.CQRS/README.md). The grouped handler stays in the host.

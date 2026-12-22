@@ -55,6 +55,46 @@ public class PaginationTests
 
     [Test]
     [Category(TestCategory.UNIT)]
+    public void GivenTotals_WhenCreatePaginatedResultWithTotals_ThenPropertiesMatch()
+    {
+        // Arrange
+        var items = new List<TestEntity>
+        {
+            new TestEntity { Id = 1, Name = "Test" }
+        };
+        var totals = new TestTotals { Sum = 15 };
+
+        // Act
+        var result = new PaginatedResultWithTotals<TestEntity, TestTotals>(2, 8, 1, items, totals);
+
+        // Assert
+        Assert.That(result.Data, Is.EqualTo(items));
+        Assert.That(result.Count, Is.EqualTo(1));
+        Assert.That(result.Page, Is.EqualTo(2));
+        Assert.That(result.PageSize, Is.EqualTo(8));
+        Assert.That(result.Totals, Is.SameAs(totals));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenNullTotals_WhenCreatePaginatedResultWithTotals_ThenTotalsIsNull()
+    {
+        // Arrange
+        var items = new List<TestEntity>
+        {
+            new TestEntity { Id = 1, Name = "Test" }
+        };
+
+        // Act
+        var result = new PaginatedResultWithTotals<TestEntity, TestTotals>(2, 8, 1, items, null);
+
+        // Assert
+        Assert.That(result.Data, Is.EqualTo(items));
+        Assert.That(result.Totals, Is.Null);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
     public void GivenGroupedItem_WhenCreateGroupedResult_ThenPropertiesMatch()
     {
         // Arrange
