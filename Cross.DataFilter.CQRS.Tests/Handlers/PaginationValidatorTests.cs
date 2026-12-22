@@ -99,7 +99,7 @@ public class PaginationValidatorTests
     {
         // Arrange
         var validator = new AutoCompleteQueryValidator();
-        var query = new TestEntityAutoCompleteQuery(null, null, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(null, null, null, new TestEntityFilter());
 
         // Act
         var result = validator.Validate(query);
@@ -114,7 +114,7 @@ public class PaginationValidatorTests
     {
         // Arrange
         var validator = new AutoCompleteQueryValidator();
-        var query = new TestEntityAutoCompleteQuery(null, 10, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(null, 10, null, new TestEntityFilter());
 
         // Act
         var result = validator.Validate(query);
@@ -129,7 +129,7 @@ public class PaginationValidatorTests
     {
         // Arrange
         var validator = new AutoCompleteQueryValidator();
-        var query = new TestEntityAutoCompleteQuery(0, 10, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(0, 10, null, new TestEntityFilter());
 
         // Act
         var result = validator.Validate(query);
@@ -144,7 +144,7 @@ public class PaginationValidatorTests
     {
         // Arrange
         var validator = new AutoCompleteQueryValidator();
-        var query = new TestEntityAutoCompleteQuery(1, 501, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(1, 501, null, new TestEntityFilter());
 
         // Act
         var result = validator.Validate(query);
@@ -159,7 +159,67 @@ public class PaginationValidatorTests
     {
         // Arrange
         var validator = new AutoCompleteQueryValidator();
-        var query = new TestEntityAutoCompleteQuery(1, 500, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(1, 500, null, new TestEntityFilter());
+
+        // Act
+        var result = validator.Validate(query);
+
+        // Assert
+        Assert.That(result.IsValid, Is.True);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenPageWithoutPageSize_WhenValidatePaginatedQueryOfT_ThenFails()
+    {
+        // Arrange
+        var validator = new PaginatedQueryValidator<TestEntityPaginationQuery>();
+        var query = new TestEntityPaginationQuery(1, null, null, null);
+
+        // Act
+        var result = validator.Validate(query);
+
+        // Assert
+        Assert.That(result.IsValid, Is.False);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenValidPageAndPageSize_WhenValidatePaginatedQueryOfT_ThenSucceeds()
+    {
+        // Arrange
+        var validator = new PaginatedQueryValidator<TestEntityPaginationQuery>();
+        var query = new TestEntityPaginationQuery(1, 20, null, null);
+
+        // Act
+        var result = validator.Validate(query);
+
+        // Assert
+        Assert.That(result.IsValid, Is.True);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenPageSizeWithoutPage_WhenValidateAutoCompleteQueryOfT_ThenFails()
+    {
+        // Arrange
+        var validator = new AutoCompleteQueryValidator<TestEntityAutoCompleteQuery>();
+        var query = new TestEntityAutoCompleteQuery(null, 10, null, new TestEntityFilter());
+
+        // Act
+        var result = validator.Validate(query);
+
+        // Assert
+        Assert.That(result.IsValid, Is.False);
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenValidPaging_WhenValidateAutoCompleteQueryOfT_ThenSucceeds()
+    {
+        // Arrange
+        var validator = new AutoCompleteQueryValidator<TestEntityAutoCompleteQuery>();
+        var query = new TestEntityAutoCompleteQuery(1, 500, null, new TestEntityFilter());
 
         // Act
         var result = validator.Validate(query);

@@ -17,7 +17,7 @@ The host does **not** write per-field `Where`. Shared sorting (`SortingDto`) and
 ```text
 Grid filter panel
   → JSON body / query string
-  → PaginatedQuery<TFilter, TResult>  (page, pageSize, sorting, filter; Cross.DataFilter.CQRS)
+  → host request  (page, pageSize, sorting, filter)
   → handler: source.ApplyFiltering(...) then PaginateAsync(...)
   → PaginatedResult<TResult>  (data, count, page, pageSize)
 ```
@@ -55,24 +55,20 @@ Response shape:
 
 ## DTOs
 
-### Query envelope — `PaginatedQuery<TFilter, TResult>` (Cross.DataFilter.CQRS)
+### Request fields
+
+The library does not ship a query type. The host request typically carries:
 
 | Field | Type | Role |
 |---|---|---|
 | `page` | `int?` | 1-based page. Must be sent **together** with `pageSize`. |
-| `pageSize` | `int?` | Page length. Validator: both in `1..int.MaxValue` when either is set. |
+| `pageSize` | `int?` | Page length. |
 | `sorting` | `SortingDto[]?` | Multi-sort, applied after filter. |
 | `filter` | `TFilter?` | Host DTO. Rule engine reads public properties via reflection. |
 
 `TFilter` is **host-defined**. The library does not ship a universal filter class. Every filter property that should participate must be a **string** (or `ToString()` that yields the protocol). `int` / `DateTime` / `bool` properties stringify without `-|-` and are **silently skipped**.
 
 ```csharp
-public sealed record GetProductsQuery : PaginatedQuery<ProductFilter, Product>
-{
-    public GetProductsQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting, ProductFilter? filter)
-        : base(page, pageSize, sorting, filter) { }
-}
-
 public sealed class ProductFilter
 {
     public string? Name { get; set; }
@@ -213,17 +209,14 @@ Conversion is `TypeDescriptor` + `ConvertFromInvariantString`.
 ## Handler
 
 ```csharp
-public async Task<PaginatedResult<Product>> Handle(GetProductsQuery query, CancellationToken cancellationToken)
-{
-    var source = _db.Products.AsNoTracking();
-    var filtered = source.ApplyFiltering(query.Filter ?? new ProductFilter());
+var source = db.Products.AsNoTracking();
+var filtered = source.ApplyFiltering(filter ?? new ProductFilter());
 
-    return await filtered.PaginateAsync(
-        query.Page,
-        query.PageSize,
-        query.Sorting,
-        cancellationToken);
-}
+return await filtered.PaginateAsync(
+    page,
+    pageSize,
+    sorting,
+    cancellationToken);
 ```
 
 | Call | Returns | Use |
@@ -358,8 +351,8 @@ Several matching labels become **OR** of `equal` on the id property. Remap runs 
 | Case | Behavior |
 |---|---|
 | `page: 2`, `pageSize: 20` | Skip 20, take 20 **after** filter and sort. |
-| Only `page` or only `pageSize` | No Skip/Take (`ApplyPaging` requires both). Query validator rejects that pair. |
-| `page: 0` | Validator rejects; raw `ApplyPaging` would `Skip` negative. |
+| Only `page` or only `pageSize` | No Skip/Take (`ApplyPaging` requires both). |
+| `page: 0` | Raw `ApplyPaging` would `Skip` negative. |
 | `(page - 1) * pageSize` > `int.MaxValue` | Empty page; offset is computed in `long`. |
 | Sort `Name` vs filter `name` | Sort is ignore-case; filter reflection is case-sensitive on **CLR** names. |
 | Filter reduces to 0 rows | `data: []`, `count: 0` — not an error. |

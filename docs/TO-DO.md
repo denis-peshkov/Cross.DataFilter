@@ -36,5 +36,5 @@
 - Query base types — `abstract record` (`PaginatedQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records; they ship in `Cross.DataFilter.CQRS`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) и пакет `Cross.DataFilter.CQRS` — осознанный breaking; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).
-- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; query-envelope `GroupedAutoCompleteQuery*` живёт в Cross.DataFilter.CQRS, handler в библиотеке не обязателен.
+- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; query-envelope `GroupedAutoCompleteQuery*` и `GroupedAutoCompleteQueryHandler` живут в Cross.DataFilter.CQRS. Remote/in-memory grouped flows остаются в host handler.
 - Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.

@@ -74,7 +74,7 @@ Do not mix refactoring, formatting untouched files, and a feature in one PR. Dri
 ### In scope
 
 - `Cross.DataFilter/` — library (`Pagination/`, `Sorting/`, `Filtering/Explicit`, `Filtering/Rule`);
-- `Cross.DataFilter.CQRS/` — Cross.CQRS query bases, validators, autocomplete handler;
+- `Cross.DataFilter.CQRS/` — Cross.CQRS query bases, validators, autocomplete and grouped autocomplete handlers;
 - `Cross.DataFilter.Tests/` — unit / integration tests for `Cross.DataFilter`;
 - `Cross.DataFilter.CQRS.Tests/` — unit / integration tests for `Cross.DataFilter.CQRS`;
 - `README.md`, filter READMEs, CQRS README, `docs/CHANGELOG.md`, `docs/BREAKING.md`, `Cross.DataFilter/config.nuspec`, `Cross.DataFilter.CQRS/config.nuspec`;

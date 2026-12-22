@@ -2,8 +2,12 @@
 
 public sealed record TestEntityAutoCompleteQuery : AutoCompleteQuery<TestEntityFilter>
 {
-    public TestEntityAutoCompleteQuery(int? page, int? pageSize, TestEntityFilter filter)
-        : base(page, pageSize, filter)
+    public TestEntityAutoCompleteQuery(
+        int? page,
+        int? pageSize,
+        IReadOnlyCollection<SortingDto>? sorting,
+        TestEntityFilter filter)
+        : base(page, pageSize, sorting, filter)
     {
     }
 }
@@ -16,7 +20,14 @@ public class AutoCompleteQueryTests
     public void GivenPagedAutoCompleteQuery_WhenReadAsIHasPaging_ThenPageAndPageSizeMatch()
     {
         // Arrange
-        var query = new TestEntityAutoCompleteQuery(2, 10, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(
+            2,
+            10,
+            new[]
+            {
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
+            },
+            new TestEntityFilter());
 
         // Act
         IHasPaging paging = query;
@@ -24,6 +35,8 @@ public class AutoCompleteQueryTests
         // Assert
         Assert.That(paging.Page, Is.EqualTo(2));
         Assert.That(paging.PageSize, Is.EqualTo(10));
+        Assert.That(query.Sorting!.Single().SortPropertyName, Is.EqualTo("Name"));
+        Assert.That(query.Sorting.Single().SortDirection, Is.EqualTo(SortDirectionEnum.Asc));
     }
 
     [Test]
@@ -35,7 +48,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(1, 2, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(1, 2, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -54,7 +67,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(4294969, 500, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(4294969, 500, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -73,7 +86,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(null, null, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(null, null, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -92,7 +105,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(2, null, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(2, null, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -111,7 +124,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(2, 2, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(2, 2, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -130,7 +143,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(3, 2, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(3, 2, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -149,7 +162,7 @@ public class AutoCompleteQueryTests
         var handler = new TestEntityAutoCompleteQueryHandler(
             Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(10, 2, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(10, 2, null, new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -161,17 +174,46 @@ public class AutoCompleteQueryTests
 
     [Test]
     [Category(TestCategory.INTEGRATION)]
-    public async Task GivenOrderByNameDisabled_WhenHandleAutoComplete_ThenKeepsQueryOrder()
+    public async Task GivenNullSorting_WhenHandleAutoComplete_ThenSortsByDefaultName()
     {
         // Arrange
         await using var dbContext = CreateSeededContext(
             new TestEntity { Id = 1, Name = "Zed" },
             new TestEntity { Id = 2, Name = "Ann" },
             new TestEntity { Id = 3, Name = "Mia" });
-        var handler = new UnorderedTestEntityAutoCompleteQueryHandler(
-            Mock.Of<ILogger<UnorderedTestEntityAutoCompleteQueryHandler>>(),
+        var handler = new TestEntityAutoCompleteQueryHandler(
+            Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
             dbContext);
-        var query = new TestEntityAutoCompleteQuery(1, 3, new TestEntityFilter());
+        var query = new TestEntityAutoCompleteQuery(1, 3, null, new TestEntityFilter());
+
+        // Act
+        var result = await handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Ann", "Mia", "Zed" }));
+        Assert.That(result.HasMore, Is.False);
+    }
+
+    [Test]
+    [Category(TestCategory.INTEGRATION)]
+    public async Task GivenSortById_WhenHandleAutoComplete_ThenReturnsIdOrder()
+    {
+        // Arrange
+        await using var dbContext = CreateSeededContext(
+            new TestEntity { Id = 1, Name = "Zed" },
+            new TestEntity { Id = 2, Name = "Ann" },
+            new TestEntity { Id = 3, Name = "Mia" });
+        var handler = new TestEntityAutoCompleteQueryHandler(
+            Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
+            dbContext);
+        var query = new TestEntityAutoCompleteQuery(
+            1,
+            3,
+            new[]
+            {
+                new SortingDto { SortPropertyName = "Id", SortDirection = SortDirectionEnum.Asc }
+            },
+            new TestEntityFilter());
 
         // Act
         var result = await handler.Handle(query, CancellationToken.None);
@@ -179,6 +221,32 @@ public class AutoCompleteQueryTests
         // Assert
         Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Zed", "Ann", "Mia" }));
         Assert.That(result.HasMore, Is.False);
+    }
+
+    [Test]
+    [Category(TestCategory.INTEGRATION)]
+    public async Task GivenDescendingSort_WhenHandleAutoComplete_ThenReturnsSortedPage()
+    {
+        // Arrange
+        await using var dbContext = CreateSeededContext();
+        var handler = new TestEntityAutoCompleteQueryHandler(
+            Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
+            dbContext);
+        var query = new TestEntityAutoCompleteQuery(
+            1,
+            2,
+            new[]
+            {
+                new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Desc }
+            },
+            new TestEntityFilter());
+
+        // Act
+        var result = await handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        Assert.That(Enumerable.Select<NamedDto, string>(result.Data, x => x.Name), Is.EqualTo(new[] { "Test 5", "Test 4" }));
+        Assert.That(result.HasMore, Is.True);
     }
 
     private static TestDbContext CreateSeededContext(params TestEntity[] entities)
@@ -203,26 +271,4 @@ public class AutoCompleteQueryTests
         dbContext.SaveChanges();
         return dbContext;
     }
-}
-
-public class UnorderedTestEntityAutoCompleteQueryHandler
-    : AutoCompleteQueryHandler<TestEntityAutoCompleteQuery, TestEntityFilter>
-{
-    private readonly TestDbContext _dbContext;
-
-    public UnorderedTestEntityAutoCompleteQueryHandler(
-        ILogger<UnorderedTestEntityAutoCompleteQueryHandler> logger,
-        TestDbContext dbContext)
-        : base(logger)
-    {
-        _dbContext = dbContext;
-    }
-
-    protected override bool OrderByName => false;
-
-    public override IQueryable<NamedDto> GetQuery(TestEntityFilter filter)
-        => _dbContext.TestEntities
-            .AsNoTracking()
-            .OrderBy(x => x.Id)
-            .Select(x => new NamedDto { Id = x.Id, Name = x.Name });
 }

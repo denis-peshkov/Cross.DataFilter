@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>Cross.DataFilter.CQRS</id>
@@ -17,26 +17,29 @@
       Breaking: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/BREAKING.md
     </releaseNotes>
     <description>
-      Cross.DataFilter.CQRS is a NuGet library of Cross.CQRS query bases, validators, and the autocomplete handler for Cross.DataFilter hosts.
+      Cross.DataFilter.CQRS is a NuGet library of Cross.CQRS query bases, validators, and autocomplete handlers for Cross.DataFilter hosts.
 
       Main Features:
 
       - **Queries**
-        - PaginatedQuery / PaginatedQuery with filter
-        - AutoCompleteQuery / AutoCompleteQuery with filter
-        - IHasPaging on the shared query bases
+        - PaginatedQuery / PaginatedQuery with filter, page, pageSize, and sorting
+        - PaginatedQueryWithTotals / PaginatedQueryWithTotals with filter
+        - AutoCompleteQuery / AutoCompleteQuery with filter, page, pageSize, and sorting
+        - GroupedAutoCompleteQuery / GroupedAutoCompleteQuery with filter
+        - Query bases implement IHasPaging
 
       - **Validators**
-        - PaginatedQueryValidator for page and pageSize together
-        - AutoCompleteQueryValidator for page and pageSize when paging autocomplete
+        - PaginatedQueryValidator / PaginatedQueryValidator of TQuery require page and pageSize together in 1..int.MaxValue
+        - AutoCompleteQueryValidator / AutoCompleteQueryValidator of TQuery: when pageSize is set, page is greater than 0 and pageSize is in 1..500
 
-      - **AutoComplete**
-        - AutoCompleteQueryHandler with shared paging and HasMore
-        - Host implements GetQuery on NamedDto
+      - **Handlers**
+        - AutoCompleteQueryHandler sorts with ApplySorting, pages, and sets HasMore
+        - GroupedAutoCompleteQueryHandler sorts with ApplySorting, pages, and sets HasMore
+        - Host implements GetQuery on the query
 
       - **Architecture**
         - Depends on Cross.DataFilter and Cross.CQRS
-        - Filter, then sort and page with shared query extensions
+        - Grid hosts filter, then call PaginateAsync from Cross.DataFilter
         - Target frameworks: net6.0, net7.0, net8.0, net9.0, net10.0, net11.0
     </description>
     <tags>autocomplete pagination csharp netcore net6.0 net7.0 net8.0 net9.0 net10.0 net11.0 ef-core cqrs mediatr</tags>

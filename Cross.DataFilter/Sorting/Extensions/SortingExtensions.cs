@@ -3,13 +3,13 @@
 public static class SortingExtensions
 {
     public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IEnumerable<TEntity> source)
-        => source.ApplySorting(Array.Empty<SortingDto>());
+        => source.ApplySorting(null);
 
     public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IEnumerable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
         => source.AsQueryable().ApplySorting(sorting);
 
     public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IQueryable<TEntity> source)
-        => source.ApplySorting(Array.Empty<SortingDto>());
+        => source.ApplySorting(null);
 
     public static IOrderedQueryable<TEntity> ApplySorting<TEntity>(this IQueryable<TEntity> source, IReadOnlyCollection<SortingDto>? sorting)
     {

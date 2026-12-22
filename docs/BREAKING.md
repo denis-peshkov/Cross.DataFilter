@@ -76,8 +76,10 @@ Release: [v3.0.0](https://github.com/denis-peshkov/Cross.DataFilter/releases/tag
 | `Cross.DataFilter` NuGet dependency | `Cross.CQRS` **10.1.3** / **12.0.0** | none; EF Core per TFM only |
 | Query bases, validators, `AutoCompleteQueryHandler` | same `Cross.DataFilter` package | NuGet `Cross.DataFilter.CQRS` |
 | Host Cross.CQRS version | via `Cross.DataFilter` | via `Cross.DataFilter.CQRS` (**12.0.0**) |
+| `AutoCompleteQueryHandler` | `<TQuery, TFilter>`, `GetQuery(TFilter filter)` | `<TQuery>`, `GetQuery(TQuery query)` |
+| `GroupedAutoCompleteQueryHandler` | not in 2.0.4 | `<TQuery, TKey, TValue>`, `GetQuery(TQuery query)` |
 
-**Action:** Cross.CQRS hosts install `Cross.DataFilter.CQRS` together with `Cross.DataFilter`. Hosts that only call `ApplyFiltering` / `ApplySorting` / `PaginateAsync` keep `Cross.DataFilter` and do not need Cross.CQRS.
+**Action:** Cross.CQRS hosts install `Cross.DataFilter.CQRS` together with `Cross.DataFilter`. Hosts that only call `ApplyFiltering` / `ApplySorting` / `PaginateAsync` keep `Cross.DataFilter` and do not need Cross.CQRS. Autocomplete hosts inherit `AutoCompleteQueryHandler<TQuery>` and implement `GetQuery(TQuery query)`, reading `query.Filter` on the query. Grouped IQueryable hosts inherit `GroupedAutoCompleteQueryHandler<TQuery, TKey, TValue>` the same way.
 
 ### EF Core package
 

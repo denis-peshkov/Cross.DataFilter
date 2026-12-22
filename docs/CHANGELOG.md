@@ -9,7 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 ### Breaking / API
 
 - Moved public pagination types to `Cross.DataFilter.Pagination.*` and sorting types to `Cross.DataFilter.Sorting.*`.
-- Moved query bases, validators, and `AutoCompleteQueryHandler` to NuGet `Cross.DataFilter.CQRS` (`Cross.DataFilter.CQRS` namespace). `Cross.DataFilter` no longer depends on Cross.CQRS.
+- Moved query bases, validators, and `AutoCompleteQueryHandler` to NuGet `Cross.DataFilter.CQRS` (`Cross.DataFilter.CQRS` namespace). `Cross.DataFilter` no longer depends on Cross.CQRS. `AutoCompleteQueryHandler<TQuery>` implements `GetQuery(TQuery query)`; `TFilter` is no longer a handler type argument or a `GetQuery` parameter.
 - Renamed `OrderingExtension` / `ApplyOrdering` to `SortingExtensions` / `ApplySorting`.
 - Renamed `[Sort]` to `[DefaultSort]`, `SortingDto.SortColumnName` to `SortPropertyName`, and `[SortBy].Names` to `PropertyNames`.
 - Renamed grouped autocomplete types: `AutoCompleteItemDto<TKey, TValue>` → `GroupedItemDto<TKey, TValue>`, `AutoCompleteGroupedResult<TKey, TValue>` → `GroupedAutoCompleteResult<TKey, TValue>`.
@@ -38,6 +38,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.
 - Rule operators use the exact token after `-|-`. Inclusive `greaterThanOrEqual` / `lessThanOrEqual` apply `>=` / `<=`; the value part of the cell does not select the operator.
 - `PaginatedQueryValidator` validates `page` and `pageSize` independently.
+- Added `GroupedAutoCompleteQueryHandler<TQuery, TKey, TValue>`. Hosts implement `GetQuery(TQuery query)` on `GroupedItemDto`; remote or in-memory grouped flows keep a custom handler.
 - Package authors/copyright metadata updated.
 
 ### Tests

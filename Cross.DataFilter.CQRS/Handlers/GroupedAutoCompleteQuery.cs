@@ -11,10 +11,13 @@ public abstract record GroupedAutoCompleteQuery<TKey, TValue>
 
     public int? PageSize { get; }
 
-    protected GroupedAutoCompleteQuery(int? page, int? pageSize)
+    public IReadOnlyCollection<SortingDto>? Sorting { get; }
+
+    protected GroupedAutoCompleteQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting)
     {
         Page = page;
         PageSize = pageSize;
+        Sorting = sorting;
     }
 }
 
@@ -26,8 +29,8 @@ public abstract record GroupedAutoCompleteQuery<TFilter, TKey, TValue>
 {
     public TFilter Filter { get; }
 
-    protected GroupedAutoCompleteQuery(int? page, int? pageSize, TFilter filter)
-        : base(page, pageSize)
+    protected GroupedAutoCompleteQuery(int? page, int? pageSize, IReadOnlyCollection<SortingDto>? sorting, TFilter filter)
+        : base(page, pageSize, sorting)
     {
         Filter = filter;
     }

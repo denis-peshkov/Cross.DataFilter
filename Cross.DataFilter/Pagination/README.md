@@ -1,6 +1,6 @@
 # Pagination
 
-`Pagination` holds paging contracts and page/sort execution. Cross.CQRS query bases and the autocomplete handler live in [`Cross.DataFilter.CQRS`](../../Cross.DataFilter.CQRS/README.md).
+`Pagination` holds paging contracts and page/sort execution.
 
 ## Paging contract — `IHasPaging`
 
@@ -9,7 +9,7 @@
 | `Page` | `int?` | 1-based page. |
 | `PageSize` | `int?` | Page length. |
 
-`PaginatedQuery*` and `AutoCompleteQuery*` in Cross.DataFilter.CQRS implement `IHasPaging`.
+A host request that pages implements `IHasPaging`.
 
 ## Apply paging — `ApplyPaging` / `PaginateAsync`
 
@@ -63,5 +63,3 @@ Hosts that return grouped autocomplete rows use `GroupedItemDto<TKey, TValue>` a
 | `value` | Display value (`TValue`) |
 
 `GroupedAutoCompleteResult<TKey, TValue>` is `AutoCompleteResult<GroupedItemDto<TKey, TValue>>` (`data` + `hasMore`).
-
-Cross.CQRS hosts can inherit `GroupedAutoCompleteQuery<TFilter, TKey, TValue>` from [`Cross.DataFilter.CQRS`](../../Cross.DataFilter.CQRS/README.md). The grouped handler stays in the host.

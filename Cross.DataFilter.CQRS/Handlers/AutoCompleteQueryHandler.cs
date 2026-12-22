@@ -1,25 +1,20 @@
 ﻿namespace Cross.DataFilter.CQRS.Handlers;
 
-public abstract class AutoCompleteQueryHandler<T, TFilter> : QueryHandler<T, AutoCompleteResult>
-    where T : AutoCompleteQuery<TFilter>
+public abstract class AutoCompleteQueryHandler<TQuery>
+    : QueryHandler<TQuery, AutoCompleteResult>
+    where TQuery : AutoCompleteQuery
 {
-    protected virtual bool OrderByName => true;
-
-    public abstract IQueryable<NamedDto> GetQuery(TFilter filter);
-
-    public AutoCompleteQueryHandler(ILogger<AutoCompleteQueryHandler<T, TFilter>> logger)
+    public AutoCompleteQueryHandler(ILogger<AutoCompleteQueryHandler<TQuery>> logger)
         : base(logger)
     {
     }
 
-    protected override async Task<AutoCompleteResult> HandleAsync(T query, CancellationToken cancellationToken)
-    {
-        IQueryable<NamedDto> dbQuery = GetQuery(query.Filter);
+    public abstract IQueryable<NamedDto> GetQuery(TQuery query);
 
-        if (OrderByName)
-        {
-            dbQuery = dbQuery.ApplySorting();
-        }
+    protected override async Task<AutoCompleteResult> HandleAsync(TQuery query, CancellationToken cancellationToken)
+    {
+        IQueryable<NamedDto> dbQuery = GetQuery(query)
+            .ApplySorting(query.Sorting);
 
         if (query is { PageSize: not null, Page: not null })
         {
@@ -32,16 +27,19 @@ public abstract class AutoCompleteQueryHandler<T, TFilter> : QueryHandler<T, Aut
                 dbQuery = dbQuery.Skip(skipCount).Take(query.PageSize.Value + 1);
             }
         }
+
         var result = new AutoCompleteResult
         {
             Data = await dbQuery.ToListAsync(cancellationToken).ConfigureAwait(false),
             HasMore = false
         };
+
         if (result.Data.Count > query.PageSize)
         {
             result.HasMore = true;
             result.Data = result.Data.Take(query.PageSize.Value).ToList();
         }
+
         return result;
     }
 }

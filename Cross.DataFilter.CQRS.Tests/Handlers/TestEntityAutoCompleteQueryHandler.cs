@@ -1,6 +1,6 @@
 ﻿namespace Cross.DataFilter.CQRS.Tests.Handlers;
 
-public class TestEntityAutoCompleteQueryHandler : AutoCompleteQueryHandler<TestEntityAutoCompleteQuery, TestEntityFilter>
+public class TestEntityAutoCompleteQueryHandler : AutoCompleteQueryHandler<TestEntityAutoCompleteQuery>
 {
     private readonly TestDbContext _dbContext;
 
@@ -12,7 +12,7 @@ public class TestEntityAutoCompleteQueryHandler : AutoCompleteQueryHandler<TestE
         _dbContext = dbContext;
     }
 
-    public override IQueryable<NamedDto> GetQuery(TestEntityFilter filter)
+    public override IQueryable<NamedDto> GetQuery(TestEntityAutoCompleteQuery query)
         => _dbContext.TestEntities
             .AsNoTracking()
             .Select(x => new NamedDto { Id = x.Id, Name = x.Name });

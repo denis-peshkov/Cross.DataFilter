@@ -42,7 +42,7 @@
 - TFM библиотеки и тестов: `net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).
-- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; handler в библиотеке не обязателен.
+- `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; `GroupedAutoCompleteQueryHandler` закрывает IQueryable-сценарий, remote grouped flow остаётся в host.
 - Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
 - Лицензия пакета и исходников — Apache-2.0 (`LICENSE.md` + nuspec).
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
