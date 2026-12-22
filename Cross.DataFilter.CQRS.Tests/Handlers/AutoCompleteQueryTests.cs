@@ -196,6 +196,28 @@ public class AutoCompleteQueryTests
 
     [Test]
     [Category(TestCategory.INTEGRATION)]
+    public async Task GivenNullSortingAndDuplicateNames_WhenHandleAutoComplete_ThenBreaksTiesById()
+    {
+        // Arrange
+        await using var dbContext = CreateSeededContext(
+            new TestEntity { Id = 3, Name = "Ann" },
+            new TestEntity { Id = 1, Name = "Ann" },
+            new TestEntity { Id = 2, Name = "Bob" });
+        var handler = new TestEntityAutoCompleteQueryHandler(
+            Mock.Of<ILogger<TestEntityAutoCompleteQueryHandler>>(),
+            dbContext);
+        var query = new TestEntityAutoCompleteQuery(1, 3, null, new TestEntityFilter());
+
+        // Act
+        var result = await handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        Assert.That(result.Data.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:1", "Ann:3", "Bob:2" }));
+        Assert.That(result.HasMore, Is.False);
+    }
+
+    [Test]
+    [Category(TestCategory.INTEGRATION)]
     public async Task GivenSortById_WhenHandleAutoComplete_ThenReturnsIdOrder()
     {
         // Arrange

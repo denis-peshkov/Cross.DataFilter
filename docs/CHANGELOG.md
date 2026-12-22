@@ -33,6 +33,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Dat
 - Nested sort paths treat a null intermediate navigation as a null key instead of throwing.
 - Nested and `[JsonPropertyName]` sort paths resolve by segments; an unknown `[SortBy]` segment throws immediately.
 - `[RequiredSort]` is always appended after client/`[DefaultSort]` columns.
+- When `Id` exists and was not already sorted, `ApplySorting` appends `Id` ascending so equal keys keep a stable page order.
 - Condition `GetLambdaExpression` walks dotted property paths; `IsEmpty` does not convert a null comparison value.
 - Nested path filters resolve `T[]` element types. An empty remap match returns no rows; several remap ids combine with OR.
 - Pagination offset uses `long`; an offset past `int.MaxValue` returns an empty page.

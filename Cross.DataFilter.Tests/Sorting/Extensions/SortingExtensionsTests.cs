@@ -514,6 +514,48 @@ public class SortingExtensionsTests
 
     [Test]
     [Category(TestCategory.UNIT)]
+    public void GivenDefaultSortOnName_WhenSortingIsEmptyAndNamesRepeat_ThenAppendsIdAscending()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new DefaultSortNameRow { Id = 2, Name = "Ann" },
+            new DefaultSortNameRow { Id = 1, Name = "Ann" },
+            new DefaultSortNameRow { Id = 3, Name = "Bob" }
+        };
+
+        // Act
+        var ordered = rows.ApplySorting(Array.Empty<SortingDto>()).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:1", "Ann:2", "Bob:3" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
+    public void GivenClientSortByName_WhenNamesRepeatAndIdExists_ThenAppendsIdAscending()
+    {
+        // Arrange
+        var rows = new[]
+        {
+            new SortRow { Id = 2, Name = "Ann" },
+            new SortRow { Id = 1, Name = "Ann" },
+            new SortRow { Id = 3, Name = "Bob" }
+        };
+        var sorting = new[]
+        {
+            new SortingDto { SortPropertyName = "Name", SortDirection = SortDirectionEnum.Asc }
+        };
+
+        // Act
+        var ordered = rows.ApplySorting(sorting).ToList();
+
+        // Assert
+        Assert.That(ordered.Select(x => $"{x.Name}:{x.Id}"), Is.EqualTo(new[] { "Ann:1", "Ann:2", "Bob:3" }));
+    }
+
+    [Test]
+    [Category(TestCategory.UNIT)]
     public void GivenSortByMultipleNames_WhenApplySorting_ThenSortsByEachName()
     {
         // Arrange
@@ -570,6 +612,14 @@ public class SortingExtensionsTests
     private sealed class SortRow
     {
         public int Id { get; set; }
+        public string? Name { get; set; }
+    }
+
+    private sealed class DefaultSortNameRow
+    {
+        public int Id { get; set; }
+
+        [DefaultSort]
         public string? Name { get; set; }
     }
 

@@ -29,10 +29,10 @@
 - Maintainer kit (`.cursor` rules/skills/triage, CONTRIBUTING) — часть репозитория, не NuGet.
 - Канон release notes — `docs/CHANGELOG.md` (корневой `ReleaseNotes.md` не вести).
 - CHANGELOG целевой версии — dated `## vX.Y.Z` до git tag / GitHub Release (не `Unreleased`).
-- TFM библиотеки: `net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`.
+- TFM библиотеки и тестов: `net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`.
 - Solution format: `Cross.DataFilter.slnx` (не `Cross.DataFilter.sln`).
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
-- Лицензия исходников — Apache-2.0 в `LICENSE.md`; `config.nuspec` `license` должен совпадать (`Apache-2.0`).
+- Лицензия пакета и исходников — Apache-2.0 (`LICENSE.md` + `config.nuspec`).
 - Query base types — `abstract record` (`PaginatedQuery*`, `AutoCompleteQuery*`) for Cross.CQRS / MediatR-friendly records; they ship in `Cross.DataFilter.CQRS`.
 - Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) и пакет `Cross.DataFilter.CQRS` — осознанный breaking; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).

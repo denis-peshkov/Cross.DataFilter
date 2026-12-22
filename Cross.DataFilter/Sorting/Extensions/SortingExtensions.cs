@@ -74,9 +74,9 @@ public static class SortingExtensions
             appliedSortNames.Add(sort.Property.Name);
         }
 
-        if (appliedSortNames.Count == 0)
+        // Equal primary keys need a unique tail so Skip/Take pages stay stable.
+        if (!appliedSortNames.Contains("Id"))
         {
-            // Stable Skip/Take: default Id Asc when no client sort, [DefaultSort], or [RequiredSort].
             var idProperty = props.FirstOrDefault(x => string.Equals(x.Name, "Id", StringComparison.OrdinalIgnoreCase));
             if (idProperty != null)
             {

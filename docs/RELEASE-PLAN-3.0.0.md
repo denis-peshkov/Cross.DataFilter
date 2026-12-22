@@ -1,6 +1,6 @@
 ﻿Ниже — **проблемы внутри библиотеки**, по уровню критичности. Аудит по дельте ветки относительно базовой ветки (обычно `master`).
 
-> **Версия:** `3.0.0` (closed) · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-21`
+> **Версия:** `3.0.0` · **ветка:** `dev` · **база:** `origin/master` (`v2.0.4`) · **дата:** `2026-12-22`
 >
 > **Релиз (если есть):** https://github.com/denis-peshkov/Cross.DataFilter/releases/tag/v3.0.0
 >
@@ -8,11 +8,12 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **68** коммита · **133** файла · **+6931 / −1228**. Open C/H/M/L пустые.
+> Дельта: `origin/master...HEAD` — **71** коммит · **144** файла · **+7796 / −1298**. Open: C0 H0 M1 L0.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open C/H/M/L пустые.
-- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open C/H/M/L пустые.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M1 L0.
+- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H0 M1 L0.
+- `2026-12-22` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261222-213502.jsonl` · 4 findings (C 0 Critical, M 3 Major, m 1 Minor) → Open: C0 H0 M1 L0.
 
 **PR:** [#4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4) (`BREAKING:` split public namespaces and add rule-based filtering).
 
@@ -27,6 +28,10 @@
 ---
 
 ## Средний (противоречия / баги контрактов)
+
+### M8. CONTRIBUTING one PR splits docs and CI
+
+⬜ `docs/CONTRIBUTING.md` («One PR rule») требует дробить library + tests → docs → CI. Связанные README / CHANGELOG / BREAKING и CI того же feature/fix должны оставаться в одном PR; правило — одна фича или один фикс, без drive-by.
 
 ---
 
@@ -43,7 +48,7 @@
 - Публичные namespace split (`Pagination` / `Sorting` / `Filtering.Rule`) — осознанный breaking этой дельты; миграция в `docs/BREAKING.md`.
 - Remap `MappedPath` равен **полному** mapped path включая `_To_` (как в `Filtering/Rule/README.md` и `FilterExtensions`).
 - `GroupedAutoCompleteResult<TKey, TValue>` и строка `GroupedItemDto<TKey, TValue>` остаются публичным контрактом grouped autocomplete; `GroupedAutoCompleteQueryHandler` закрывает IQueryable-сценарий, remote grouped flow остаётся в host.
-- Пустой client sorting: сначала `[DefaultSort]`, иначе `Id` Asc, если свойство `Id` есть — стабильный `Skip`/`Take`.
+- Пустой client sorting: сначала `[DefaultSort]`, затем `[RequiredSort]`; если `Id` есть и ещё не в сортировке — `Id` Asc, чтобы `Skip`/`Take` оставался стабильным.
 - Лицензия пакета и исходников — Apache-2.0 (`LICENSE.md` + nuspec).
 - CI: `.github/workflows/dotnet.yml`, `.github/workflows/branch-policy.yml`, `.github/workflows/breaking-gate.yml`, `.github/workflows/backmerge-master-to-dev.yml`, `.github/workflows/triage.yml`.
 
@@ -91,6 +96,7 @@
 | ✅ #H13 Nested sort null intermediate | null навигация → null-ключ, без NRE |
 | ✅ #L3 TO-DO Принято CI | dismissed: TO-DO «Принято» не трогать mid-release; список CI — в «Принято» этого плана, sync на finalize |
 | ✅ #L4 CHANGELOG v2.0.1–v2.0.4 | dated-секции по GitHub Releases между `v3.0.0` и `v2.0.0` |
+| ✅ #H14 DefaultSort Id tie-breaker | `ApplySorting` добавляет `Id` Asc, если `Id` есть и ещё не отсортирован |
 
 ---
 
@@ -105,4 +111,6 @@
 
 ## Приоритет фиксов
 
-_(пусто — план `3.0.0` закрыт; открытый backlog → [`TO-DO.md`](TO-DO.md).)_
+1. **#M8** — one PR в CONTRIBUTING: docs/CI того же изменения в том же PR.
+
+Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md).
