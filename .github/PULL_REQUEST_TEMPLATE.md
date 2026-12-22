@@ -25,7 +25,7 @@ Closes: #0000
 
 - [ ] New or updated tests cover the changed behavior
 - [ ] `dotnet build Cross.DataFilter.slnx` — green locally
-- [ ] `dotnet test Cross.DataFilter.Tests/Cross.DataFilter.Tests.csproj` — green locally
+- [ ] `dotnet test Cross.DataFilter.slnx` — green locally
 
 ---
 
@@ -39,7 +39,7 @@ N/A
 
 ## Checklist
 
-- [ ] I have read and followed [CONTRIBUTING.md](../CONTRIBUTING.md).
+- [ ] I have read and followed [CONTRIBUTING.md](../docs/CONTRIBUTING.md).
 - [ ] There is no other open [pull request](https://github.com/denis-peshkov/Cross.DataFilter/pulls) for the same fix or feature.
 - [ ] **One PR = one feature or one fix** — no unrelated refactors or drive-by formatting.
 - [ ] `.editorconfig` respected; no secrets committed.
@@ -55,4 +55,4 @@ N/A
 
 ---
 
-**License:** By opening this PR, you agree that contributions are under the [MIT License](../LICENSE.md).
+**License:** By opening this PR, you agree that contributions are under the [Apache License 2.0](../LICENSE.md).

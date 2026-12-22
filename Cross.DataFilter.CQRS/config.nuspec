@@ -1,0 +1,89 @@
+﻿<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Cross.DataFilter.CQRS</id>
+    <version>0.0.0</version>
+    <authors>Denis Peshkov</authors>
+    <owners>Denis Peshkov</owners>
+    <copyright>Copyright 2026 Denis Peshkov</copyright>
+    <license type="expression">Apache-2.0</license>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectUrl>https://github.com/denis-peshkov/Cross.DataFilter</projectUrl>
+    <repository type="git" url="https://github.com/denis-peshkov/Cross.DataFilter" />
+    <readme>docs\README.md</readme>
+    <icon>icon.png</icon>
+    <releaseNotes>
+      Changelog: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/CHANGELOG.md
+      Breaking: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/BREAKING.md
+    </releaseNotes>
+    <description>
+      Cross.DataFilter.CQRS is a NuGet library of Cross.CQRS query bases, validators, and autocomplete handlers for Cross.DataFilter hosts.
+
+      Main Features:
+
+      - **Queries**
+        - PaginatedQuery / PaginatedQuery with filter, page, pageSize, and sorting
+        - PaginatedQueryWithTotals / PaginatedQueryWithTotals with filter
+        - AutoCompleteQuery / AutoCompleteQuery with filter, page, pageSize, and sorting
+        - GroupedAutoCompleteQuery / GroupedAutoCompleteQuery with filter
+        - Query bases implement IHasPaging
+
+      - **Validators**
+        - PaginatedQueryValidator / PaginatedQueryValidator of TQuery require page and pageSize together in 1..int.MaxValue
+        - AutoCompleteQueryValidator / AutoCompleteQueryValidator of TQuery: when pageSize is set, page is greater than 0 and pageSize is in 1..500
+
+      - **Handlers**
+        - AutoCompleteQueryHandler sorts with ApplySorting, pages, and sets HasMore
+        - GroupedAutoCompleteQueryHandler sorts with ApplySorting, pages, and sets HasMore
+        - Host implements GetQuery on the query
+
+      - **Architecture**
+        - Depends on Cross.DataFilter and Cross.CQRS
+        - Grid hosts filter, then call PaginateAsync from Cross.DataFilter
+        - Target frameworks: net6.0, net7.0, net8.0, net9.0, net10.0, net11.0
+    </description>
+    <tags>autocomplete pagination csharp netcore net6.0 net7.0 net8.0 net9.0 net10.0 net11.0 ef-core cqrs mediatr</tags>
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="6.0.36" />
+      </group>
+      <group targetFramework="net7.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="7.0.20" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="8.0.31" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="9.0.23" />
+      </group>
+      <group targetFramework="net10.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="10.0.16" />
+      </group>
+      <group targetFramework="net11.0">
+        <dependency id="Cross.CQRS" version="12.0.0" />
+        <dependency id="Cross.DataFilter" version="0.0.0" />
+        <dependency id="Microsoft.EntityFrameworkCore" version="11.0.1" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net6.0\Cross.DataFilter.CQRS*.* " target="lib\net6.0" />
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net7.0\Cross.DataFilter.CQRS*.* " target="lib\net7.0" />
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net8.0\Cross.DataFilter.CQRS*.* " target="lib\net8.0" />
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net9.0\Cross.DataFilter.CQRS*.* " target="lib\net9.0" />
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net10.0\Cross.DataFilter.CQRS*.* " target="lib\net10.0" />
+    <file src="..\Cross.DataFilter.CQRS\bin\Release\net11.0\Cross.DataFilter.CQRS*.* " target="lib\net11.0" />
+    <file src="..\Cross.DataFilter.CQRS\README.md" target="docs\" />
+    <file src="..\icon.png" target="" />
+  </files>
+</package>

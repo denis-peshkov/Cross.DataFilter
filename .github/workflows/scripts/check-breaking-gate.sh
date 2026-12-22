@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Gate consumer-breaking PRs: label breaking-changes, require owner-applied breaking-approved.
+# Intended for pull_request_target with workspace = PR base only (never execute PR head).
 # Usage: check-breaking-gate.sh
 # Required env: GH_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, PR_TITLE, BASE_SHA, HEAD_SHA, REPO_OWNER
 set -euo pipefail
@@ -88,8 +89,25 @@ if printf '%s' "$PR_TITLE" | grep -qiE '^BREAKING:'; then
   title_is_breaking=1
 fi
 
-# Ensure both ends of the PR diff are present (forks / shallow edge cases).
-git fetch --no-tags --depth=1 origin "$BASE_SHA" "$HEAD_SHA" >/dev/null 2>&1 || true
+# Ensure both ends of the PR diff are present with history for merge-base.
+# Depth-1 fetch leaves HEAD shallow, so BASE...HEAD fails with "no merge base"
+# and the gate would miss a docs/BREAKING.md change. Fork heads are not on
+# origin as branch tips — use pull/*/head. Do not checkout/run that tree.
+git fetch --no-tags origin "$BASE_SHA" >/dev/null 2>&1 || true
+if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+  git fetch --no-tags origin "pull/${PR_NUMBER}/head" >/dev/null 2>&1 || true
+fi
+
+if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null \
+  || ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+  echo "::error::Cannot resolve BASE_SHA/HEAD_SHA for the breaking-gate diff."
+  exit 1
+fi
+
+if ! git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null 2>&1; then
+  echo "::error::Cannot find merge-base for BASE_SHA...HEAD_SHA; refusing to skip the breaking-gate diff."
+  exit 1
+fi
 
 doc_changed=0
 if git diff --name-only "${BASE_SHA}...${HEAD_SHA}" -- "$BREAKING_DOC" | grep -qx "$BREAKING_DOC"; then

@@ -12,6 +12,9 @@ on:
       - feature/*
       - fix/*
       - chore/*
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
     types: [opened, synchronize, reopened]
     branches:
@@ -19,11 +22,14 @@ on:
       - release/*
       - hotfix/*
       - dev
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch: # allows manual runs from the Actions tab
 
 jobs:
   build:
-    name: build # required_status_checks context in .github/rulesets/*.json
+    name: Build and test
     permissions: # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes
       contents: write
       id-token: write
@@ -48,8 +54,14 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          # Library + tests TFM is net8.0 only (see Cross.DataFilter*.csproj).
-          dotnet-version: 8.0.x
+          # Library + tests TFMs: net6.0–net11.0 (see Cross.DataFilter*.csproj).
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
 
       - name: Setup NuGet
         uses: NuGet/setup-nuget@v2.0.0
@@ -103,43 +115,124 @@ jobs:
             -Dsonar.projectKey=Cross.DataFilter
             -Dsonar.projectName=Cross.DataFilter
             -Dsonar.cs.opencover.reportsPaths=TestResults/**/coverage.opencover.xml
-            -Dsonar.sources=Cross.DataFilter/
-            -Dsonar.tests=Cross.DataFilter.Tests/
+            -Dsonar.sources=Cross.DataFilter/,Cross.DataFilter.CQRS/
+            -Dsonar.tests=Cross.DataFilter.Tests/,Cross.DataFilter.CQRS.Tests/
             -Dsonar.qualitygate.wait=${{ env.QUALITY_GATE_WAIT }}
             -Dsonar.verbose=true
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-      - name: Update nuspec version
-        uses: denis-peshkov/update-nuspec-action@v2
+      - name: Update nuspec dependencies
+        uses: denis-peshkov/update-nuspec-action@v3
+
+      # update-nuspec syncs PackageReference only; ProjectReference Cross.DataFilter
+      # must be restored with the same GitVersion as this build.
+      - name: Stamp Cross.DataFilter.CQRS dependency on Cross.DataFilter
+        env:
+          PACKAGE_VERSION: ${{ env.semVer }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          ns = "http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"
+          ET.register_namespace("", ns)
+          path = Path("Cross.DataFilter.CQRS/config.nuspec")
+          tree = ET.parse(path)
+          root = tree.getroot()
+          version = os.environ["PACKAGE_VERSION"]
+
+          def q(tag):
+              return f"{{{ns}}}{tag}"
+
+          dependencies = root.find(f".//{q('dependencies')}")
+          if dependencies is None:
+              raise SystemExit("Cross.DataFilter.CQRS/config.nuspec has no dependencies element")
+
+          groups = dependencies.findall(q("group"))
+          if not groups:
+              raise SystemExit("Cross.DataFilter.CQRS/config.nuspec has no dependency groups")
+
+          for group in groups:
+              found = None
+              insert_at = 0
+              for index, child in enumerate(list(group)):
+                  if child.tag != q("dependency"):
+                      continue
+                  if child.get("id") == "Cross.DataFilter":
+                      found = child
+                      break
+                  if child.get("id") == "Cross.CQRS":
+                      insert_at = index + 1
+              if found is None:
+                  found = ET.Element(q("dependency"))
+                  found.set("id", "Cross.DataFilter")
+                  group.insert(insert_at, found)
+              found.set("version", version)
+
+          def indent(element, level=0):
+              spacer = "\n" + ("  " * level)
+              last_child = None
+              if len(element):
+                  if not element.text or not element.text.strip():
+                      element.text = spacer + "  "
+                  for child in element:
+                      indent(child, level + 1)
+                      last_child = child
+                  if last_child is not None and (not last_child.tail or not last_child.tail.strip()):
+                      last_child.tail = spacer
+              if level and (not element.tail or not element.tail.strip()):
+                  element.tail = spacer
+
+          indent(root)
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
 
       - name: Nuget Pack
-        run: nuget pack Cross.DataFilter/config.nuspec -Symbols -Version ${{ env.semVer }}
+        run: |
+          nuget pack Cross.DataFilter/config.nuspec -Symbols -Version ${{ env.semVer }}
+          nuget pack Cross.DataFilter.CQRS/config.nuspec -Symbols -Version ${{ env.semVer }}
 
-      # Git tags: only stable SemVer on master/release/hotfix.
+      # Git tags: only stable SemVer on master (release/hotfix without auto v* tag).
+      # Idempotent on rerun: accept existing tag only when it points at this commit; never overwrite.
       - name: Create git Tag
         if: >
           !contains(env.semVer, '-') &&
-          (
-            github.ref == 'refs/heads/master' ||
-            startsWith(github.ref, 'refs/heads/release/') ||
-            startsWith(github.ref, 'refs/heads/hotfix/')
-          )
+          github.ref == 'refs/heads/master'
         run: |
+          if git rev-parse -q --verify "refs/tags/v${{ env.semVer }}" >/dev/null; then
+            EXISTING="$(git rev-list -n 1 "refs/tags/v${{ env.semVer }}")"
+            if [ "${EXISTING}" = "${{ github.sha }}" ]; then
+              echo "Tag v${{ env.semVer }} already points at ${{ github.sha }}; skipping create."
+              exit 0
+            fi
+            echo "::error::Tag v${{ env.semVer }} already exists at ${EXISTING}, expected ${{ github.sha }}. Refusing to overwrite."
+            exit 1
+          fi
           git tag v${{ env.semVer }}
 
       - name: Push git Tag
         if: >
           !contains(env.semVer, '-') &&
-          (
-            github.ref == 'refs/heads/master' ||
-            startsWith(github.ref, 'refs/heads/release/') ||
-            startsWith(github.ref, 'refs/heads/hotfix/')
-          )
+          github.ref == 'refs/heads/master'
         run: |
           git config --global user.name 'Denis Peshkov'
           git config --global user.email 'denis.peshkov@outlook.com'
           git remote set-url origin https://x-access-token:${{ secrets.TAGTOKEN }}@github.com/${{ github.repository }}
+          # Prefer remote tip when present so a partial create+failed-push rerun stays safe.
+          LS_OUT="$(git ls-remote --tags origin "refs/tags/v${{ env.semVer }}" "refs/tags/v${{ env.semVer }}^{}" || true)"
+          if [ -n "${LS_OUT}" ]; then
+            # Annotated → peeled ^{} commit; lightweight → tag tip.
+            REMOTE="$(printf '%s\n' "${LS_OUT}" | awk '/\^\{\}$/ { print $1; exit }')"
+            [ -n "${REMOTE}" ] || REMOTE="$(printf '%s\n' "${LS_OUT}" | awk '{ print $1; exit }')"
+            if [ "${REMOTE}" = "${{ github.sha }}" ]; then
+              echo "Remote tag v${{ env.semVer }} already points at ${{ github.sha }}; skipping push."
+              exit 0
+            fi
+            echo "::error::Remote tag v${{ env.semVer }} already exists at ${REMOTE}, expected ${{ github.sha }}. Refusing to overwrite."
+            exit 1
+          fi
           git push origin v${{ env.semVer }}
 
       - name: NuGet login (OIDC → temp API key)
@@ -159,4 +252,6 @@ jobs:
           startsWith(github.ref, 'refs/heads/release/') ||
           startsWith(github.ref, 'refs/heads/hotfix/') ||
           github.ref == 'refs/heads/dev'
-        run: nuget push **/Cross.DataFilter.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate
+        run: |
+          nuget push **/Cross.DataFilter.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate
+          nuget push **/Cross.DataFilter.CQRS.${{ env.semVer }}.symbols.nupkg -ApiKey ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -Source "https://api.nuget.org/v3/index.json" -SkipDuplicate

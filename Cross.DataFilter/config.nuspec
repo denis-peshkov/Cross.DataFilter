@@ -3,57 +3,79 @@
   <metadata>
     <id>Cross.DataFilter</id>
     <version>0.0.0</version>
-    <authors>denis-peshkov</authors>
-    <owners>denis-peshkov</owners>
-    <copyright>Copyright 2025</copyright>
-    <license type="expression">MIT</license>
+    <authors>Denis Peshkov</authors>
+    <owners>Denis Peshkov</owners>
+    <copyright>Copyright 2026 Denis Peshkov</copyright>
+    <license type="expression">Apache-2.0</license>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectUrl>https://github.com/denis-peshkov/Cross.DataFilter</projectUrl>
     <repository type="git" url="https://github.com/denis-peshkov/Cross.DataFilter" />
     <readme>docs\README.md</readme>
     <icon>icon.png</icon>
     <releaseNotes>
-      Initial version.
+      Changelog: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/CHANGELOG.md
+      Breaking: https://github.com/denis-peshkov/Cross.DataFilter/blob/master/docs/BREAKING.md
     </releaseNotes>
     <description>
-      A lightweight .NET library designed to simplify data filtering, sorting, and pagination in Entity Framework Core applications. The library provides a robust set of tools for handling common data access patterns with a focus on performance and extensibility.
+      Cross.DataFilter is a NuGet library for Entity Framework Core hosts. It adds pagination, attribute-driven sorting, autocomplete result contracts, and two filter models on IQueryable.
 
       Main Features:
 
-      - **Advanced Pagination**
-        - Efficient query pagination with skip/take operations
-        - Support for both IQueryable and IEnumerable collections
-        - Built-in page size and count tracking
+      - **Pagination**
+        - IHasPaging / PaginatedResult / PaginatedResultWithTotals
+        - ApplyPaging and PaginateAsync
+        - IQueryable and IEnumerable sources
+        - Page starts at 1; page size and total count
 
-      - **Dynamic Sorting**
-        - Attribute-based sorting configuration
-        - Multi-level property sorting
+      - **Sorting**
+        - ApplySorting with SortingDto
+        - [DefaultSort], [RequiredSort], [SortBy], [NoSort]
+        - Multi-level sort and nested reference paths
         - Case-insensitive string comparison
-        - Support for complex object sorting
 
-      - **AutoComplete Support**
-        - Ready-to-use autocomplete query handlers
-        - Built-in pagination for large datasets
-        - Configurable ordering
-        - Support for grouped results
+      - **Filtering**
+        - Explicit: host Where on the filter DTO
+        - Rule: ApplyFiltering with the value-|-rule protocol
+        - Nested paths, label-to-id remap, and GetLambdaExpression conditions
 
-      - **Flexible Architecture**
-        - CQRS-friendly design
-        - Integration with MediatR
-        - Extensible query handlers
-        - Support for custom filtering logic
+      - **AutoComplete**
+        - AutoCompleteResult and NamedDto
+        - GroupedItemDto and GroupedAutoCompleteResult
 
-      The library is particularly useful for building modern web applications that require efficient data handling with minimal boilerplate code.
+      - **Architecture**
+        - Query extensions on IQueryable
+        - Filter, then sort and page with shared query extensions
+        - Target frameworks: net6.0, net7.0, net8.0, net9.0, net10.0, net11.0
     </description>
-    <tags>autocomplete filtering sorting database csharp netcore net8 ef-core mongodb orm dynamic-filters multi-sort validation search-algorithms query-patterns customizable extensible debugging web-api</tags>
+    <tags>autocomplete filtering sorting pagination csharp netcore net6.0 net7.0 net8.0 net9.0 net10.0 net11.0 ef-core applyfilter multi-sort nested-path</tags>
     <dependencies>
-      <dependency id="Cross.CQRS" version="12.0.0" />
-      <dependency id="Microsoft.AspNetCore.Mvc.Core" version="2.3.0" />
-      <dependency id="Microsoft.EntityFrameworkCore" version="8.0.8" />
+      <group targetFramework="net6.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="6.0.36" />
+      </group>
+      <group targetFramework="net7.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="7.0.20" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="8.0.31" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="9.0.23" />
+      </group>
+      <group targetFramework="net10.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="10.0.16" />
+      </group>
+      <group targetFramework="net11.0">
+        <dependency id="Microsoft.EntityFrameworkCore" version="11.0.1" />
+      </group>
     </dependencies>
   </metadata>
   <files>
+    <file src="..\Cross.DataFilter\bin\Release\net6.0\Cross.DataFilter*.* " target="lib\net6.0" />
+    <file src="..\Cross.DataFilter\bin\Release\net7.0\Cross.DataFilter*.* " target="lib\net7.0" />
     <file src="..\Cross.DataFilter\bin\Release\net8.0\Cross.DataFilter*.* " target="lib\net8.0" />
+    <file src="..\Cross.DataFilter\bin\Release\net9.0\Cross.DataFilter*.* " target="lib\net9.0" />
+    <file src="..\Cross.DataFilter\bin\Release\net10.0\Cross.DataFilter*.* " target="lib\net10.0" />
+    <file src="..\Cross.DataFilter\bin\Release\net11.0\Cross.DataFilter*.* " target="lib\net11.0" />
     <file src="..\README.md" target="docs\" />
     <file src="..\icon.png" target="" />
   </files>
