@@ -1,7 +1,6 @@
 ﻿namespace Cross.DataFilter.CQRS.Handlers;
 
-public abstract class AutoCompleteQueryHandler<TQuery>
-    : QueryHandler<TQuery, AutoCompleteResult>
+public abstract class AutoCompleteQueryHandler<TQuery> : QueryHandler<TQuery, AutoCompleteResult>
     where TQuery : AutoCompleteQuery
 {
     public AutoCompleteQueryHandler(ILogger<AutoCompleteQueryHandler<TQuery>> logger)
@@ -34,6 +33,7 @@ public abstract class AutoCompleteQueryHandler<TQuery>
             HasMore = false
         };
 
+        // Fetch pageSize + 1 rows; an extra row means HasMore, then trim the list to pageSize.
         if (result.Data.Count > query.PageSize)
         {
             result.HasMore = true;

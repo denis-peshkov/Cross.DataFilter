@@ -6,8 +6,7 @@
 /// <typeparam name="TQuery">Host query that inherits <see cref="GroupedAutoCompleteQuery{TKey, TValue}"/>.</typeparam>
 /// <typeparam name="TKey">Stored key.</typeparam>
 /// <typeparam name="TValue">Display value.</typeparam>
-public abstract class GroupedAutoCompleteQueryHandler<TQuery, TKey, TValue>
-    : QueryHandler<TQuery, GroupedAutoCompleteResult<TKey, TValue>>
+public abstract class GroupedAutoCompleteQueryHandler<TQuery, TKey, TValue> : QueryHandler<TQuery, GroupedAutoCompleteResult<TKey, TValue>>
     where TQuery : GroupedAutoCompleteQuery<TKey, TValue>
 {
     /// <summary>
@@ -50,6 +49,7 @@ public abstract class GroupedAutoCompleteQueryHandler<TQuery, TKey, TValue>
             HasMore = false
         };
 
+        // Fetch pageSize + 1 rows; an extra row means HasMore, then trim the list to pageSize.
         if (result.Data.Count > query.PageSize)
         {
             result.HasMore = true;
