@@ -8,12 +8,12 @@
 >
 > **Предыдущий план:** [`docs/RELEASE-PLAN-2.0.0.md`](RELEASE-PLAN-2.0.0.md)
 >
-> Дельта: `origin/master...HEAD` — **71** коммит · **144** файла · **+7796 / −1298**. Open: C0 H0 M1 L0.
+> Дельта: `origin/master...HEAD` — **71** коммит · **144** файла · **+7796 / −1298**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
-- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open: C0 H0 M1 L0.
-- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open: C0 H0 M1 L0.
-- `2026-12-22` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261222-213502.jsonl` · 4 findings (C 0 Critical, M 3 Major, m 1 Minor) → Open: C0 H0 M1 L0.
+- `2026-12-18` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261218-231034.jsonl` · 15 findings (C 0 Critical, M 10 Major, m 5 Minor) → Open C/H/M/L пустые.
+- `2026-12-21` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261221-113749.jsonl` · 5 findings (C 0 Critical, M 5 Major, m 0 Minor) → Open C/H/M/L пустые.
+- `2026-12-22` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261222-213502.jsonl` · 4 findings (C 0 Critical, M 3 Major, m 1 Minor) → Open C/H/M/L пустые.
 
 **PR:** [#4](https://github.com/denis-peshkov/Cross.DataFilter/pull/4) (`BREAKING:` split public namespaces and add rule-based filtering).
 
@@ -28,10 +28,6 @@
 ---
 
 ## Средний (противоречия / баги контрактов)
-
-### M8. CONTRIBUTING one PR splits docs and CI
-
-⬜ `docs/CONTRIBUTING.md` («One PR rule») требует дробить library + tests → docs → CI. Связанные README / CHANGELOG / BREAKING и CI того же feature/fix должны оставаться в одном PR; правило — одна фича или один фикс, без drive-by.
 
 ---
 
@@ -97,6 +93,7 @@
 | ✅ #L3 TO-DO Принято CI | dismissed: TO-DO «Принято» не трогать mid-release; список CI — в «Принято» этого плана, sync на finalize |
 | ✅ #L4 CHANGELOG v2.0.1–v2.0.4 | dated-секции по GitHub Releases между `v3.0.0` и `v2.0.0` |
 | ✅ #H14 DefaultSort Id tie-breaker | `ApplySorting` добавляет `Id` Asc, если `Id` есть и ещё не отсортирован |
+| ✅ #M8 CONTRIBUTING one PR | One PR = одна фича/фикс; связанные tests, docs и CI остаются в том же PR |
 
 ---
 
@@ -111,6 +108,4 @@
 
 ## Приоритет фиксов
 
-1. **#M8** — one PR в CONTRIBUTING: docs/CI того же изменения в том же PR.
-
-Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md).
+_(пусто — открытых пунктов этой дельты нет; кросс-версионный backlog → [`TO-DO.md`](TO-DO.md).)_

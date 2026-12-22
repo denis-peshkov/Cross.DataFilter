@@ -206,7 +206,7 @@ After approval — merge into `dev`. Release to `master` and NuGet publish is a 
 
 ### One PR rule
 
-**One PR = one feature or one fix.** Split large changes (library + tests → docs → CI).
+**One PR = one feature or one fix.** Keep related tests, documentation, and CI for that same change in the same PR. Split unrelated features, fixes, and drive-by refactors into separate PRs.
 
 ---
 
